@@ -29,9 +29,13 @@ failed=0
 {
   echo "timestamp: $stamp"
   echo "host: $(uname -sm)"
+  cpu=$(sysctl -n machdep.cpu.brand_string 2>/dev/null || awk -F ': ' '/^model name/{print $2;exit}' /proc/cpuinfo 2>/dev/null || true)
+  echo "cpu: $cpu"
   echo "target: native"
   echo "commit: $(git rev-parse HEAD)"
+  if [[ -n "$(git status --porcelain)" ]]; then echo "dirty: true"; else echo "dirty: false"; fi
   for tool in "$@"; do
+    echo "requested toolchain: $tool"
     if ! exe=$(command -v "$tool") || ! version=$("$exe" version); then
       echo "Unavailable toolchain: $tool" >&2
       failed=1
@@ -60,4 +64,7 @@ failed=0
     done
   done
   exit "$failed"
-} 2>&1 | tee "$report"
+} 2>&1 | tee "$report" || failed=$?
+go run ./tools/benchreport "$report"
+echo "Reports: $report ${report%.txt}.json ${report%.txt}.html"
+exit "$failed"

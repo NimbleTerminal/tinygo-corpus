@@ -26,6 +26,11 @@ tasks:
     cmds:
       - scripts/bench.sh {{.CLI_ARGS}}
 
+  bench-report:
+    desc: Render a saved benchmark JSON report as HTML
+    cmds:
+      - go run ./tools/benchreport {{.CLI_ARGS}}
+
   snippet:
     desc: Print the entry for dgryski/tinygo-test-corpus repos.yaml
     cmds:

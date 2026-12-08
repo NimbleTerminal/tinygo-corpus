@@ -61,7 +61,7 @@ task harness                   # run through dgryski's runner, exactly as their 
 task snippet                   # print the entry for their repos.yaml
 ```
 
-Benchmarks run sequentially. Each report includes the UTC timestamp, corpus commit, toolchain versions, commands and raw benchmark output. Set `BENCHTIME` to change the default one second per benchmark and `COUNT` to change the default three samples.
+Benchmarks run sequentially. A run writes raw text, JSON samples, and a standalone HTML comparison under the same timestamp in `reports/`. The first toolchain is the baseline. Regenerate the HTML with `task bench-report -- reports/<run>.json`. Each report includes the UTC timestamp, corpus commit, toolchain versions, commands and raw benchmark output. Set `BENCHTIME` to change the default one second per benchmark and `COUNT` to change the default three samples.
 
 ### Adding or fixing a package
 
