@@ -21,6 +21,11 @@ tasks:
     cmds:
       - scripts/test.sh {{.CLI_ARGS}}
 
+  bench:
+    desc: Run native corpus benchmarks and save a timestamped report
+    cmds:
+      - scripts/bench.sh {{.CLI_ARGS}}
+
   snippet:
     desc: Print the entry for dgryski/tinygo-test-corpus repos.yaml
     cmds:

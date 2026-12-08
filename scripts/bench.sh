@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+if (( $# == 0 )); then
+  set -- go "${TINYGO:-tinygo}"
+fi
+
+packages=()
+stacks=()
+list=$(go run ./tools/ntsync list)
+while IFS=$'\t' read -r dir skip skipwasi stack; do
+  [[ -n "${ONLY:-}" && ! "$dir" =~ $ONLY ]] && continue
+  if grep -Eq '^func[[:space:]]+Benchmark[^[:space:](]*[[:space:]]*\(' "$dir"/*_test.go 2>/dev/null; then
+    packages+=("$dir")
+    stacks+=("$stack")
+  fi
+done <<< "$list"
+if (( ${#packages[@]} == 0 )); then
+  echo "No benchmark packages matched." >&2
+  exit 1
+fi
+
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+mkdir -p reports
+report="reports/bench-$stamp-$$.txt"
+echo "Writing $report"
+failed=0
+{
+  echo "timestamp: $stamp"
+  echo "host: $(uname -sm)"
+  echo "target: native"
+  echo "commit: $(git rev-parse HEAD)"
+  for tool in "$@"; do
+    if ! exe=$(command -v "$tool") || ! version=$("$exe" version); then
+      echo "Unavailable toolchain: $tool" >&2
+      failed=1
+      continue
+    fi
+    [[ "$exe" = /* ]] || exe="$PWD/$exe"
+    echo
+    echo "toolchain: $version"
+    echo "executable: $exe"
+    for i in "${!packages[@]}"; do
+      dir=${packages[i]}
+      args=(test '-run=^$' "-bench=${BENCH:-.}" "-benchtime=${BENCHTIME:-1s}" "-count=${COUNT:-3}" -benchmem)
+      if [[ "$version" == "tinygo version "* ]]; then
+        args+=("-gc=${GC:-precise}")
+        [[ "${stacks[i]}" == - ]] || args+=("-stack-size=${stacks[i]}")
+      fi
+      echo
+      echo "package: $dir"
+      printf 'command: %q ' "$exe"
+      printf '%q ' "${args[@]}"
+      echo
+      if ! (cd "$dir" && "$exe" "${args[@]}"); then
+        echo "FAILED: $dir ($tool)"
+        failed=1
+      fi
+    done
+  done
+  exit "$failed"
+} 2>&1 | tee "$report"

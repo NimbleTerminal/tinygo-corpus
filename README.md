@@ -49,6 +49,9 @@ task test                      # all packages, native + wasip1 + wasip2
 task test -- wasip1            # one target
 ONLY=ntpdf task test           # some packages
 
+task bench                     # native Go and TinyGo benchmarks, saved in reports/
+ONLY=ntlayout BENCH=Dashboard COUNT=5 task bench -- go /opt/tinygo-a/bin/tinygo /opt/tinygo-b/bin/tinygo
+
 task sync                      # after editing corpus.yaml: refresh mods/
 task sync -- -only ntpdf       # one module
 task sync-local -- ~/src       # take modules from ~/src/<name>, uncommitted edits included
@@ -57,6 +60,8 @@ task verify                    # mods/ matches corpus.yaml (CI runs this)
 task harness                   # run through dgryski's runner, exactly as their CI will
 task snippet                   # print the entry for their repos.yaml
 ```
+
+Benchmarks run sequentially. Each report includes the UTC timestamp, corpus commit, toolchain versions, commands and raw benchmark output. Set `BENCHTIME` to change the default one second per benchmark and `COUNT` to change the default three samples.
 
 ### Adding or fixing a package
 
