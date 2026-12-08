@@ -1,0 +1,4 @@
+repo: NimbleTerminal/ntactor
+ref: v0.3.0
+commit: 80510ccddd7fd5438af8b85ff5ec56cd4b3cd2b1
+modules: nimbleterminal.dev/ntactor

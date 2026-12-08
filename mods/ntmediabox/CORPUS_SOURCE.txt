@@ -1,0 +1,4 @@
+repo: NimbleTerminal/ntmediabox
+ref: v0.2.0
+commit: db6cbe51e8bbad51bcd00455c738492c50d7e5ca
+modules: nimbleterminal.dev/ntmediabox/pkg/mediabox

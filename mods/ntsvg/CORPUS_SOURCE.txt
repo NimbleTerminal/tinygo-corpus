@@ -1,0 +1,4 @@
+repo: NimbleTerminal/ntsvg
+ref: v0.6.0
+commit: 3e3828220cbaa39989c73d9e144e4a27dc9a2f4a
+modules: nimbleterminal.dev/ntsvg

@@ -1,0 +1,4 @@
+repo: NimbleTerminal/ntrecord
+ref: v0.3.0
+commit: 871ccd886f25776a00884934e93d5e7b4db52328
+modules: nimbleterminal.dev/ntrecord

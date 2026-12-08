@@ -1,0 +1,205 @@
+version: '3'
+
+vars:
+  TINYGO: '{{.TINYGO | default "tinygo"}}'
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+    silent: true
+
+  # Root Makefile targets
+  check:
+    desc: Run root formatting, module, documentation, vet, test, and build checks
+    cmds:
+      - make check
+
+  check-format:
+    desc: Verify gofmt formatting across tracked and untracked Go files
+    cmds:
+      - make check-format
+
+  check-modules:
+    desc: Verify root go.mod and go.sum tidiness and checksums
+    cmds:
+      - make check-modules
+
+  check-docs:
+    desc: Check local Markdown links, code fences, and heading anchors
+    cmds:
+      - make check-docs
+
+  test:
+    desc: Run root Go tests with race detector and coverage plus go vet
+    cmds:
+      - make test
+
+  bench:
+    desc: Run Go testing.B benchmarks plus like-for-like Go vs TinyGo native and WASI comparisons
+    cmds:
+      - make bench TINYGO="{{.TINYGO}}"
+
+  bench-tinygo:
+    desc: Build and run the portable benchmark suite under TinyGo native and TinyGo WASI (wasip1)
+    cmds:
+      - make bench-tinygo TINYGO="{{.TINYGO}}"
+
+  bench-compare:
+    desc: Compare Go vs TinyGo side-by-side on both native host and WASI (wasip1) targets
+    cmds:
+      - make bench-compare TINYGO="{{.TINYGO}}"
+
+  tinyhal-wasi:
+    desc: Run the TinyHAL machine/ST7789/APA102/VCD smoke demo under TinyGo WASI (wasip1)
+    cmds:
+      - make tinyhal-wasi TINYGO="{{.TINYGO}}"
+
+  ci:
+    desc: Run full CI suite (root checks, previews, firmware, bubbletea, terminal, web Go/TinyGo WASM)
+    cmds:
+      - make ci TINYGO="{{.TINYGO}}"
+
+  firmware:
+    desc: Compile Pico, Pico 2, CLUE, ESP32-S3 compile checks, and cooperative Feather firmware
+    cmds:
+      - make firmware TINYGO="{{.TINYGO}}"
+
+  hello:
+    desc: Build primary Bubble Tea Feather firmware
+    cmds:
+      - make hello TINYGO="{{.TINYGO}}"
+
+  settings:
+    desc: Build three-button Bubble Tea Settings Feather firmware
+    cmds:
+      - make settings TINYGO="{{.TINYGO}}"
+
+  hello-tinytea:
+    desc: Build cooperative TinyTea Feather firmware
+    cmds:
+      - make hello-tinytea TINYGO="{{.TINYGO}}"
+
+  hello-preview:
+    desc: Generate build/hello.png and build/hello.gif on the host
+    cmds:
+      - make hello-preview
+
+  snapshot:
+    desc: Render the counter demo to snapshot.png on the host
+    cmds:
+      - make snapshot
+
+  widgets-preview:
+    desc: Render the widget screenshots in docs/assets/widgets on the host
+    cmds:
+      - make widgets-preview
+
+  tinycharts-preview:
+    desc: Render the chart screenshots in docs/assets/tinycharts on the host
+    cmds:
+      - make tinycharts-preview
+
+  web:
+    desc: Build the browser demo gallery with standard Go WASM
+    cmds:
+      - make web
+
+  web-tinygo:
+    desc: Build the browser demo gallery with TinyGo WASM (Boehm GC, 128 KiB stack)
+    cmds:
+      - make web-tinygo TINYGO="{{.TINYGO}}"
+
+  web-serve:
+    desc: Build Go WASM and serve the browser demo gallery on port 8080
+    cmds:
+      - make web-serve
+
+  web-serve-tinygo:
+    desc: Build TinyGo WASM and serve the gallery on port 8080, with the Ghostty tab when tinyghostty/lib is built
+    cmds:
+      - make web-serve-tinygo TINYGO="{{.TINYGO}}"
+
+  # bubbletea/ Makefile targets
+  bubbletea:prepare:
+    desc: Vendor and apply portability patches in bubbletea/
+    cmds:
+      - make -C bubbletea prepare
+
+  bubbletea:test:
+    desc: Prepare vendored dependencies and run bubbletea adapter tests
+    cmds:
+      - make -C bubbletea test
+
+  bubbletea:preview:
+    desc: Render the composed settings menu screenshot in docs/assets/widgets
+    cmds:
+      - make -C bubbletea preview
+
+  bubbletea:firmware:
+    desc: Build Bubble Tea Feather firmware in bubbletea/
+    cmds:
+      - make -C bubbletea firmware TINYGO="{{.TINYGO}}"
+
+  bubbletea:settings:
+    desc: Build three-button Bubble Tea Settings Feather firmware in bubbletea/
+    cmds:
+      - make -C bubbletea settings TINYGO="{{.TINYGO}}"
+
+  # web/ Makefile targets
+  web:test:
+    desc: Run web harness Go tests, JS key mapping tests, and hello gallery tests
+    cmds:
+      - make -C web test
+
+  web:assets:
+    desc: Generate shared browser page assets into build/web
+    cmds:
+      - make -C web assets
+
+  web:build:
+    desc: Build browser gallery assets and Go WASM binary
+    cmds:
+      - make -C web build
+
+  web:build-tinygo:
+    desc: Build browser gallery assets and TinyGo WASM binary
+    cmds:
+      - make -C web build-tinygo TINYGO="{{.TINYGO}}"
+
+  web:serve:
+    desc: Build and serve the browser gallery from web/
+    cmds:
+      - make -C web serve
+
+  web:serve-tinygo:
+    desc: Build the browser gallery with TinyGo and serve it from web/
+    cmds:
+      - make -C web serve-tinygo TINYGO="{{.TINYGO}}"
+
+  # devices/terminal/ Makefile targets
+  terminal:build:
+    desc: Build native terminal target binary
+    cmds:
+      - make -C devices/terminal build
+
+  terminal:build-wasip1:
+    desc: Build Go WASI preview 1 terminal target binary
+    cmds:
+      - make -C devices/terminal build-wasip1
+
+  terminal:build-tinygo:
+    desc: Build TinyGo WASI preview 1 terminal target binary
+    cmds:
+      - make -C devices/terminal build-tinygo TINYGO="{{.TINYGO}}"
+
+  terminal:check:
+    desc: Tidy, vet, test, and build the terminal target natively and for wasip1
+    cmds:
+      - make -C devices/terminal check
+
+  terminal:smoke:
+    desc: Run terminal target PTY smoke tests across native, Go WASI, and TinyGo WASI builds
+    cmds:
+      - make -C devices/terminal smoke TINYGO="{{.TINYGO}}"

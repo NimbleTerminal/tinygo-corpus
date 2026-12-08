@@ -1,0 +1,4 @@
+repo: NimbleTerminal/ntpdf
+ref: v0.7.1
+commit: 90fa26e3c3e1248ba13facc668305da9bc8dc03c
+modules: nimbleterminal.dev/ntpdf

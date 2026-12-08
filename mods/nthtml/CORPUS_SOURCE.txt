@@ -1,0 +1,4 @@
+repo: NimbleTerminal/nthtml
+ref: v0.8.0
+commit: 468c0b36636d779a84393aef4b0bcd4ac6508863
+modules: nimbleterminal.dev/nthtml

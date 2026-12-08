@@ -1,0 +1,679 @@
+// Command ntsync maintains the NimbleTerminal TinyGo corpus.
+//
+// The corpus holds trimmed snapshots of NimbleTerminal modules, pinned to a
+// ref, under mods/<name>/. Each snapshot keeps the module's own go.mod and
+// go.sum, the packages listed in corpus.yaml, every package they import from
+// the same module (transitively, test imports included), testdata and
+// go:embed targets. Import paths are unchanged, so `tinygo test` runs the
+// real tests, internal ones included.
+//
+// Usage:
+//
+//	ntsync sync    [-only REGEX] [-local DIR]   refresh mods/ from corpus.yaml
+//	ntsync verify                               check mods/ matches corpus.yaml
+//	ntsync list                                 package dirs + skips, tab-separated
+//	ntsync snippet                              the entry for tinygo-test-corpus repos.yaml
+//
+// -local DIR takes each module from DIR/<name> as it is on disk, uncommitted
+// edits included, so you can try changes before you tag them.
+package main
+
+import (
+	"bytes"
+	"errors"
+	"flag"
+	"fmt"
+	"go/ast"
+	"go/parser"
+	"go/token"
+	"io"
+	"io/fs"
+	"os"
+	"os/exec"
+	"path"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strings"
+
+	"go.yaml.in/yaml/v3"
+)
+
+// CorpusRepo is this repository as the TinyGo corpus runner names it.
+const CorpusRepo = "NimbleTerminal/tinygo-corpus"
+
+// ModsDir holds the snapshots, relative to the repository root.
+const ModsDir = "mods"
+
+type Manifest struct {
+	Modules []Module `yaml:"modules"`
+}
+
+type Module struct {
+	Repo     string    `yaml:"repo"`            // GitHub owner/name, e.g. NimbleTerminal/ntpdf
+	Ref      string    `yaml:"ref"`             // tag, branch or commit to snapshot
+	Name     string    `yaml:"name,omitempty"`  // directory under mods/; default: repo name
+	Extra    []string  `yaml:"extra,omitempty"` // more paths (relative to module root) to copy
+	Packages []Package `yaml:"packages"`
+}
+
+// Package mirrors a subdir entry of tinygo-test-corpus repos.yaml.
+type Package struct {
+	Pkg       string `yaml:"pkg"`                 // relative to module root; "." for the root
+	Skip      string `yaml:"skip,omitempty"`      // -skip regexp for every target
+	SkipWASI  string `yaml:"skipwasi,omitempty"`  // "true" skips the package on wasip1/2, else a -skip regexp
+	Stacksize string `yaml:"stacksize,omitempty"` // e.g. 64kb
+}
+
+func (m Module) name() string {
+	if m.Name != "" {
+		return m.Name
+	}
+	return path.Base(m.Repo)
+}
+
+func main() {
+	if len(os.Args) < 2 {
+		usage()
+	}
+	cmd, args := os.Args[1], os.Args[2:]
+	fl := flag.NewFlagSet(cmd, flag.ExitOnError)
+	manifest := fl.String("m", "corpus.yaml", "manifest file")
+	only := fl.String("only", "", "only modules whose name matches this regexp")
+	local := fl.String("local", "", "take modules from DIR/<name> on disk instead of cloning")
+	fl.Parse(args)
+
+	man, err := load(*manifest)
+	if err != nil {
+		fatal(err)
+	}
+	switch cmd {
+	case "sync":
+		err = runSync(man, *only, *local, ModsDir)
+	case "verify":
+		err = runVerify(man)
+	case "list":
+		runList(man)
+	case "snippet":
+		runSnippet(man)
+	default:
+		usage()
+	}
+	if err != nil {
+		fatal(err)
+	}
+}
+
+func usage() {
+	fmt.Fprintln(os.Stderr, "usage: ntsync sync|verify|list|snippet [-m corpus.yaml] [-only REGEX] [-local DIR]")
+	os.Exit(2)
+}
+
+func fatal(err error) {
+	fmt.Fprintln(os.Stderr, "ntsync:", err)
+	os.Exit(1)
+}
+
+func load(file string) (*Manifest, error) {
+	b, err := os.ReadFile(file)
+	if err != nil {
+		return nil, err
+	}
+	var m Manifest
+	if err := yaml.Unmarshal(b, &m); err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+	seen := map[string]bool{}
+	for _, mod := range m.Modules {
+		if mod.Repo == "" || mod.Ref == "" {
+			return nil, fmt.Errorf("%s: every module needs repo and ref", file)
+		}
+		if seen[mod.name()] {
+			return nil, fmt.Errorf("%s: two modules named %q; set name:", file, mod.name())
+		}
+		seen[mod.name()] = true
+	}
+	return &m, nil
+}
+
+// ---- sync -----------------------------------------------------------------
+
+func runSync(man *Manifest, only, local, outRoot string) error {
+	var re *regexp.Regexp
+	if only != "" {
+		re = regexp.MustCompile(only)
+	}
+	tmp, err := os.MkdirTemp("", "ntsync-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(tmp)
+
+	for _, mod := range man.Modules {
+		if re != nil && !re.MatchString(mod.name()) {
+			continue
+		}
+		var src, commit string
+		if local != "" {
+			src = filepath.Join(local, mod.name())
+			commit = gitOut(src, "rev-parse", "HEAD") + " (local working tree)"
+		} else {
+			src = filepath.Join(tmp, mod.name())
+			if err := clone(mod.Repo, mod.Ref, src); err != nil {
+				return fmt.Errorf("%s: %w", mod.Repo, err)
+			}
+			commit = gitOut(src, "rev-parse", "HEAD")
+		}
+		dst := filepath.Join(outRoot, mod.name())
+		n, warns, err := snapshot(mod, src, dst, commit)
+		if err != nil {
+			return fmt.Errorf("%s: %w", mod.Repo, err)
+		}
+		fmt.Printf("%-14s %-10s %3d packages kept\n", mod.name(), mod.Ref, n)
+		for _, w := range warns {
+			fmt.Printf("  warning: %s\n", w)
+		}
+	}
+	return nil
+}
+
+func clone(repo, ref, dst string) error {
+	url := "https://github.com/" + repo
+	// Tags and branches: a shallow clone at the ref.
+	if err := run("", "git", "clone", "-q", "--depth", "1", "--branch", ref, url, dst); err == nil {
+		return nil
+	}
+	// Commits: fetch that one commit.
+	os.RemoveAll(dst)
+	for _, args := range [][]string{
+		{"init", "-q", dst},
+		{"-C", dst, "remote", "add", "origin", url},
+		{"-C", dst, "fetch", "-q", "--depth", "1", "origin", ref},
+		{"-C", dst, "checkout", "-q", "FETCH_HEAD"},
+	} {
+		if err := run("", "git", args...); err != nil {
+			return fmt.Errorf("cannot fetch ref %q: %w", ref, err)
+		}
+	}
+	return nil
+}
+
+func run(dir, name string, args ...string) error {
+	c := exec.Command(name, args...)
+	c.Dir = dir
+	var stderr bytes.Buffer
+	c.Stderr = &stderr
+	if err := c.Run(); err != nil {
+		return fmt.Errorf("%s %s: %v: %s", name, strings.Join(args, " "), err, strings.TrimSpace(stderr.String()))
+	}
+	return nil
+}
+
+func gitOut(dir string, args ...string) string {
+	out, err := exec.Command("git", append([]string{"-C", dir}, args...)...).Output()
+	if err != nil {
+		return "unknown"
+	}
+	return strings.TrimSpace(string(out))
+}
+
+// snapshot copies the trimmed repository from src to dst and returns how
+// many package directories it kept.
+//
+// A repository can hold several modules (nested go.mod files). Each package
+// belongs to the module of its nearest go.mod. An import is followed into
+// the snapshot when it belongs to the same module, or to another module of
+// the repository that the importer's go.mod replaces with a local path;
+// anything else is an ordinary dependency that Go downloads.
+func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
+	var warns []string
+	roots, err := findModules(src) // module root dir (relative, "." for top) -> module path
+	if err != nil {
+		return 0, nil, err
+	}
+	if len(roots) == 0 {
+		return 0, nil, errors.New("no go.mod found")
+	}
+	modOf := func(dir string) string { // longest module root containing dir
+		best, bestLen := "", -1
+		for r := range roots {
+			n := len(r)
+			if r == "." {
+				n = 0
+			} else if dir != r && !strings.HasPrefix(dir, r+"/") {
+				continue
+			}
+			if n > bestLen {
+				best, bestLen = r, n
+			}
+		}
+		return best
+	}
+	// For an import path, the repository module that would provide it.
+	ownerOf := func(im string) (root string, ok bool) {
+		bestLen := -1
+		for r, mp := range roots {
+			if (im == mp || strings.HasPrefix(im, mp+"/")) && len(mp) > bestLen {
+				root, bestLen = r, len(mp)
+			}
+		}
+		return root, bestLen >= 0
+	}
+	replaces := map[string]map[string]string{} // module root -> module path -> replacement root
+	for r := range roots {
+		replaces[r] = localReplaces(src, r)
+	}
+
+	keep := map[string]bool{}    // package dirs, relative to src
+	trees := map[string]bool{}   // whole subtrees: testdata, embeds, extras
+	modules := map[string]bool{} // module roots whose go.mod/go.sum are copied
+	listed := map[string]bool{}
+	queue := []string{}
+	for _, p := range mod.Packages {
+		rel := path.Clean(p.Pkg)
+		if !hasGo(filepath.Join(src, rel)) {
+			return 0, nil, fmt.Errorf("package %q has no Go files at %s", p.Pkg, mod.Ref)
+		}
+		listed[rel] = true
+		queue = append(queue, rel)
+	}
+	for len(queue) > 0 {
+		dir := queue[0]
+		queue = queue[1:]
+		if keep[dir] {
+			continue
+		}
+		keep[dir] = true
+		home := modOf(dir)
+		modules[home] = true
+		for _, target := range replaces[home] {
+			modules[target] = true // go needs a replacement's go.mod even if unused
+		}
+		info, err := scanDir(filepath.Join(src, dir))
+		if err != nil {
+			return 0, nil, err
+		}
+		for _, im := range info.imports {
+			owner, ok := ownerOf(im)
+			if !ok {
+				continue
+			}
+			if owner != home {
+				if _, replaced := replaces[home][roots[owner]]; !replaced {
+					continue // downloaded as a normal dependency
+				}
+			}
+			rel := path.Join(owner, strings.TrimPrefix(strings.TrimPrefix(im, roots[owner]), "/"))
+			if hasGo(filepath.Join(src, rel)) {
+				queue = append(queue, rel)
+			}
+		}
+		for _, e := range info.embeds {
+			trees[path.Join(dir, e)] = true
+		}
+		if fileExists(filepath.Join(src, dir, "testdata")) {
+			trees[path.Join(dir, "testdata")] = true
+		}
+		for _, lit := range info.parentRefs {
+			if listed[dir] { // only listed packages have their tests run
+				warns = append(warns, fmt.Sprintf("%s: a test refers to %q outside its package; add it under extra: or skip that test", dir, lit))
+			}
+		}
+	}
+	for _, e := range mod.Extra {
+		trees[path.Clean(e)] = true
+	}
+
+	if err := os.RemoveAll(dst); err != nil {
+		return 0, nil, err
+	}
+	// Repository-level legal files, and each module's go.mod/go.sum.
+	copyMatching(src, dst, ".", func(n string) bool {
+		return strings.HasPrefix(n, "LICENSE") || strings.HasPrefix(n, "NOTICE") || strings.HasPrefix(n, "THIRD_PARTY")
+	})
+	for r := range modules {
+		if err := copyMatching(src, dst, r, func(n string) bool {
+			return n == "go.mod" || n == "go.sum" || strings.HasPrefix(n, "LICENSE")
+		}); err != nil {
+			return 0, nil, err
+		}
+	}
+	// Package directories: their own files, not subdirectories.
+	for dir := range keep {
+		if err := copyMatching(src, dst, dir, func(string) bool { return true }); err != nil {
+			return 0, nil, err
+		}
+	}
+	for t := range trees {
+		if err := copyTree(filepath.Join(src, t), filepath.Join(dst, t)); err != nil {
+			warns = append(warns, err.Error())
+		}
+	}
+
+	var mods []string
+	for r := range modules {
+		mods = append(mods, roots[r])
+	}
+	sort.Strings(mods)
+	stamp := fmt.Sprintf("repo: %s\nref: %s\ncommit: %s\nmodules: %s\n", mod.Repo, mod.Ref, commit, strings.Join(mods, ", "))
+	if err := os.WriteFile(filepath.Join(dst, "CORPUS_SOURCE.txt"), []byte(stamp), 0o644); err != nil {
+		return 0, nil, err
+	}
+	return len(keep), warns, nil
+}
+
+// findModules returns every go.mod in the repository outside testdata.
+func findModules(src string) (map[string]string, error) {
+	roots := map[string]string{}
+	err := filepath.WalkDir(src, func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() && p != src && (d.Name() == "testdata" || d.Name() == "node_modules" || strings.HasPrefix(d.Name(), ".")) {
+			return filepath.SkipDir
+		}
+		if !d.IsDir() && d.Name() == "go.mod" {
+			mp, err := modulePath(p)
+			if err != nil {
+				return fmt.Errorf("%s: %w", p, err)
+			}
+			rel, _ := filepath.Rel(src, filepath.Dir(p))
+			roots[filepath.ToSlash(rel)] = mp
+		}
+		return nil
+	})
+	return roots, err
+}
+
+// localReplaces reads `replace X => ./dir` or `../dir` lines from a module's
+// go.mod and returns module path -> replacement root, relative to the repo.
+func localReplaces(src, root string) map[string]string {
+	out := map[string]string{}
+	b, err := os.ReadFile(filepath.Join(src, root, "go.mod"))
+	if err != nil {
+		return out
+	}
+	inBlock := false
+	for _, l := range strings.Split(string(b), "\n") {
+		l = strings.TrimSpace(l)
+		switch {
+		case l == "replace (":
+			inBlock = true
+			continue
+		case inBlock && l == ")":
+			inBlock = false
+			continue
+		case strings.HasPrefix(l, "replace "):
+			l = strings.TrimPrefix(l, "replace ")
+		case !inBlock:
+			continue
+		}
+		lhs, rhs, ok := strings.Cut(l, "=>")
+		if !ok {
+			continue
+		}
+		target := strings.Fields(rhs)
+		if len(target) == 0 || !(strings.HasPrefix(target[0], "./") || strings.HasPrefix(target[0], "../")) {
+			continue
+		}
+		out[strings.Fields(lhs)[0]] = path.Clean(path.Join(root, target[0]))
+	}
+	return out
+}
+
+func copyMatching(src, dst, dir string, want func(name string) bool) error {
+	ents, err := os.ReadDir(filepath.Join(src, dir))
+	if err != nil {
+		return err
+	}
+	for _, e := range ents {
+		if e.Type().IsRegular() && want(e.Name()) {
+			if err := copyFile(filepath.Join(src, dir, e.Name()), filepath.Join(dst, dir, e.Name())); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+type dirInfo struct {
+	imports    []string
+	embeds     []string // first path element of each go:embed pattern
+	parentRefs []string // string literals in tests that start with ../
+}
+
+// scanDir parses every .go file in dir, ignoring build constraints, so that
+// what any target or test needs is kept.
+func scanDir(dir string) (dirInfo, error) {
+	var info dirInfo
+	ents, err := os.ReadDir(dir)
+	if err != nil {
+		return info, err
+	}
+	fset := token.NewFileSet()
+	seen := map[string]bool{}
+	for _, e := range ents {
+		if !e.Type().IsRegular() || !strings.HasSuffix(e.Name(), ".go") {
+			continue
+		}
+		f, err := parser.ParseFile(fset, filepath.Join(dir, e.Name()), nil, parser.ParseComments)
+		if err != nil {
+			continue // a broken file is the compiler's to report
+		}
+		for _, im := range f.Imports {
+			p := strings.Trim(im.Path.Value, `"`)
+			if !seen[p] {
+				seen[p] = true
+				info.imports = append(info.imports, p)
+			}
+		}
+		for _, cg := range f.Comments {
+			for _, c := range cg.List {
+				if pats, ok := strings.CutPrefix(c.Text, "//go:embed "); ok {
+					for _, pat := range strings.Fields(pats) {
+						pat = strings.Trim(strings.TrimPrefix(pat, "all:"), "`\"")
+						first := strings.SplitN(pat, "/", 2)[0]
+						if first != "" && !strings.ContainsAny(first, "*?[") {
+							info.embeds = append(info.embeds, first)
+						}
+						// A glob in the first element matches the package's own files, which are kept anyway.
+					}
+				}
+			}
+		}
+		if strings.HasSuffix(e.Name(), "_test.go") {
+			ast.Inspect(f, func(n ast.Node) bool {
+				if lit, ok := n.(*ast.BasicLit); ok && lit.Kind == token.STRING {
+					s := strings.Trim(lit.Value, "`\"")
+					if strings.HasPrefix(s, "../") {
+						info.parentRefs = append(info.parentRefs, s)
+					}
+				}
+				return true
+			})
+		}
+	}
+	return info, nil
+}
+
+func modulePath(gomod string) (string, error) {
+	b, err := os.ReadFile(gomod)
+	if err != nil {
+		return "", err
+	}
+	for _, l := range strings.Split(string(b), "\n") {
+		if m, ok := strings.CutPrefix(strings.TrimSpace(l), "module "); ok {
+			return strings.Trim(strings.TrimSpace(m), `"`), nil
+		}
+	}
+	return "", errors.New("go.mod has no module line")
+}
+
+func hasGo(dir string) bool {
+	ents, _ := os.ReadDir(dir)
+	for _, e := range ents {
+		if strings.HasSuffix(e.Name(), ".go") {
+			return true
+		}
+	}
+	return false
+}
+
+func fileExists(p string) bool { _, err := os.Stat(p); return err == nil }
+
+func copyFile(src, dst string) error {
+	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+		return err
+	}
+	in, err := os.Open(src)
+	if err != nil {
+		return err
+	}
+	defer in.Close()
+	st, _ := in.Stat()
+	out, err := os.OpenFile(dst, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, st.Mode().Perm())
+	if err != nil {
+		return err
+	}
+	if _, err := io.Copy(out, in); err != nil {
+		out.Close()
+		return err
+	}
+	return out.Close()
+}
+
+func copyTree(src, dst string) error {
+	st, err := os.Stat(src)
+	if err != nil {
+		return fmt.Errorf("missing %s", src)
+	}
+	if !st.IsDir() {
+		return copyFile(src, dst)
+	}
+	return filepath.WalkDir(src, func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		rel, _ := filepath.Rel(src, p)
+		if d.IsDir() {
+			if d.Name() == ".git" {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if !d.Type().IsRegular() {
+			return nil
+		}
+		return copyFile(p, filepath.Join(dst, rel))
+	})
+}
+
+// ---- verify ---------------------------------------------------------------
+
+// runVerify re-syncs into a temporary directory and compares it with mods/.
+func runVerify(man *Manifest) error {
+	tmp, err := os.MkdirTemp("", "ntsync-verify-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(tmp)
+	if err := runSync(man, "", "", tmp); err != nil {
+		return err
+	}
+	want, err := treeSums(tmp)
+	if err != nil {
+		return err
+	}
+	got, err := treeSums(ModsDir)
+	if err != nil {
+		return err
+	}
+	var diffs []string
+	for p, w := range want {
+		if g, ok := got[p]; !ok {
+			diffs = append(diffs, "missing  "+p)
+		} else if g != w {
+			diffs = append(diffs, "differs  "+p)
+		}
+	}
+	for p := range got {
+		if _, ok := want[p]; !ok {
+			diffs = append(diffs, "extra    "+p)
+		}
+	}
+	if len(diffs) > 0 {
+		sort.Strings(diffs)
+		return fmt.Errorf("mods/ does not match corpus.yaml; run `ntsync sync`:\n  %s", strings.Join(diffs, "\n  "))
+	}
+	fmt.Println("mods/ matches corpus.yaml")
+	return nil
+}
+
+func treeSums(root string) (map[string]string, error) {
+	sums := map[string]string{}
+	err := filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		b, err := os.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		rel, _ := filepath.Rel(root, p)
+		sums[filepath.ToSlash(rel)] = string(b)
+		return nil
+	})
+	return sums, err
+}
+
+// ---- list / snippet -------------------------------------------------------
+
+func pkgDir(mod Module, p Package) string {
+	return path.Join(ModsDir, mod.name(), path.Clean(p.Pkg))
+}
+
+func runList(man *Manifest) {
+	for _, mod := range man.Modules {
+		for _, p := range mod.Packages {
+			fmt.Printf("%s\t%s\t%s\t%s\n", pkgDir(mod, p), dash(p.Skip), dash(p.SkipWASI), dash(p.Stacksize))
+		}
+	}
+}
+
+func dash(s string) string {
+	if s == "" {
+		return "-"
+	}
+	return s
+}
+
+func runSnippet(man *Manifest) {
+	var b strings.Builder
+	fmt.Fprintf(&b, "- repo: %s\n  skip: true # no tests at the repository root\n  subdirs:\n", CorpusRepo)
+	for _, mod := range man.Modules {
+		fmt.Fprintf(&b, "  # %s@%s\n", mod.Repo, mod.Ref)
+		for _, p := range mod.Packages {
+			fmt.Fprintf(&b, "  - pkg: %s\n", pkgDir(mod, p))
+			if p.Skip != "" {
+				fmt.Fprintf(&b, "    skip: %s\n", yamlStr(p.Skip))
+			}
+			if p.SkipWASI != "" {
+				fmt.Fprintf(&b, "    skipwasi: %s\n", yamlStr(p.SkipWASI))
+			}
+			if p.Stacksize != "" {
+				fmt.Fprintf(&b, "    stacksize: %s\n", p.Stacksize)
+			}
+		}
+	}
+	fmt.Print(b.String())
+}
+
+func yamlStr(s string) string {
+	if s == "true" {
+		return s
+	}
+	if strings.ContainsAny(s, ":#|{}[]") {
+		return fmt.Sprintf("%q", s)
+	}
+	return s
+}

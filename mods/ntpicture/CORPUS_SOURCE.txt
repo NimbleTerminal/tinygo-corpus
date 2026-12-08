@@ -1,0 +1,4 @@
+repo: NimbleTerminal/ntpicture
+ref: v0.2.0
+commit: e9142832ec7607ffe7095dfd26732306d11b7026
+modules: nimbleterminal.dev/ntpicture

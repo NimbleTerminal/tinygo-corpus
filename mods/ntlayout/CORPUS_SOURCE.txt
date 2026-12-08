@@ -1,0 +1,4 @@
+repo: NimbleTerminal/ntlayout
+ref: v0.1.0
+commit: 21a9095b497868ee0c7a28975cc5f4955155ee24
+modules: nimbleterminal.dev/ntlayout

@@ -1,0 +1,152 @@
+# NimbleTerminal TinyGo corpus manifest.
+#
+# Each module is snapshotted at `ref` into mods/<name>/ by `ntsync sync`.
+# Packages are relative to the module root. Their fields mirror a subdir
+# entry in dgryski/tinygo-test-corpus repos.yaml:
+#   skip:      -skip regexp, every target
+#   skipwasi:  true to skip the package on wasip1/wasip2, or a -skip regexp
+#   stacksize: e.g. 64kb
+# The corpus runner sets build tags per repository, not per package, so
+# there is no tags: field here.
+#
+# This first list came from a static import scan (stdlib, x/image, x/text
+# and tinygo.org deps only, followed transitively). Nothing here has been
+# run under TinyGo yet: run `task test` and prune or add skips.
+
+modules:
+  - repo: NimbleTerminal/TinyBubbles
+    ref: 22869958f78aceebc5b3b23c0a1379f6f65226f0 # no release tag yet
+    packages:
+      - pkg: .
+      - pkg: layout
+      - pkg: tinycharts
+      - pkg: tinyhal
+      - pkg: tinyhal/workbench
+      - pkg: tinytea
+      - pkg: tinytea/choice
+      - pkg: tinytea/dialog
+      - pkg: tinytea/list
+      - pkg: tinytea/progress
+      - pkg: tinytea/status
+      - pkg: tinytea/value
+      - pkg: tinytea/viewport
+      - pkg: widgets/choice
+      - pkg: widgets/dialog
+      - pkg: widgets/list
+      - pkg: widgets/progress
+      - pkg: widgets/status
+      - pkg: widgets/value
+      - pkg: widgets/viewport
+
+  - repo: NimbleTerminal/ntpdf
+    ref: v0.7.1
+    extra:
+      - conformance/testdata/micro
+    packages:
+      - pkg: native
+      - pkg: native/color
+      - pkg: native/content
+      - pkg: native/cos
+      - pkg: native/crypt
+      - pkg: native/displaylist
+      - pkg: native/doc
+      - pkg: native/filter
+      - pkg: native/internal/rasterx
+      - pkg: native/inventory
+      - pkg: native/raster
+        stacksize: 256kb
+      - pkg: native/text
+
+  - repo: NimbleTerminal/nt3d
+    ref: v0.14.0
+    packages:
+      - pkg: math
+      - pkg: geo
+      - pkg: collide
+      - pkg: aabbtree
+      - pkg: sh
+      - pkg: cam
+      - pkg: cam/curve
+      - pkg: cam/ease
+      - pkg: cam/frames
+      - pkg: cam/spec
+
+  - repo: NimbleTerminal/ntfonts
+    ref: v0.3.1
+    packages:
+      - pkg: .
+      # packs/emoji and packs/emoji/sbix are left out: they embed ~21 MB of
+      # Noto Color Emoji, too heavy for every TinyGo test binary.
+      - pkg: packs/internal/notice
+      - pkg: packs/internal/pack
+
+  - repo: NimbleTerminal/ntlayout
+    ref: v0.1.0
+    extra:
+      - fixtures
+      - spec/ntlayout.schema.json
+    packages:
+      - pkg: .
+      - pkg: round
+      - pkg: spatial
+
+  - repo: NimbleTerminal/ntpicture
+    ref: v0.2.0
+    packages:
+      - pkg: animation
+      - pkg: decoders
+      - pkg: internal/imageview
+
+  - repo: NimbleTerminal/ntrecord
+    ref: v0.3.0
+    packages:
+      - pkg: asciicast
+      - pkg: internal/boundaries
+        skip: TestRepositoryRespectsBoundaries # walks the whole repo; the snapshot is trimmed
+      - pkg: internal/theme
+
+  - repo: NimbleTerminal/ntshim
+    ref: v0.6.1
+    packages:
+      - pkg: audio
+      - pkg: flintchart
+        skip: TestVendoredBundlesMatchProvenance # reads vendored JS outside the package
+      - pkg: pdfium
+
+  - repo: NimbleTerminal/booba
+    ref: v0.13.1
+    packages:
+      - pkg: actions
+        stacksize: 256kb
+      - pkg: sip
+
+  - repo: NimbleTerminal/ntactor
+    ref: v0.3.0
+    packages:
+      - pkg: .
+
+  - repo: NimbleTerminal/nthtml
+    ref: v0.8.0
+    packages:
+      - pkg: latex
+
+  - repo: NimbleTerminal/ntsvg
+    ref: v0.6.0
+    packages:
+      - pkg: stage
+
+  - repo: NimbleTerminal/ntopenwith
+    ref: v0.2.0
+    packages:
+      - pkg: internal/xdg
+
+  - repo: NimbleTerminal/ntmediabox
+    ref: v0.2.0
+    packages:
+      - pkg: pkg/mediabox
+
+  - repo: NimbleTerminal/ntbrowser
+    ref: v0.3.1
+    packages:
+      - pkg: devtools
+      - pkg: diagnostics

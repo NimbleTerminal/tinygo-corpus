@@ -1,0 +1,4 @@
+repo: NimbleTerminal/booba
+ref: v0.13.1
+commit: 3e65d42e3e55951203ed5cf7ef4e548fa2d674fb
+modules: nimbleterminal.dev/booba

@@ -1,0 +1,32 @@
+version: '3'
+
+tasks:
+  sync:
+    desc: Refresh mods/ from corpus.yaml (clones each module at its ref)
+    cmds:
+      - go run ./tools/ntsync sync {{.CLI_ARGS}}
+
+  sync-local:
+    desc: "Refresh mods/ from local checkouts, uncommitted edits included: task sync-local -- ../"
+    cmds:
+      - go run ./tools/ntsync sync -local {{.CLI_ARGS}}
+
+  verify:
+    desc: Check that mods/ matches corpus.yaml
+    cmds:
+      - go run ./tools/ntsync verify
+
+  test:
+    desc: "Run the corpus under TinyGo: task test [-- native wasip1 wasip2]"
+    cmds:
+      - scripts/test.sh {{.CLI_ARGS}}
+
+  snippet:
+    desc: Print the entry for dgryski/tinygo-test-corpus repos.yaml
+    cmds:
+      - go run ./tools/ntsync snippet
+
+  harness:
+    desc: Run this checkout through the real corpus runner (needs TinyGo)
+    cmds:
+      - scripts/harness.sh {{.CLI_ARGS}}

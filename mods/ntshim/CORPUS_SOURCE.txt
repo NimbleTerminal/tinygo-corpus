@@ -1,0 +1,4 @@
+repo: NimbleTerminal/ntshim
+ref: v0.6.1
+commit: 54abd38d77b9a5e01aa4d8eef7aadb7ca0464454
+modules: nimbleterminal.dev/ntshim

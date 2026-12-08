@@ -1,0 +1,4 @@
+repo: NimbleTerminal/ntfonts
+ref: v0.3.1
+commit: 45edab6e58e368cc148a8ca4d9f3d82f6a6353bf
+modules: nimbleterminal.dev/ntfonts, nimbleterminal.dev/ntfonts/packs

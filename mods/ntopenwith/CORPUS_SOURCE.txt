@@ -1,0 +1,4 @@
+repo: NimbleTerminal/ntopenwith
+ref: v0.2.0
+commit: e58a0b9f7b52af01ae736a685eb01f49c6717bce
+modules: nimbleterminal.dev/ntopenwith

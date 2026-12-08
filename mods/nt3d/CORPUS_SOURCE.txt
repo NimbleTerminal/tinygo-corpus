@@ -1,0 +1,4 @@
+repo: NimbleTerminal/nt3d
+ref: v0.14.0
+commit: 3566339a168d1757ead1c87bc7fe1af0186acc3c
+modules: nimbleterminal.dev/nt3d

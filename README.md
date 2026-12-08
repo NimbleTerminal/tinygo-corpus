@@ -1,0 +1,102 @@
+# tinygo-corpus
+
+NimbleTerminal's contribution to the TinyGo test corpus
+([dgryski/tinygo-test-corpus](https://github.com/dgryski/tinygo-test-corpus)).
+That corpus runs `tinygo test` across real-world Go packages on every TinyGo
+change. This repository collects the NimbleTerminal packages that build
+under TinyGo into one entry for it.
+
+## How it works
+
+`mods/` holds **trimmed snapshots of NimbleTerminal modules, each pinned to
+a tag or commit** in [`corpus.yaml`](corpus.yaml). A snapshot keeps:
+
+- the module's own `go.mod` and `go.sum` (and those of any nested module a
+  listed package lives in),
+- each listed package, plus every package it imports from the same module,
+  followed through test imports too,
+- `testdata/` directories and `//go:embed` targets,
+- license and notice files.
+
+Import paths are unchanged, so these are the packages' **real tests**,
+internal (`package foo`) tests included. Each snapshot has a
+`CORPUS_SOURCE.txt` naming the repository, ref and commit it came from.
+
+Why snapshots and not one entry per repository: the corpus runner always
+tests the latest commit on each repository's default branch. Pinned
+snapshots mean a NimbleTerminal refactor never breaks TinyGo's CI; the
+corpus moves only when you bump a ref here.
+
+## Layout
+
+```
+corpus.yaml           modules, refs and packages (the only file you edit by hand)
+mods/                 generated snapshots: run `task sync`, commit the result
+repos.snippet.yaml    generated entry for the corpus's repos.yaml
+tools/ntsync/         sync / verify / list / snippet
+scripts/test.sh       tinygo test per package, as the corpus runner does it
+scripts/harness.sh    the same, through the real dgryski runner
+.github/workflows/    verify + tinygo on native, wasip1, wasip2 + harness
+```
+
+## Workflow
+
+Needs Go 1.26+, [TinyGo](https://tinygo.org/getting-started/install/) and
+[Task](https://taskfile.dev) (or run the commands under each task directly).
+
+```sh
+task test                      # all packages, native + wasip1 + wasip2
+task test -- wasip1            # one target
+ONLY=ntpdf task test           # some packages
+
+task sync                      # after editing corpus.yaml: refresh mods/
+task sync -- -only ntpdf       # one module
+task sync-local -- ~/src       # take modules from ~/src/<name>, uncommitted edits included
+task verify                    # mods/ matches corpus.yaml (CI runs this)
+
+task harness                   # run through dgryski's runner, exactly as their CI will
+task snippet                   # print the entry for their repos.yaml
+```
+
+### Adding or fixing a package
+
+1. Add it under its module in `corpus.yaml` (paths are relative to the module
+   root), then `task sync`.
+2. `task test`. For a failure, either fix it upstream and bump `ref`, or record
+   it:
+   - `skip: TestName|OtherTest`: skipped on every target,
+   - `skipwasi: true`: the whole package is skipped on wasip1/wasip2,
+   - `skipwasi: TestName`: skipped only on wasip1/wasip2,
+   - `stacksize: 64kb`.
+3. `task sync` warns when a listed package's test refers to a file outside its
+   package (`../something`). Add the path under the module's `extra:` or skip
+   that test. Some warnings are harmless: ntmediabox's are path-traversal
+   strings in a security test, and ntfonts' `../x` is the same kind of thing.
+4. `task snippet > repos.snippet.yaml`, commit, and send the snippet to
+   tinygo-test-corpus.
+
+The corpus runner sets build tags for a whole repository, not per package, so
+`corpus.yaml` has no `tags:` field.
+
+## Status of the first list
+
+The packages in `corpus.yaml` were chosen by a **static scan**, not a TinyGo
+run: they import only the standard library, `golang.org/x/image`,
+`golang.org/x/text`, `rivo/uniseg` and `tinygo.org/x/...`, following imports
+across NimbleTerminal modules. Expect the first `task test` to fail some of
+them, and prune or add skips from there.
+
+Left out on purpose:
+
+- `ntfonts/packs/emoji` and `packs/emoji/sbix`: about 21 MB of embedded Noto
+  Color Emoji in every test binary.
+- Packages that use cgo, `os/exec`, `os/signal`, `net/http/httptest`, GPU code
+  (gogpu, ebiten, purego), quic-go or duckdb.
+- Packages that depend on Bubble Tea v2 / Lip Gloss v2 / ultraviolet (about 17,
+  mostly in TinyBubbles and booba). Worth trying once the core list is green.
+- Commands, examples and tools.
+
+Two repo-hygiene tests are skipped because they read files outside their
+package, which the trimmed snapshot doesn't carry: ntrecord's
+`TestRepositoryRespectsBoundaries` and ntshim's
+`TestVendoredBundlesMatchProvenance`.
