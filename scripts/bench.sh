@@ -25,6 +25,10 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 mkdir -p reports
 report="reports/bench-$stamp-$$.txt"
 echo "Writing $report"
+bench_tmp=$(mktemp -d)
+trap 'rm -rf "$bench_tmp"' EXIT
+measure="$PWD/scripts/measure.py"
+binary="$bench_tmp/bench.test"
 failed=0
 {
   echo "timestamp: $stamp"
@@ -47,7 +51,8 @@ failed=0
     echo "executable: $exe"
     for i in "${!packages[@]}"; do
       dir=${packages[i]}
-      args=(test '-run=^$' "-bench=${BENCH:-.}" "-benchtime=${BENCHTIME:-1s}" "-count=${COUNT:-3}" -benchmem)
+      args=(test -c -o "$binary")
+      flags=('-test.run=^$' "-test.bench=${BENCH:-.}" "-test.benchtime=${BENCHTIME:-1s}" "-test.count=${COUNT:-3}" -test.benchmem)
       if [[ "$version" == "tinygo version "* ]]; then
         args+=("-gc=${GC:-precise}")
         [[ "${stacks[i]}" == - ]] || args+=("-stack-size=${stacks[i]}")
@@ -56,8 +61,10 @@ failed=0
       echo "package: $dir"
       printf 'command: %q ' "$exe"
       printf '%q ' "${args[@]}"
+      printf '&& %q ' "$binary"
+      printf '%q ' "${flags[@]}"
       echo
-      if ! (cd "$dir" && "$exe" "${args[@]}"); then
+      if ! (cd "$dir" && "$exe" "${args[@]}" && python3 "$measure" "$binary" "${flags[@]}"); then
         echo "FAILED: $dir ($tool)"
         failed=1
       fi

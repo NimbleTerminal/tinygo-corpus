@@ -32,10 +32,11 @@ type Toolchain struct {
 	Packages   []Package `json:"packages,omitempty"`
 }
 type Package struct {
-	Name    string   `json:"name"`
-	Command string   `json:"command"`
-	Failure string   `json:"failure,omitempty"`
-	Samples []Sample `json:"samples,omitempty"`
+	Metrics map[string]float64 `json:"metrics,omitempty"`
+	Name    string             `json:"name"`
+	Command string             `json:"command"`
+	Failure string             `json:"failure,omitempty"`
+	Samples []Sample           `json:"samples,omitempty"`
 }
 type Sample struct {
 	Name       string             `json:"benchmark"`
@@ -98,6 +99,12 @@ func parse(path string) (Run, error) {
 			if p != nil {
 				p.Command = strings.TrimSpace(value)
 			}
+		case "package metrics":
+			if p != nil {
+				if err := json.Unmarshal([]byte(value), &p.Metrics); err != nil {
+					return r, err
+				}
+			}
 		case "FAILED":
 			if p != nil {
 				p.Failure = line
@@ -136,8 +143,8 @@ func parse(path string) (Run, error) {
 }
 
 type cell struct {
-	Median, Ratio string
-	Count         int
+	Median, Ratio, Percent string
+	Count                  int
 }
 type row struct {
 	Package, Name string
@@ -153,6 +160,12 @@ func summarize(r Run) page {
 	out := page{Run: r}
 	type key struct{ pkg, name string }
 	values := map[key][][]float64{}
+	add := func(i int, k key, v float64) {
+		if values[k] == nil {
+			values[k] = make([][]float64, len(r.Toolchains))
+		}
+		values[k][i] = append(values[k][i], v)
+	}
 	for i, t := range r.Toolchains {
 		if t.Failure != "" {
 			out.Failures = append(out.Failures, t.Failure)
@@ -162,16 +175,13 @@ func summarize(r Run) page {
 				out.Failures = append(out.Failures, p.Failure)
 				continue
 			}
+			for unit, v := range p.Metrics {
+				add(i, key{p.Name, "Package · " + unit}, v)
+			}
 			for _, s := range p.Samples {
-				v, ok := s.Metrics["ns/op"]
-				if !ok {
-					continue
+				for unit, v := range s.Metrics {
+					add(i, key{p.Name, s.Name + " · " + unit}, v)
 				}
-				k := key{p.Name, s.Name}
-				if values[k] == nil {
-					values[k] = make([][]float64, len(r.Toolchains))
-				}
-				values[k][i] = append(values[k][i], v)
 			}
 		}
 	}
@@ -188,6 +198,7 @@ func summarize(r Run) page {
 					base = m
 				}
 				if base > 0 {
+					c.Percent = fmt.Sprintf("%+.1f%%", 100*(m/base-1))
 					c.Ratio = fmt.Sprintf("%.2f×", m/base)
 				}
 			}
@@ -208,9 +219,9 @@ var report = template.Must(template.New("report").Parse(`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Corpus benchmarks</title>
 <style>body{font:16px system-ui,sans-serif;color:#1b2932;margin:3vw}table{border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.65em;text-align:left;border-bottom:1px solid #ccd4da}small{display:block;font-weight:normal;color:#425461}main{overflow-x:auto}</style>
 <h1>Corpus benchmarks</h1><p>{{.Timestamp}} · {{.Host}} · {{.CPU}} · {{.Target}} · <code>{{.Commit}}</code>{{if .Dirty}} (modified checkout){{end}}</p>
-<p>Median ns/op. Ratios use the first toolchain as baseline. A ratio above 1 means more time per operation.</p>
-<main><table><thead><tr><th>Package and benchmark</th>{{range .Toolchains}}<th>{{.Name}}<small>{{.Version}}</small></th>{{end}}</tr></thead><tbody>
-{{range .Rows}}<tr><th><small>{{.Package}}</small>{{.Name}}</th>{{range .Cells}}<td>{{if .Count}}{{.Median}}<small>{{.Ratio}} · {{.Count}} {{if eq .Count 1}}sample (smoke test){{else}}samples{{end}}</small>{{else}}—{{end}}</td>{{end}}</tr>{{else}}<tr><td>No timing samples.</td></tr>{{end}}</tbody></table></main>
+<p>Benchmark rows show median values per operation. Package rows measure the complete test executable. Percent differences use the first toolchain as baseline.</p>
+<main><table><thead><tr><th>Package and benchmark</th>{{range $i,$t := .Toolchains}}<th>{{.Name}}<small>{{.Version}}</small></th>{{if $i}}<th>Δ %</th>{{end}}{{end}}</tr></thead><tbody>
+{{range .Rows}}<tr><th><small>{{.Package}}</small>{{.Name}}</th>{{range $i,$c := .Cells}}<td>{{if .Count}}{{.Median}}<small>{{.Ratio}} · {{.Count}} {{if eq .Count 1}}sample{{else}}samples{{end}}</small>{{else}}—{{end}}</td>{{if $i}}<td>{{if .Percent}}{{.Percent}}{{else}}—{{end}}</td>{{end}}{{end}}</tr>{{else}}<tr><td>No timing samples.</td></tr>{{end}}</tbody></table></main>
 {{if .Failures}}<h2>Failures</h2><ul>{{range .Failures}}<li>{{.}}</li>{{end}}</ul>{{end}}</html>`))
 
 func generate(path string) error {
