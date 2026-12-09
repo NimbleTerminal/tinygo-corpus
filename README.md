@@ -41,7 +41,7 @@ scripts/harness.sh    the same, through the real dgryski runner
 
 ## Workflow
 
-Needs Go 1.26+, [TinyGo](https://tinygo.org/getting-started/install/) and
+Testing the complete corpus needs Go 1.26.11+, [TinyGo](https://tinygo.org/getting-started/install/) and
 [Task](https://taskfile.dev) (or run the commands under each task directly).
 
 ```sh
@@ -61,37 +61,43 @@ task harness                   # run through dgryski's runner, exactly as their 
 task snippet                   # print the entry for their repos.yaml
 ```
 
-Native benchmarks require Python 3 and run sequentially. Package measurements include elapsed execution time, peak resident memory on macOS and Linux, and test executable bytes before and after gzip level 9. A run writes raw text, JSON samples, and a standalone HTML comparison under the same timestamp in `reports/`. The first toolchain is the baseline. Regenerate the HTML with `task bench-report -- reports/<run>.json`. Each report includes the UTC timestamp, corpus commit, toolchain versions, commands and raw benchmark output. Set `BENCHTIME` to change the default one second per benchmark and `COUNT` to change the default three samples.
+Native benchmarks require Python 3 and run sequentially. Package measurements include elapsed execution time, peak resident memory on macOS and Linux, and test executable bytes before and after gzip level 9. A run writes raw text, JSON samples, and a standalone HTML comparison under the same timestamp in `reports/`. The first toolchain is the baseline. Standard Go benchmarks default to one logical processor. Set `GOMAXPROCS` to compare a different setting. Regenerate the HTML with `task bench-report -- reports/<run>.json`. Each report includes the UTC timestamp, corpus commit, toolchain versions, commands and raw benchmark output. Set `BENCHTIME` to change the default one second per benchmark and `COUNT` to change the default three samples.
 
 ### Adding or fixing a package
 
-1. Add it under its module in `corpus.yaml` (paths are relative to the module
+1. Add it under its module in `corpus.yaml` (paths are relative to the repository
    root), then `task sync`.
 2. `task test`. For a failure, either fix it upstream and bump `ref`, or record
    it:
    - `skip: TestName|OtherTest`: skipped on every target,
    - `skipwasi: true`: the whole package is skipped on wasip1/wasip2,
    - `skipwasi: TestName`: skipped only on wasip1/wasip2,
-   - `stacksize: 64kb`.
+   - `stacksize: 64kb`, or `stacksizewasi: 64kb` for a WASI override.
 3. `task sync` warns when a listed package's test refers to a file outside its
    package (`../something`). Add the path under the module's `extra:` or skip
-   that test. Some warnings are harmless: ntmediabox's are path-traversal
-   strings in a security test, and ntfonts' `../x` is the same kind of thing.
+   that test. Some warnings refer to literal strings used in tests.
 4. `task snippet > repos.snippet.yaml`, commit, and send the snippet to
    tinygo-test-corpus.
 
 The corpus runner sets build tags for a whole repository, not per package, so
 `corpus.yaml` has no `tags:` field.
 
-## Status of the first list
+## Verified coverage
 
-The packages in `corpus.yaml` were chosen by a **static scan**, not a TinyGo
-run: they import only the standard library, `golang.org/x/image`,
-`golang.org/x/text`, `rivo/uniseg` and `tinygo.org/x/...`, following imports
-across NimbleTerminal modules. Expect the first `task test` to fail some of
-them, and prune or add skips from there.
+The upstream harness passed 64 native package runs and 63 on each WASI target
+with TinyGo 0.44.0 and Go 1.27.4 on macOS. XDG runs on native only. The WASI
+filter suites skip the LZW cancellation test. The native benchmark inventory
+covers 36 named cases across eight packages.
+
+CI pins TinyGo 0.45.0 and Go 1.26.11. The upstream runner also needs Go
+1.26.11 or later for ntbrowser. In a local check with these CI versions,
+nthtml/latex panicked on native Linux, exceeded a 60-second limit during
+wasip1 rendering, and failed to compile termios on wasip2.
 
 Left out on purpose:
+
+- nthtml/latex is deferred pending the toolchain failures above.
+- TinyBubbles/tinyhal requires bare-metal legacy driver helpers when built with TinyGo.
 
 - `ntfonts/packs/emoji` and `packs/emoji/sbix`: about 21 MB of embedded Noto
   Color Emoji in every test binary.

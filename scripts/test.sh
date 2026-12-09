@@ -23,11 +23,12 @@ skipped=0
 failures=()
 
 for target in "${targets[@]}"; do
-  while IFS=$'\t' read -r dir skip skipwasi stack; do
+  while IFS=$'\t' read -r dir skip skipwasi stack stackwasi; do
     [[ -n "$ONLY" && ! "$dir" =~ $ONLY ]] && continue
     skips=()
     [[ "$skip" != "-" ]] && skips+=("$skip")
     if [[ "$target" != native ]]; then
+      [[ "$stackwasi" == "-" ]] || stack="$stackwasi"
       if [[ "$skipwasi" == true ]]; then
         skipped=$((skipped + 1))
         continue
@@ -57,5 +58,5 @@ done
 
 echo
 echo "passed $pass, failed $fail, skipped $skipped"
-for f in "${failures[@]}"; do echo "  FAIL $f"; done
+for f in ${failures[@]+"${failures[@]}"}; do echo "  FAIL $f"; done
 ((fail == 0))

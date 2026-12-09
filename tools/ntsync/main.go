@@ -37,6 +37,7 @@ import (
 	"strings"
 
 	"go.yaml.in/yaml/v3"
+	"golang.org/x/mod/modfile"
 )
 
 // CorpusRepo is this repository as the TinyGo corpus runner names it.
@@ -53,16 +54,17 @@ type Module struct {
 	Repo     string    `yaml:"repo"`            // GitHub owner/name, e.g. NimbleTerminal/ntpdf
 	Ref      string    `yaml:"ref"`             // tag, branch or commit to snapshot
 	Name     string    `yaml:"name,omitempty"`  // directory under mods/; default: repo name
-	Extra    []string  `yaml:"extra,omitempty"` // more paths (relative to module root) to copy
+	Extra    []string  `yaml:"extra,omitempty"` // more paths (relative to repository root) to copy
 	Packages []Package `yaml:"packages"`
 }
 
 // Package mirrors a subdir entry of tinygo-test-corpus repos.yaml.
 type Package struct {
-	Pkg       string `yaml:"pkg"`                 // relative to module root; "." for the root
-	Skip      string `yaml:"skip,omitempty"`      // -skip regexp for every target
-	SkipWASI  string `yaml:"skipwasi,omitempty"`  // "true" skips the package on wasip1/2, else a -skip regexp
-	Stacksize string `yaml:"stacksize,omitempty"` // e.g. 64kb
+	Pkg           string `yaml:"pkg"`                // relative to repository root; "." for the root
+	Skip          string `yaml:"skip,omitempty"`     // -skip regexp for every target
+	SkipWASI      string `yaml:"skipwasi,omitempty"` // "true" skips the package on wasip1/2, else a -skip regexp
+	StacksizeWASI string `yaml:"stacksizewasi,omitempty"`
+	Stacksize     string `yaml:"stacksize,omitempty"` // e.g. 64kb
 }
 
 func (m Module) name() string {
@@ -95,7 +97,11 @@ func main() {
 	case "list":
 		runList(man)
 	case "snippet":
-		runSnippet(man)
+		var b []byte
+		b, err = snippet(man)
+		if err == nil {
+			_, err = os.Stdout.Write(b)
+		}
 	default:
 		usage()
 	}
@@ -128,6 +134,20 @@ func load(file string) (*Manifest, error) {
 		if mod.Repo == "" || mod.Ref == "" {
 			return nil, fmt.Errorf("%s: every module needs repo and ref", file)
 		}
+		name := mod.name()
+		if !validPath(name) || name == "." || strings.Contains(name, "/") {
+			return nil, fmt.Errorf("invalid snapshot name %q", name)
+		}
+		for _, p := range mod.Packages {
+			if !validPath(p.Pkg) {
+				return nil, fmt.Errorf("invalid package path %q", p.Pkg)
+			}
+		}
+		for _, e := range mod.Extra {
+			if !validPath(e) || e == "." {
+				return nil, fmt.Errorf("invalid extra path %q", e)
+			}
+		}
 		if seen[mod.name()] {
 			return nil, fmt.Errorf("%s: two modules named %q; set name:", file, mod.name())
 		}
@@ -136,12 +156,20 @@ func load(file string) (*Manifest, error) {
 	return &m, nil
 }
 
+func validPath(s string) bool {
+	return fs.ValidPath(s) && !strings.ContainsAny(s, "\\:\t\n\r") && !strings.Contains("/"+s+"/", "/.git/")
+}
+
 // ---- sync -----------------------------------------------------------------
 
 func runSync(man *Manifest, only, local, outRoot string) error {
 	var re *regexp.Regexp
 	if only != "" {
-		re = regexp.MustCompile(only)
+		var err error
+		re, err = regexp.Compile(only)
+		if err != nil {
+			return err
+		}
 	}
 	tmp, err := os.MkdirTemp("", "ntsync-")
 	if err != nil {
@@ -149,7 +177,20 @@ func runSync(man *Manifest, only, local, outRoot string) error {
 	}
 	defer os.RemoveAll(tmp)
 
+	if err := os.MkdirAll(outRoot, 0755); err != nil {
+		return err
+	}
+	if st, err := os.Lstat(outRoot); err != nil || !st.IsDir() {
+		return fmt.Errorf("invalid snapshot directory %q", outRoot)
+	}
+	stage, err := os.MkdirTemp(outRoot, ".sync-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(stage)
+	names := map[string]bool{}
 	for _, mod := range man.Modules {
+		names[mod.name()] = true
 		if re != nil && !re.MatchString(mod.name()) {
 			continue
 		}
@@ -165,13 +206,46 @@ func runSync(man *Manifest, only, local, outRoot string) error {
 			commit = gitOut(src, "rev-parse", "HEAD")
 		}
 		dst := filepath.Join(outRoot, mod.name())
-		n, warns, err := snapshot(mod, src, dst, commit)
+		n, warns, err := snapshot(mod, src, filepath.Join(stage, "new"), commit)
 		if err != nil {
 			return fmt.Errorf("%s: %w", mod.Repo, err)
+		}
+		old := filepath.Join(stage, "old")
+		renameErr := os.Rename(dst, old)
+		if renameErr != nil && !os.IsNotExist(renameErr) {
+			return renameErr
+		}
+		if err := os.Rename(filepath.Join(stage, "new"), dst); err != nil {
+			if renameErr == nil {
+				if restoreErr := os.Rename(old, dst); restoreErr != nil {
+					return errors.Join(err, restoreErr)
+				}
+			}
+			return err
+		}
+		if err := os.RemoveAll(old); err != nil {
+			return err
 		}
 		fmt.Printf("%-14s %-10s %3d packages kept\n", mod.name(), mod.Ref, n)
 		for _, w := range warns {
 			fmt.Printf("  warning: %s\n", w)
+		}
+	}
+	if only == "" {
+		entries, err := os.ReadDir(outRoot)
+		if err != nil {
+			return err
+		}
+		for _, e := range entries {
+			if !e.IsDir() || names[e.Name()] {
+				continue
+			}
+			dir := filepath.Join(outRoot, e.Name())
+			if st, err := os.Lstat(filepath.Join(dir, "CORPUS_SOURCE.txt")); err == nil && st.Mode().IsRegular() {
+				if err := os.RemoveAll(dir); err != nil {
+					return err
+				}
+			}
 		}
 	}
 	return nil
@@ -261,7 +335,10 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 	}
 	replaces := map[string]map[string]string{} // module root -> module path -> replacement root
 	for r := range roots {
-		replaces[r] = localReplaces(src, r)
+		replaces[r], err = localReplaces(src, r)
+		if err != nil {
+			return 0, nil, err
+		}
 	}
 
 	keep := map[string]bool{}    // package dirs, relative to src
@@ -271,6 +348,9 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 	queue := []string{}
 	for _, p := range mod.Packages {
 		rel := path.Clean(p.Pkg)
+		if err := checkSource(src, rel); err != nil {
+			return 0, nil, err
+		}
 		if !hasGo(filepath.Join(src, rel)) {
 			return 0, nil, fmt.Errorf("package %q has no Go files at %s", p.Pkg, mod.Ref)
 		}
@@ -280,6 +360,9 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 	for len(queue) > 0 {
 		dir := queue[0]
 		queue = queue[1:]
+		if err := checkSource(src, dir); err != nil {
+			return 0, nil, err
+		}
 		if keep[dir] {
 			continue
 		}
@@ -287,6 +370,9 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 		home := modOf(dir)
 		modules[home] = true
 		for _, target := range replaces[home] {
+			if err := checkSource(src, target); err != nil {
+				return 0, nil, err
+			}
 			modules[target] = true // go needs a replacement's go.mod even if unused
 		}
 		info, err := scanDir(filepath.Join(src, dir))
@@ -304,6 +390,9 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 				}
 			}
 			rel := path.Join(owner, strings.TrimPrefix(strings.TrimPrefix(im, roots[owner]), "/"))
+			if !validPath(rel) {
+				return 0, nil, fmt.Errorf("invalid import path %q", im)
+			}
 			if hasGo(filepath.Join(src, rel)) {
 				queue = append(queue, rel)
 			}
@@ -328,9 +417,11 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 		return 0, nil, err
 	}
 	// Repository-level legal files, and each module's go.mod/go.sum.
-	copyMatching(src, dst, ".", func(n string) bool {
+	if err := copyMatching(src, dst, ".", func(n string) bool {
 		return strings.HasPrefix(n, "LICENSE") || strings.HasPrefix(n, "NOTICE") || strings.HasPrefix(n, "THIRD_PARTY")
-	})
+	}); err != nil {
+		return 0, nil, err
+	}
 	for r := range modules {
 		if err := copyMatching(src, dst, r, func(n string) bool {
 			return n == "go.mod" || n == "go.sum" || strings.HasPrefix(n, "LICENSE")
@@ -345,8 +436,11 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 		}
 	}
 	for t := range trees {
+		if err := checkSource(src, t); err != nil {
+			return 0, nil, err
+		}
 		if err := copyTree(filepath.Join(src, t), filepath.Join(dst, t)); err != nil {
-			warns = append(warns, err.Error())
+			return 0, nil, err
 		}
 	}
 
@@ -373,6 +467,9 @@ func findModules(src string) (map[string]string, error) {
 			return filepath.SkipDir
 		}
 		if !d.IsDir() && d.Name() == "go.mod" {
+			if d.Type()&fs.ModeSymlink != 0 {
+				return fmt.Errorf("unsupported snapshot symlink %s", p)
+			}
 			mp, err := modulePath(p)
 			if err != nil {
 				return fmt.Errorf("%s: %w", p, err)
@@ -387,38 +484,28 @@ func findModules(src string) (map[string]string, error) {
 
 // localReplaces reads `replace X => ./dir` or `../dir` lines from a module's
 // go.mod and returns module path -> replacement root, relative to the repo.
-func localReplaces(src, root string) map[string]string {
+func localReplaces(src, root string) (map[string]string, error) {
 	out := map[string]string{}
 	b, err := os.ReadFile(filepath.Join(src, root, "go.mod"))
 	if err != nil {
-		return out
+		return nil, err
 	}
-	inBlock := false
-	for _, l := range strings.Split(string(b), "\n") {
-		l = strings.TrimSpace(l)
-		switch {
-		case l == "replace (":
-			inBlock = true
-			continue
-		case inBlock && l == ")":
-			inBlock = false
-			continue
-		case strings.HasPrefix(l, "replace "):
-			l = strings.TrimPrefix(l, "replace ")
-		case !inBlock:
-			continue
-		}
-		lhs, rhs, ok := strings.Cut(l, "=>")
-		if !ok {
-			continue
-		}
-		target := strings.Fields(rhs)
-		if len(target) == 0 || !(strings.HasPrefix(target[0], "./") || strings.HasPrefix(target[0], "../")) {
-			continue
-		}
-		out[strings.Fields(lhs)[0]] = path.Clean(path.Join(root, target[0]))
+	mf, err := modfile.Parse("go.mod", b, nil)
+	if err != nil {
+		return nil, err
 	}
-	return out
+	for _, rep := range mf.Replace {
+		if rep.New.Version != "" {
+			continue
+		}
+		target := rep.New.Path
+		rel := path.Join(root, target)
+		if filepath.IsAbs(target) || !validPath(rel) {
+			return nil, fmt.Errorf("%s/go.mod: replacement %q leaves the repository", root, target)
+		}
+		out[rep.Old.Path] = rel
+	}
+	return out, nil
 }
 
 func copyMatching(src, dst, dir string, want func(name string) bool) error {
@@ -427,6 +514,9 @@ func copyMatching(src, dst, dir string, want func(name string) bool) error {
 		return err
 	}
 	for _, e := range ents {
+		if e.Type()&fs.ModeSymlink != 0 && want(e.Name()) {
+			return fmt.Errorf("unsupported snapshot symlink %s", filepath.Join(dir, e.Name()))
+		}
 		if e.Type().IsRegular() && want(e.Name()) {
 			if err := copyFile(filepath.Join(src, dir, e.Name()), filepath.Join(dst, dir, e.Name())); err != nil {
 				return err
@@ -530,7 +620,10 @@ func copyFile(src, dst string) error {
 		return err
 	}
 	defer in.Close()
-	st, _ := in.Stat()
+	st, err := in.Stat()
+	if err != nil {
+		return err
+	}
 	out, err := os.OpenFile(dst, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, st.Mode().Perm())
 	if err != nil {
 		return err
@@ -542,10 +635,31 @@ func copyFile(src, dst string) error {
 	return out.Close()
 }
 
+func checkSource(root, rel string) error {
+	if !validPath(rel) {
+		return fmt.Errorf("invalid source path %q", rel)
+	}
+	current := root
+	for _, part := range strings.Split(rel, "/") {
+		current = filepath.Join(current, part)
+		st, err := os.Lstat(current)
+		if err != nil {
+			return err
+		}
+		if st.Mode()&fs.ModeSymlink != 0 {
+			return fmt.Errorf("unsupported snapshot symlink %s", current)
+		}
+	}
+	return nil
+}
+
 func copyTree(src, dst string) error {
-	st, err := os.Stat(src)
+	st, err := os.Lstat(src)
 	if err != nil {
 		return fmt.Errorf("missing %s", src)
+	}
+	if st.Mode()&fs.ModeSymlink != 0 {
+		return fmt.Errorf("unsupported snapshot symlink %s", src)
 	}
 	if !st.IsDir() {
 		return copyFile(src, dst)
@@ -562,7 +676,7 @@ func copyTree(src, dst string) error {
 			return nil
 		}
 		if !d.Type().IsRegular() {
-			return nil
+			return fmt.Errorf("unsupported snapshot file %s", p)
 		}
 		return copyFile(p, filepath.Join(dst, rel))
 	})
@@ -605,7 +719,18 @@ func runVerify(man *Manifest) error {
 		sort.Strings(diffs)
 		return fmt.Errorf("mods/ does not match corpus.yaml; run `ntsync sync`:\n  %s", strings.Join(diffs, "\n  "))
 	}
-	fmt.Println("mods/ matches corpus.yaml")
+	expected, err := snippet(man)
+	if err != nil {
+		return err
+	}
+	actual, err := os.ReadFile("repos.snippet.yaml")
+	if err != nil {
+		return err
+	}
+	if !bytes.Equal(expected, actual) {
+		return errors.New("repos.snippet.yaml differs; regenerate it with go run ./tools/ntsync snippet")
+	}
+	fmt.Println("mods/ and repos.snippet.yaml match corpus.yaml")
 	return nil
 }
 
@@ -635,7 +760,7 @@ func pkgDir(mod Module, p Package) string {
 func runList(man *Manifest) {
 	for _, mod := range man.Modules {
 		for _, p := range mod.Packages {
-			fmt.Printf("%s\t%s\t%s\t%s\n", pkgDir(mod, p), dash(p.Skip), dash(p.SkipWASI), dash(p.Stacksize))
+			fmt.Printf("%s\t%s\t%s\t%s\t%s\n", pkgDir(mod, p), dash(p.Skip), dash(p.SkipWASI), dash(p.Stacksize), dash(p.StacksizeWASI))
 		}
 	}
 }
@@ -647,33 +772,23 @@ func dash(s string) string {
 	return s
 }
 
-func runSnippet(man *Manifest) {
-	var b strings.Builder
-	fmt.Fprintf(&b, "- repo: %s\n  skip: true # no tests at the repository root\n  subdirs:\n", CorpusRepo)
+func snippet(man *Manifest) ([]byte, error) {
+	entry := struct {
+		Repo    string    `yaml:"repo"`
+		Skip    bool      `yaml:"skip"`
+		Subdirs []Package `yaml:"subdirs"`
+	}{Repo: CorpusRepo, Skip: true}
 	for _, mod := range man.Modules {
-		fmt.Fprintf(&b, "  # %s@%s\n", mod.Repo, mod.Ref)
 		for _, p := range mod.Packages {
-			fmt.Fprintf(&b, "  - pkg: %s\n", pkgDir(mod, p))
-			if p.Skip != "" {
-				fmt.Fprintf(&b, "    skip: %s\n", yamlStr(p.Skip))
-			}
-			if p.SkipWASI != "" {
-				fmt.Fprintf(&b, "    skipwasi: %s\n", yamlStr(p.SkipWASI))
-			}
-			if p.Stacksize != "" {
-				fmt.Fprintf(&b, "    stacksize: %s\n", p.Stacksize)
-			}
+			p.Pkg = pkgDir(mod, p)
+			entry.Subdirs = append(entry.Subdirs, p)
 		}
 	}
-	fmt.Print(b.String())
-}
-
-func yamlStr(s string) string {
-	if s == "true" {
-		return s
+	var b bytes.Buffer
+	enc := yaml.NewEncoder(&b)
+	enc.SetIndent(2)
+	if err := enc.Encode([]any{entry}); err != nil {
+		return nil, err
 	}
-	if strings.ContainsAny(s, ":#|{}[]") {
-		return fmt.Sprintf("%q", s)
-	}
-	return s
+	return b.Bytes(), enc.Close()
 }

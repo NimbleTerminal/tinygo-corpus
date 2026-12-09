@@ -14,7 +14,7 @@ work="$root/.harness"
 targets=("${@:-native wasip1 wasip2}")
 read -r -a targets <<<"${targets[*]}"
 
-mkdir -p "$work/run/NimbleTerminal"
+mkdir -p "$work/run/_corpus/NimbleTerminal"
 if [[ -d "$work/runner/.git" ]]; then
   git -C "$work/runner" pull -q
 else
@@ -23,7 +23,7 @@ fi
 (cd "$work/runner" && go build -o "$work/corpus-runner" .)
 
 (cd "$root" && go run ./tools/ntsync snippet) >"$work/repos.yaml"
-ln -sfn "$root" "$work/run/NimbleTerminal/tinygo-corpus"
+ln -sfn "$root" "$work/run/_corpus/NimbleTerminal/tinygo-corpus"
 
 status=0
 cd "$work/run"
@@ -31,6 +31,6 @@ for target in "${targets[@]}"; do
   flag=()
   [[ "$target" != native ]] && flag=("-$target")
   echo "== $target"
-  "$work/corpus-runner" -config "$work/repos.yaml" -no-update -k -run 'NimbleTerminal/' "${flag[@]}" || status=1
+  "$work/corpus-runner" -config "$work/repos.yaml" -no-update -k -run 'NimbleTerminal/' ${flag[@]+"${flag[@]}"} || status=1
 done
 exit $status

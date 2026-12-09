@@ -1,7 +1,7 @@
 # NimbleTerminal TinyGo corpus manifest.
 #
 # Each module is snapshotted at `ref` into mods/<name>/ by `ntsync sync`.
-# Packages are relative to the module root. Their fields mirror a subdir
+# Packages are relative to the repository root. Their fields mirror a subdir
 # entry in dgryski/tinygo-test-corpus repos.yaml:
 #   skip:      -skip regexp, every target
 #   skipwasi:  true to skip the package on wasip1/wasip2, or a -skip regexp
@@ -9,9 +9,7 @@
 # The corpus runner sets build tags per repository, not per package, so
 # there is no tags: field here.
 #
-# This first list came from a static import scan (stdlib, x/image, x/text
-# and tinygo.org deps only, followed transitively). Nothing here has been
-# run under TinyGo yet: run `task test` and prune or add skips.
+# Native, wasip1 and wasip2 have been exercised with TinyGo 0.44.0.
 
 modules:
   - repo: NimbleTerminal/TinyBubbles
@@ -20,7 +18,6 @@ modules:
       - pkg: .
       - pkg: layout
       - pkg: tinycharts
-      - pkg: tinyhal
       - pkg: tinyhal/workbench
       - pkg: tinytea
       - pkg: tinytea/choice
@@ -51,6 +48,7 @@ modules:
       - pkg: native/displaylist
       - pkg: native/doc
       - pkg: native/filter
+        skipwasi: TestLZWReaderPeriodicCancellationAndPreservesUnderlyingIOError
       - pkg: native/internal/rasterx
       - pkg: native/inventory
       - pkg: native/raster
@@ -125,11 +123,6 @@ modules:
     packages:
       - pkg: .
 
-  - repo: NimbleTerminal/nthtml
-    ref: v0.8.0
-    packages:
-      - pkg: latex
-
   - repo: NimbleTerminal/ntsvg
     ref: v0.6.0
     packages:
@@ -139,6 +132,7 @@ modules:
     ref: v0.2.0
     packages:
       - pkg: internal/xdg
+        skipwasi: true
 
   - repo: NimbleTerminal/ntmediabox
     ref: v0.2.0

@@ -1,88 +1,73 @@
 - repo: NimbleTerminal/tinygo-corpus
-  skip: true # no tests at the repository root
+  skip: true
   subdirs:
-  # NimbleTerminal/TinyBubbles@22869958f78aceebc5b3b23c0a1379f6f65226f0
-  - pkg: mods/TinyBubbles
-  - pkg: mods/TinyBubbles/layout
-  - pkg: mods/TinyBubbles/tinycharts
-  - pkg: mods/TinyBubbles/tinyhal
-  - pkg: mods/TinyBubbles/tinyhal/workbench
-  - pkg: mods/TinyBubbles/tinytea
-  - pkg: mods/TinyBubbles/tinytea/choice
-  - pkg: mods/TinyBubbles/tinytea/dialog
-  - pkg: mods/TinyBubbles/tinytea/list
-  - pkg: mods/TinyBubbles/tinytea/progress
-  - pkg: mods/TinyBubbles/tinytea/status
-  - pkg: mods/TinyBubbles/tinytea/value
-  - pkg: mods/TinyBubbles/tinytea/viewport
-  - pkg: mods/TinyBubbles/widgets/choice
-  - pkg: mods/TinyBubbles/widgets/dialog
-  - pkg: mods/TinyBubbles/widgets/list
-  - pkg: mods/TinyBubbles/widgets/progress
-  - pkg: mods/TinyBubbles/widgets/status
-  - pkg: mods/TinyBubbles/widgets/value
-  - pkg: mods/TinyBubbles/widgets/viewport
-  # NimbleTerminal/ntpdf@v0.7.1
-  - pkg: mods/ntpdf/native
-  - pkg: mods/ntpdf/native/color
-  - pkg: mods/ntpdf/native/content
-  - pkg: mods/ntpdf/native/cos
-  - pkg: mods/ntpdf/native/crypt
-  - pkg: mods/ntpdf/native/displaylist
-  - pkg: mods/ntpdf/native/doc
-  - pkg: mods/ntpdf/native/filter
-  - pkg: mods/ntpdf/native/internal/rasterx
-  - pkg: mods/ntpdf/native/inventory
-  - pkg: mods/ntpdf/native/raster
-    stacksize: 256kb
-  - pkg: mods/ntpdf/native/text
-  # NimbleTerminal/nt3d@v0.14.0
-  - pkg: mods/nt3d/math
-  - pkg: mods/nt3d/geo
-  - pkg: mods/nt3d/collide
-  - pkg: mods/nt3d/aabbtree
-  - pkg: mods/nt3d/sh
-  - pkg: mods/nt3d/cam
-  - pkg: mods/nt3d/cam/curve
-  - pkg: mods/nt3d/cam/ease
-  - pkg: mods/nt3d/cam/frames
-  - pkg: mods/nt3d/cam/spec
-  # NimbleTerminal/ntfonts@v0.3.1
-  - pkg: mods/ntfonts
-  - pkg: mods/ntfonts/packs/internal/notice
-  - pkg: mods/ntfonts/packs/internal/pack
-  # NimbleTerminal/ntlayout@v0.1.0
-  - pkg: mods/ntlayout
-  - pkg: mods/ntlayout/round
-  - pkg: mods/ntlayout/spatial
-  # NimbleTerminal/ntpicture@v0.2.0
-  - pkg: mods/ntpicture/animation
-  - pkg: mods/ntpicture/decoders
-  - pkg: mods/ntpicture/internal/imageview
-  # NimbleTerminal/ntrecord@v0.3.0
-  - pkg: mods/ntrecord/asciicast
-  - pkg: mods/ntrecord/internal/boundaries
-    skip: TestRepositoryRespectsBoundaries
-  - pkg: mods/ntrecord/internal/theme
-  # NimbleTerminal/ntshim@v0.6.1
-  - pkg: mods/ntshim/audio
-  - pkg: mods/ntshim/flintchart
-    skip: TestVendoredBundlesMatchProvenance
-  - pkg: mods/ntshim/pdfium
-  # NimbleTerminal/booba@v0.13.1
-  - pkg: mods/booba/actions
-    stacksize: 256kb
-  - pkg: mods/booba/sip
-  # NimbleTerminal/ntactor@v0.3.0
-  - pkg: mods/ntactor
-  # NimbleTerminal/nthtml@v0.8.0
-  - pkg: mods/nthtml/latex
-  # NimbleTerminal/ntsvg@v0.6.0
-  - pkg: mods/ntsvg/stage
-  # NimbleTerminal/ntopenwith@v0.2.0
-  - pkg: mods/ntopenwith/internal/xdg
-  # NimbleTerminal/ntmediabox@v0.2.0
-  - pkg: mods/ntmediabox/pkg/mediabox
-  # NimbleTerminal/ntbrowser@v0.3.1
-  - pkg: mods/ntbrowser/devtools
-  - pkg: mods/ntbrowser/diagnostics
+    - pkg: mods/TinyBubbles
+    - pkg: mods/TinyBubbles/layout
+    - pkg: mods/TinyBubbles/tinycharts
+    - pkg: mods/TinyBubbles/tinyhal/workbench
+    - pkg: mods/TinyBubbles/tinytea
+    - pkg: mods/TinyBubbles/tinytea/choice
+    - pkg: mods/TinyBubbles/tinytea/dialog
+    - pkg: mods/TinyBubbles/tinytea/list
+    - pkg: mods/TinyBubbles/tinytea/progress
+    - pkg: mods/TinyBubbles/tinytea/status
+    - pkg: mods/TinyBubbles/tinytea/value
+    - pkg: mods/TinyBubbles/tinytea/viewport
+    - pkg: mods/TinyBubbles/widgets/choice
+    - pkg: mods/TinyBubbles/widgets/dialog
+    - pkg: mods/TinyBubbles/widgets/list
+    - pkg: mods/TinyBubbles/widgets/progress
+    - pkg: mods/TinyBubbles/widgets/status
+    - pkg: mods/TinyBubbles/widgets/value
+    - pkg: mods/TinyBubbles/widgets/viewport
+    - pkg: mods/ntpdf/native
+    - pkg: mods/ntpdf/native/color
+    - pkg: mods/ntpdf/native/content
+    - pkg: mods/ntpdf/native/cos
+    - pkg: mods/ntpdf/native/crypt
+    - pkg: mods/ntpdf/native/displaylist
+    - pkg: mods/ntpdf/native/doc
+    - pkg: mods/ntpdf/native/filter
+      skipwasi: TestLZWReaderPeriodicCancellationAndPreservesUnderlyingIOError
+    - pkg: mods/ntpdf/native/internal/rasterx
+    - pkg: mods/ntpdf/native/inventory
+    - pkg: mods/ntpdf/native/raster
+      stacksize: 256kb
+    - pkg: mods/ntpdf/native/text
+    - pkg: mods/nt3d/math
+    - pkg: mods/nt3d/geo
+    - pkg: mods/nt3d/collide
+    - pkg: mods/nt3d/aabbtree
+    - pkg: mods/nt3d/sh
+    - pkg: mods/nt3d/cam
+    - pkg: mods/nt3d/cam/curve
+    - pkg: mods/nt3d/cam/ease
+    - pkg: mods/nt3d/cam/frames
+    - pkg: mods/nt3d/cam/spec
+    - pkg: mods/ntfonts
+    - pkg: mods/ntfonts/packs/internal/notice
+    - pkg: mods/ntfonts/packs/internal/pack
+    - pkg: mods/ntlayout
+    - pkg: mods/ntlayout/round
+    - pkg: mods/ntlayout/spatial
+    - pkg: mods/ntpicture/animation
+    - pkg: mods/ntpicture/decoders
+    - pkg: mods/ntpicture/internal/imageview
+    - pkg: mods/ntrecord/asciicast
+    - pkg: mods/ntrecord/internal/boundaries
+      skip: TestRepositoryRespectsBoundaries
+    - pkg: mods/ntrecord/internal/theme
+    - pkg: mods/ntshim/audio
+    - pkg: mods/ntshim/flintchart
+      skip: TestVendoredBundlesMatchProvenance
+    - pkg: mods/ntshim/pdfium
+    - pkg: mods/booba/actions
+      stacksize: 256kb
+    - pkg: mods/booba/sip
+    - pkg: mods/ntactor
+    - pkg: mods/ntsvg/stage
+    - pkg: mods/ntopenwith/internal/xdg
+      skipwasi: "true"
+    - pkg: mods/ntmediabox/pkg/mediabox
+    - pkg: mods/ntbrowser/devtools
+    - pkg: mods/ntbrowser/diagnostics
