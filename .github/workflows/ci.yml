@@ -39,6 +39,9 @@ jobs:
         with:
           go-version: '1.26.11'
           cache-dependency-path: mods/*/go.sum
+      - name: Install xz for WASI tool archives
+        if: matrix.target != 'native'
+        run: apt-get update && apt-get install -y --no-install-recommends xz-utils
       - uses: bytecodealliance/actions/wasmtime/setup@7ee36389ead2e51422087f820a7e17e39811b05f
         if: matrix.target != 'native'
         with:
@@ -64,6 +67,8 @@ jobs:
         with:
           go-version: '1.26.11'
           cache-dependency-path: mods/*/go.sum
+      - name: Install xz for WASI tool archives
+        run: apt-get update && apt-get install -y --no-install-recommends xz-utils
       - uses: bytecodealliance/actions/wasmtime/setup@7ee36389ead2e51422087f820a7e17e39811b05f
         with:
           version: "51.0.0"

@@ -8,12 +8,14 @@ fi
 
 packages=()
 stacks=()
+repo_tags=()
 list=$(go run ./tools/ntsync list)
-while IFS=$'\t' read -r dir skip skipwasi stack stackwasi; do
+while IFS=$'\t' read -r dir skip skipwasi stack stackwasi tags; do
   [[ -n "${ONLY:-}" && ! "$dir" =~ $ONLY ]] && continue
   if grep -Eq '^func[[:space:]]+Benchmark[^[:space:](]*[[:space:]]*\(' "$dir"/*_test.go 2>/dev/null; then
     packages+=("$dir")
     stacks+=("$stack")
+    repo_tags+=("$tags")
   fi
 done <<< "$list"
 if (( ${#packages[@]} == 0 )); then
@@ -55,6 +57,7 @@ failed=0
     for i in "${!packages[@]}"; do
       dir=${packages[i]}
       args=(test -c -o "$binary")
+      [[ "${repo_tags[i]}" == - ]] || args+=("-tags=${repo_tags[i]}")
       flags=('-test.run=^$' "-test.bench=${BENCH:-.}" "-test.benchtime=${BENCHTIME:-1s}" "-test.count=${COUNT:-3}" -test.benchmem)
       if [[ "$version" == "tinygo version "* ]]; then
         args+=("-gc=${GC:-precise}")

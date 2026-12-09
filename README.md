@@ -84,8 +84,8 @@ Executable and gzip sizes include the toolchains' default debug information.
 4. `task snippet > repos.snippet.yaml`, commit, and send the snippet to
    tinygo-test-corpus.
 
-The corpus runner sets build tags for a whole repository, not per package, so
-`corpus.yaml` has no `tags:` field.
+The top-level `tags: noasm` setting selects portable implementations for every
+package, including the x/image vector rasterizer on linux/amd64.
 
 ## Verified coverage
 

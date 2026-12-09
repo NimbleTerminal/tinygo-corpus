@@ -34,12 +34,12 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/gofrs/flock"
 	"go.yaml.in/yaml/v3"
 	"golang.org/x/mod/modfile"
-	"strconv"
 )
 
 // CorpusRepo is this repository as the TinyGo corpus runner names it.
@@ -49,6 +49,7 @@ const CorpusRepo = "NimbleTerminal/tinygo-corpus"
 const ModsDir = "mods"
 
 type Manifest struct {
+	Tags    string   `yaml:"tags,omitempty"`
 	Modules []Module `yaml:"modules"`
 }
 
@@ -325,13 +326,17 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 	var warns []string
 	required := map[string]bool{}
 	onLink := func(rel string) error {
-		if path.Base(rel) == "go.mod" || strings.HasSuffix(rel, ".go") {
+		name := path.Base(rel)
+		if name == "go.mod" || name == "go.sum" || strings.HasSuffix(name, ".go") || legalFile(name) {
 			return fmt.Errorf("required source is a symlink: %s", rel)
 		}
 		for parent := rel; parent != "."; parent = path.Dir(parent) {
 			if required[parent] {
 				return fmt.Errorf("embedded path is a symlink: %s", rel)
 			}
+		}
+		if st, err := os.Stat(filepath.Join(src, rel)); err == nil && st.IsDir() {
+			return nil
 		}
 		warns = append(warns, "skipping symlink "+rel)
 		return nil
@@ -441,7 +446,8 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 				return 0, nil, err
 			}
 			if len(matches) == 0 {
-				return 0, nil, fmt.Errorf("embed pattern %q in %s has no matches", e, dir)
+				warns = append(warns, fmt.Sprintf("embed pattern %q in %s has no matches", e, dir))
+				continue
 			}
 			for _, match := range matches {
 				rel := path.Join(dir, match)
@@ -467,7 +473,7 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 	}
 	// Repository-level legal files, and each module's go.mod/go.sum.
 	if err := copyMatching(src, dst, onLink, ".", func(n string) bool {
-		return strings.HasPrefix(n, "LICENSE") || strings.HasPrefix(n, "NOTICE") || strings.HasPrefix(n, "THIRD_PARTY")
+		return legalFile(n)
 	}); err != nil {
 		return 0, nil, err
 	}
@@ -555,6 +561,10 @@ func localReplaces(src, root string) (map[string]string, error) {
 		out[rep.Old.Path] = rel
 	}
 	return out, nil
+}
+
+func legalFile(name string) bool {
+	return strings.HasPrefix(name, "LICENSE") || strings.HasPrefix(name, "NOTICE") || strings.HasPrefix(name, "THIRD_PARTY")
 }
 
 func copyMatching(src, dst string, onLink func(string) error, dir string, want func(name string) bool) error {
@@ -831,7 +841,7 @@ func pkgDir(mod Module, p Package) string {
 func runList(man *Manifest) {
 	for _, mod := range man.Modules {
 		for _, p := range mod.Packages {
-			fmt.Printf("%s\t%s\t%s\t%s\t%s\n", pkgDir(mod, p), dash(p.Skip), dash(p.SkipWASI), dash(p.Stacksize), dash(p.StacksizeWASI))
+			fmt.Printf("%s\t%s\t%s\t%s\t%s\t%s\n", pkgDir(mod, p), dash(p.Skip), dash(p.SkipWASI), dash(p.Stacksize), dash(p.StacksizeWASI), dash(man.Tags))
 		}
 	}
 }
@@ -846,9 +856,10 @@ func dash(s string) string {
 func snippet(man *Manifest) ([]byte, error) {
 	entry := struct {
 		Repo    string    `yaml:"repo"`
+		Tags    string    `yaml:"tags,omitempty"`
 		Skip    bool      `yaml:"skip"`
 		Subdirs []Package `yaml:"subdirs"`
-	}{Repo: CorpusRepo, Skip: true}
+	}{Repo: CorpusRepo, Skip: true, Tags: man.Tags}
 	comments := map[int]string{}
 	for _, mod := range man.Modules {
 		comments[len(entry.Subdirs)] = mod.Repo + "@" + mod.Ref

@@ -7,11 +7,11 @@
 #   skipwasi:  true to skip the package on wasip1/wasip2, or a -skip regexp
 #   stacksize: e.g. 64kb
 #   stacksizewasi: optional WASI override
-# The corpus runner sets build tags per repository, not per package, so
-# there is no tags: field here.
+# tags applies to every package in the repository.
 #
 # Native, wasip1 and wasip2 have been exercised with TinyGo 0.44.0.
 
+tags: noasm
 modules:
   - repo: NimbleTerminal/TinyBubbles
     ref: 22869958f78aceebc5b3b23c0a1379f6f65226f0 # no release tag yet
@@ -44,6 +44,7 @@ modules:
       - pkg: native
       - pkg: native/color
       - pkg: native/content
+        stacksize: 256kb
       - pkg: native/cos
       - pkg: native/crypt
       - pkg: native/displaylist

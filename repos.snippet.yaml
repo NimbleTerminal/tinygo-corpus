@@ -1,4 +1,5 @@
 - repo: NimbleTerminal/tinygo-corpus
+  tags: noasm
   skip: true
   subdirs:
   # NimbleTerminal/TinyBubbles@22869958f78aceebc5b3b23c0a1379f6f65226f0
@@ -25,6 +26,7 @@
   - pkg: mods/ntpdf/native
   - pkg: mods/ntpdf/native/color
   - pkg: mods/ntpdf/native/content
+    stacksize: 256kb
   - pkg: mods/ntpdf/native/cos
   - pkg: mods/ntpdf/native/crypt
   - pkg: mods/ntpdf/native/displaylist

@@ -23,7 +23,7 @@ skipped=0
 failures=()
 
 for target in "${targets[@]}"; do
-  while IFS=$'\t' read -r dir skip skipwasi stack stackwasi; do
+  while IFS=$'\t' read -r dir skip skipwasi stack stackwasi tags; do
     [[ -n "$ONLY" && ! "$dir" =~ $ONLY ]] && continue
     skips=()
     [[ "$skip" != "-" ]] && skips+=("$skip")
@@ -35,7 +35,8 @@ for target in "${targets[@]}"; do
       fi
       [[ "$skipwasi" != "-" ]] && skips+=("$skipwasi")
     fi
-    args=(test "-target=${target/native/}" "-gc=$GC" "-tags=runtime_asserts")
+    [[ "$tags" == - ]] && tags=""
+    args=(test "-target=${target/native/}" "-gc=$GC" "-tags=runtime_asserts${tags:+ $tags}")
     [[ "$stack" != "-" ]] && args+=("-stack-size=$stack")
     if ((${#skips[@]})); then
       args+=("-skip=$(IFS='|'; echo "${skips[*]}")")
