@@ -41,7 +41,7 @@ scripts/harness.sh    the same, through the real dgryski runner
 
 ## Workflow
 
-Testing the complete corpus needs Go 1.26.11+, [TinyGo](https://tinygo.org/getting-started/install/) and
+Testing the complete corpus needs Go 1.27.1+, [TinyGo](https://tinygo.org/getting-started/install/) and
 [Task](https://taskfile.dev) (or run the commands under each task directly).
 
 ```sh

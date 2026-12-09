@@ -15,20 +15,30 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.26.11'
+          go-version: '1.27.1'
       - run: go test ./tools/...
       - name: mods/ matches corpus.yaml
         run: go run ./tools/ntsync verify
 
   tinygo:
+    name: tinygo ${{ matrix.tinygo }} (${{ matrix.target }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # The dev build is what the upstream corpus will meet. Its failures are
+    # reported but do not fail the workflow: they may be TinyGo regressions.
+    continue-on-error: ${{ matrix.tinygo == 'dev' }}
     strategy:
       fail-fast: false
       matrix:
         target: [native, wasip1, wasip2]
+        tinygo: ['0.45.0', dev]
+        include:
+          - tinygo: '0.45.0'
+            image: tinygo/tinygo:0.45.0
+          - tinygo: dev
+            image: tinygo/tinygo-dev:latest
     container:
-      image: tinygo/tinygo:0.45.0
+      image: ${{ matrix.image }}
       # Actions writes runner-mounted files; the image defaults to a different UID.
       options: --user 0
     steps:
@@ -37,7 +47,7 @@ jobs:
         run: git config --system --add safe.directory "$GITHUB_WORKSPACE"
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.26.11'
+          go-version: '1.27.1'
           cache-dependency-path: mods/*/go.sum
       - name: Install xz for WASI tool archives
         if: matrix.target != 'native'
@@ -50,6 +60,7 @@ jobs:
         if: matrix.target != 'native'
         with:
           version: "1.263.0"
+      - run: tinygo version
       - name: tinygo test (${{ matrix.target }})
         run: scripts/test.sh ${{ matrix.target }}
 
@@ -65,7 +76,7 @@ jobs:
       - run: git config --system --add safe.directory "$GITHUB_WORKSPACE"
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.26.11'
+          go-version: '1.27.1'
           cache-dependency-path: mods/*/go.sum
       - name: Install xz for WASI tool archives
         run: apt-get update && apt-get install -y --no-install-recommends xz-utils
