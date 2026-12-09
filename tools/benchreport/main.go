@@ -25,6 +25,7 @@ type Run struct {
 	Toolchains []Toolchain `json:"toolchains"`
 }
 type Toolchain struct {
+	Procs      int       `json:"gomaxprocs,omitempty"`
 	Name       string    `json:"name"`
 	Version    string    `json:"version,omitempty"`
 	Executable string    `json:"executable,omitempty"`
@@ -67,7 +68,9 @@ func parse(path string) (Run, error) {
 		case "host":
 			r.Host = value
 		case "cpu":
-			r.CPU = value
+			if t == nil {
+				r.CPU = value
+			}
 		case "target":
 			r.Target = value
 		case "commit":
@@ -85,6 +88,13 @@ func parse(path string) (Run, error) {
 		case "toolchain":
 			if t != nil {
 				t.Version = value
+			}
+		case "benchmark procs":
+			if t != nil {
+				t.Procs, err = strconv.Atoi(value)
+				if err != nil {
+					return r, err
+				}
 			}
 		case "executable":
 			if t != nil {
@@ -124,7 +134,8 @@ func parse(path string) (Run, error) {
 			s := Sample{Name: fields[0], Iterations: n, Metrics: map[string]float64{}}
 			// Go appends GOMAXPROCS to benchmark names. TinyGo prints the bare name.
 			if strings.HasPrefix(t.Version, "go version ") {
-				if m := suffix.FindStringSubmatch(s.Name); m != nil {
+				s.CPUs = t.Procs
+				if m := suffix.FindStringSubmatch(s.Name); m != nil && t.Procs != 1 && (t.Procs == 0 || strconv.Itoa(t.Procs) == m[1]) {
 					s.CPUs, _ = strconv.Atoi(m[1])
 					s.Name = strings.TrimSuffix(s.Name, m[0])
 				}
@@ -173,9 +184,11 @@ func summarize(r Run) page {
 		for _, p := range t.Packages {
 			if p.Failure != "" {
 				out.Failures = append(out.Failures, p.Failure)
-				continue
 			}
 			for unit, v := range p.Metrics {
+				if p.Failure != "" {
+					continue
+				}
 				add(i, key{p.Name, "Package · " + unit}, v)
 			}
 			for _, s := range p.Samples {

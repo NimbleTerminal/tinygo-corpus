@@ -9,7 +9,7 @@ fi
 packages=()
 stacks=()
 list=$(go run ./tools/ntsync list)
-while IFS=$'\t' read -r dir skip skipwasi stack; do
+while IFS=$'\t' read -r dir skip skipwasi stack stackwasi; do
   [[ -n "${ONLY:-}" && ! "$dir" =~ $ONLY ]] && continue
   if grep -Eq '^func[[:space:]]+Benchmark[^[:space:](]*[[:space:]]*\(' "$dir"/*_test.go 2>/dev/null; then
     packages+=("$dir")
@@ -49,6 +49,9 @@ failed=0
     echo
     echo "toolchain: $version"
     echo "executable: $exe"
+    if [[ "$version" == "go version "* ]]; then
+      echo "benchmark procs: ${GOMAXPROCS:-1}"
+    fi
     for i in "${!packages[@]}"; do
       dir=${packages[i]}
       args=(test -c -o "$binary")
@@ -56,6 +59,8 @@ failed=0
       if [[ "$version" == "tinygo version "* ]]; then
         args+=("-gc=${GC:-precise}")
         [[ "${stacks[i]}" == - ]] || args+=("-stack-size=${stacks[i]}")
+      else
+        flags+=("-test.cpu=${GOMAXPROCS:-1}")
       fi
       echo
       echo "package: $dir"
