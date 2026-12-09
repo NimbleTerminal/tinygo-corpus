@@ -104,18 +104,16 @@ package, including the x/image vector rasterizer on linux/amd64.
 
 ## Verified coverage
 
-On Linux amd64, both the corpus script and the upstream harness passed 64
-native packages, 63 on wasip1 and 63 on wasip2 with TinyGo 0.45.0 and
-Go 1.26.11. XDG was the one package skipped on each WASI target.
-[GitHub Actions run 48327154939](https://github.com/NimbleTerminal/tinygo-corpus/actions/runs/48327154939)
+On Linux amd64 with Go 1.27.1, the corpus passed 64 native packages and 63
+each on wasip1 and wasip2 under both TinyGo 0.45.0 and the TinyGo dev build
+(0.46.0-dev-1b42440f); the upstream harness passed the same with 0.45.0.
+XDG is the one package skipped on WASI, and the WASI filter suites skip the
+LZW cancellation test.
+[GitHub Actions run 48402113511](https://github.com/NimbleTerminal/tinygo-corpus/actions/runs/48402113511)
 
-The upstream harness passed 64 native package runs and 63 on each WASI target
-with TinyGo 0.44.0 and Go 1.27.4 on macOS. XDG runs on native only. The WASI
-filter suites skip the LZW cancellation test. The native benchmark inventory
-covers 36 named cases across eight packages.
-
-CI pins TinyGo 0.45.0 and Go 1.26.11. The upstream runner also needs Go
-1.26.11 or later for ntbrowser. In a local check with these CI versions,
+CI runs Go 1.27.1 (the version TinyGo's own CI uses) with TinyGo 0.45.0 and,
+reported but not blocking, the TinyGo dev build; the corpus needs Go 1.27.1
+or later. In an earlier check with TinyGo 0.45.0,
 nthtml/latex panicked on native Linux, exceeded a 60-second limit during
 wasip1 rendering, and failed to compile termios on wasip2.
 
