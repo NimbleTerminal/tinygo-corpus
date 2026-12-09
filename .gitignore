@@ -2,3 +2,5 @@
 reports/
 .DS_Store
 /mods/.ntsync.lock
+.superpowers/
+/docs/superpowers/
