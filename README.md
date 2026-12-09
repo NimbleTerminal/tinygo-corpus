@@ -68,6 +68,18 @@ count such as `BENCHTIME=100x` and use the same selection and sample count.
 A duration such as `1s` lets each toolchain perform a different amount of work.
 Executable and gzip sizes include the toolchains' default debug information.
 
+### Weekly benchmarks
+
+<https://nimbleterminal.github.io/tinygo-corpus/> shows the corpus
+benchmarked with the latest stable Go, the latest TinyGo release and the
+TinyGo dev build, each TinyGo compared with Go. The `bench-pages` workflow
+runs every Monday at 08:17 UTC and can be started by hand; it uses
+`BENCHTIME=100x COUNT=5`. Timings come from GitHub's shared Linux machines,
+so treat small speed differences as noise; binary sizes and allocations are
+the reliable figures. Every run is archived on the `gh-pages` branch and
+listed on the site's "All runs" page; a run where a toolchain could not be
+installed is published, marked incomplete, and never replaces the front page.
+
 ### Adding or fixing a package
 
 1. Add it under its module in `corpus.yaml` (paths are relative to the repository

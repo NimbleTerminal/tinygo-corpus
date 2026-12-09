@@ -1,0 +1,76 @@
+name: bench-pages
+
+# Weekly reference benchmarks of the corpus: stable Go, the latest TinyGo
+# release and the TinyGo dev build. Each run is archived on the gh-pages
+# branch and the site is rebuilt (see scripts/publish-pages.sh).
+on:
+  schedule:
+    - cron: '17 8 * * 1' # Mondays 08:17 UTC, after the weekly CI run
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bench-pages
+  cancel-in-progress: false
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache-dependency-path: mods/*/go.sum
+
+      - name: TinyGo release
+        id: release
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view -R tinygo-org/tinygo --json tagName -q .tagName)
+          ver=${tag#v}
+          curl -fsSL "https://github.com/tinygo-org/tinygo/releases/download/$tag/tinygo$ver.linux-amd64.tar.gz" -o "$RUNNER_TEMP/tinygo.tar.gz"
+          mkdir -p "$RUNNER_TEMP/release"
+          tar -xzf "$RUNNER_TEMP/tinygo.tar.gz" -C "$RUNNER_TEMP/release"
+          sudo mv "$RUNNER_TEMP/release/tinygo" /opt/tinygo-release
+          /opt/tinygo-release/bin/tinygo version
+
+      - name: TinyGo dev
+        id: dev
+        continue-on-error: true
+        run: |
+          docker pull -q tinygo/tinygo-dev:latest
+          echo "dev image revision: $(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' tinygo/tinygo-dev:latest)"
+          id=$(docker create tinygo/tinygo-dev:latest)
+          sudo docker cp "$id:/tinygo" /opt/tinygo-dev
+          docker rm "$id" >/dev/null
+          /opt/tinygo-dev/bin/tinygo version
+
+      - name: Benchmarks
+        id: bench
+        run: |
+          if ! BENCHTIME=100x COUNT=5 scripts/bench.sh go /opt/tinygo-release/bin/tinygo /opt/tinygo-dev/bin/tinygo; then
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish to gh-pages
+        run: |
+          shopt -s nullglob
+          reports=(reports/bench-*.json)
+          if (( ${#reports[@]} != 1 )); then
+            echo "::error::no report produced"
+            exit 1
+          fi
+          scripts/publish-pages.sh "${reports[0]}"
+
+      - name: Fail if a toolchain or package was missing
+        if: steps.release.outcome == 'failure' || steps.dev.outcome == 'failure' || steps.bench.outputs.failed == 'true'
+        run: |
+          echo "::error::release=${{ steps.release.outcome }} dev=${{ steps.dev.outcome }} benchmarks-failed=${{ steps.bench.outputs.failed || 'false' }}; the run was published and marked as such"
+          exit 1
