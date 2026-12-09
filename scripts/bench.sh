@@ -81,5 +81,5 @@ failed=0
   exit "$failed"
 } 2>&1 | tee "$report" || failed=$?
 go run ./tools/benchreport "$report"
-echo "Reports: $report ${report%.txt}.json ${report%.txt}.html"
+echo "Reports: $report ${report%.txt}.json ${report%.txt}.html ${report%.txt}.md"
 exit "$failed"

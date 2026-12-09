@@ -1,0 +1,70 @@
+timestamp: 20261209T120000Z
+host: Darwin arm64
+cpu: Apple M5 Max
+target: native
+commit: 0123456789abcdef0123456789abcdef01234567
+dirty: false
+requested toolchain: go
+
+toolchain: go version go1.27.4 darwin/arm64
+executable: /usr/local/go/bin/go
+benchmark procs: 1
+
+package: mods/alpha
+command: /usr/local/go/bin/go test -c -o /tmp/bench.test && /tmp/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=3 -test.benchmem -test.cpu=1 
+goos: darwin
+goarch: arm64
+pkg: example.org/alpha
+cpu: Apple M5 Max
+BenchmarkParse  	     100	 990 ns/op	     512 B/op	       4 allocs/op
+BenchmarkParse  	     100	 1000 ns/op	     512 B/op	       4 allocs/op
+BenchmarkParse  	     100	 1010 ns/op	     512 B/op	       4 allocs/op
+BenchmarkRender  	     100	 2000 ns/op	     161 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRender  	     100	 2000 ns/op	     161 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRender  	     100	 2000 ns/op	     161 rects/op	       0 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 50, "executable (bytes)": 4000000, "gzip -9 (bytes)": 2000000, "peak RSS (bytes)": 8000000}
+
+package: mods/beta
+command: /usr/local/go/bin/go test -c -o /tmp/bench.test && /tmp/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=3 -test.benchmem -test.cpu=1 
+goos: darwin
+goarch: arm64
+pkg: example.org/beta
+cpu: Apple M5 Max
+BenchmarkWalk  	     100	 500 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWalk  	     100	 500 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWalk  	     100	 500 ns/op	       0 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 50, "executable (bytes)": 4000000, "gzip -9 (bytes)": 2000000, "peak RSS (bytes)": 8000000}
+
+requested toolchain: tinygo
+
+toolchain: tinygo version 0.44.0 darwin/arm64 (using go version go1.27.4 and LLVM version 22.1.4)
+executable: /opt/homebrew/bin/tinygo
+
+package: mods/alpha
+command: /opt/homebrew/bin/tinygo test -c -o /tmp/bench.test -gc=precise && /tmp/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=3 -test.benchmem 
+goos: darwin
+goarch: arm64
+pkg: example.org/alpha
+cpu: Apple M5 Max
+BenchmarkParse  	     100	 1480 ns/op	     640 B/op	       5 allocs/op
+BenchmarkParse  	     100	 1500 ns/op	     640 B/op	       5 allocs/op
+BenchmarkParse  	     100	 1520 ns/op	     640 B/op	       5 allocs/op
+BenchmarkRender  	     100	 1000 ns/op	     170 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRender  	     100	 1000 ns/op	     170 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRender  	     100	 1000 ns/op	     170 rects/op	       0 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 20, "executable (bytes)": 1000000, "gzip -9 (bytes)": 300000, "peak RSS (bytes)": 4000000}
+
+package: mods/beta
+command: /opt/homebrew/bin/tinygo test -c -o /tmp/bench.test -gc=precise && /tmp/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=3 -test.benchmem 
+goos: darwin
+goarch: arm64
+pkg: example.org/beta
+cpu: Apple M5 Max
+BenchmarkWalk  	     100	 2000 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWalk  	     100	 2000 ns/op	       0 B/op	       0 allocs/op
+FAIL
+package metrics: {"elapsed (ms)": 20, "executable (bytes)": 1000000, "gzip -9 (bytes)": 300000, "peak RSS (bytes)": 4000000}
+FAILED: mods/beta (tinygo)

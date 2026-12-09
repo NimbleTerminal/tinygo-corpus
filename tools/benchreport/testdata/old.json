@@ -1,0 +1,72 @@
+{
+  "timestamp": "20261208T193530Z",
+  "host": "Darwin arm64",
+  "cpu": "Apple M5 Max",
+  "target": "native",
+  "commit": "2c8338196276ac0d70cb08d8ba25882a7365a887",
+  "dirty": false,
+  "toolchains": [
+    {
+      "name": "go",
+      "version": "go version go1.27.4 darwin/arm64",
+      "executable": "/opt/homebrew/bin/go",
+      "packages": [
+        {
+          "name": "mods/ntlayout",
+          "command": "/opt/homebrew/bin/go test -run=\\^\\$ -bench=\\^BenchmarkDashboard200Full\\$ -benchtime=1x -count=2 -benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 1,
+              "metrics": {
+                "ns/op": 2931458,
+                "B/op": 64,
+                "allocs/op": 1
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 1,
+              "metrics": {
+                "ns/op": 2931458,
+                "B/op": 64,
+                "allocs/op": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tinygo",
+      "version": "tinygo version 0.44.0 darwin/arm64 (using go version go1.27.4 and LLVM version 22.1.4)",
+      "executable": "/opt/homebrew/bin/tinygo",
+      "packages": [
+        {
+          "name": "mods/ntlayout",
+          "command": "/opt/homebrew/bin/tinygo test -run=\\^\\$ -bench=\\^BenchmarkDashboard200Full\\$ -benchtime=1x -count=2 -benchmem -gc=precise",
+          "samples": [
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 1,
+              "metrics": {
+                "ns/op": 5355000,
+                "B/op": 64,
+                "allocs/op": 1
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 1,
+              "metrics": {
+                "ns/op": 5355000,
+                "B/op": 64,
+                "allocs/op": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

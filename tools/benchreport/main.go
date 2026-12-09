@@ -186,11 +186,19 @@ func generate(path string) error {
 	if len(r.Toolchains) == 0 {
 		return errors.New("report has no toolchains")
 	}
-	html, err := renderHTML(buildSummary(r))
+	s := buildSummary(r)
+	html, err := renderHTML(s)
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(base+".html", html, 0644)
+	if err := os.WriteFile(base+".html", html, 0644); err != nil {
+		return err
+	}
+	md, err := renderMarkdown(s)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(base+".md", md, 0644)
 }
 func main() {
 	if len(os.Args) != 2 {

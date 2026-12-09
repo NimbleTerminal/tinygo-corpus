@@ -33,6 +33,9 @@ func TestHTMLSingleToolchain(t *testing.T) {
 	if !strings.Contains(out, "nothing to compare") {
 		t.Error("no single-toolchain notice")
 	}
+	if !strings.Contains(out, "▸ 1 benchmark<") {
+		t.Error("benchmark count not singular")
+	}
 	if strings.Contains(out, `class="worse"`) || strings.Contains(out, `class="better"`) {
 		t.Error("verdicts rendered for a single toolchain")
 	}

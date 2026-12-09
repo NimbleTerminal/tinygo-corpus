@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"fmt"
 	"html/template"
 	"strings"
 )
@@ -10,6 +11,7 @@ var htmlFuncs = template.FuncMap{
 	"join":   strings.Join,
 	"others": func(names []string) []string { return names[1:] },
 	"plus":   func(a, b int) int { return a + b },
+	"count":  benchmarkCount,
 }
 
 var htmlReport = template.Must(template.New("report").Funcs(htmlFuncs).Parse(`<!doctype html>
@@ -50,7 +52,7 @@ main{overflow-x:auto}pre{white-space:pre-wrap;font-size:.8em}
 <p class="note">Largest speed difference first. Open a package for its benchmarks (median values per operation).</p>
 {{range .Packages}}{{$multi := gt (len .Lines) 1}}<details class="pkg"><summary><b>{{.Name}}</b>
 {{range .Lines}}<span class="line">{{if $multi}}{{.Name}}: {{end}}{{if eq .Speed.Class "none"}}<span class="none">no comparable benchmarks</span>{{else}}{{template "v" .Speed}}{{end}} · binary {{template "v" .Binary}} · peak memory {{template "v" .Memory}}</span>
-<small>▸ {{.Count}} benchmarks{{if .Worst}} · worst {{.Worst}}{{end}}{{if .Best}} · best {{.Best}}{{end}}</small>{{else}}<small>▸ {{len .Rows}} benchmarks</small>{{end}}</summary>
+<small>▸ {{count .Count}}{{if .Worst}} · worst {{.Worst}}{{end}}{{if .Best}} · best {{.Best}}{{end}}</small>{{else}}<small>▸ {{count (len .Rows)}}</small>{{end}}</summary>
 <main><table><thead><tr><th>Benchmark</th>{{range $names}}<th>{{.}}</th>{{end}}{{range others $names}}<th>vs {{.}}</th>{{end}}<th>Memory/op</th><th>Allocs/op</th></tr></thead><tbody>
 {{range .Rows}}<tr><td>{{.Name}}</td>{{range .Time}}<td>{{.}}</td>{{end}}{{range .TimeVs}}<td>{{template "v" .}}</td>{{end}}<td>{{join .Bytes " → "}}{{range .BytesVs}}<small>{{template "v" .}}</small>{{end}}</td><td>{{join .Allocs " → "}}{{range .AllocsVs}}<small>{{template "v" .}}</small>{{end}}</td></tr>
 {{range .Extra}}<tr class="extra"><td colspan="{{plus (len $names) (plus (len $names) 1)}}">{{.Unit}}: {{template "vals" .}}</td></tr>{{end}}{{end}}</tbody></table></main></details>
@@ -63,6 +65,14 @@ main{overflow-x:auto}pre{white-space:pre-wrap;font-size:.8em}
 {{range $i, $t := .Run.Toolchains}}{{range $t.Packages}}<pre>{{index $names $i}} · {{.Name}}: {{.Command}}</pre>{{end}}{{end}}
 </details></html>
 `))
+
+// benchmarkCount reads "1 benchmark" or "N benchmarks".
+func benchmarkCount(n int) string {
+	if n == 1 {
+		return "1 benchmark"
+	}
+	return fmt.Sprintf("%d benchmarks", n)
+}
 
 func renderHTML(s Summary) ([]byte, error) {
 	var b bytes.Buffer
