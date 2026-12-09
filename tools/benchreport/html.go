@@ -33,11 +33,13 @@ td:first-child,th:first-child{text-align:left}th{color:#425461;font-weight:600}
 tr.extra td{border-bottom:none;padding-top:0;font-size:.85em;color:#5b6b76;text-align:left}
 .better{color:#0b6aa8;font-weight:600}.worse{color:#b4530a;font-weight:600}.same,.none,.neutral{color:#5b6b76}
 .measures{margin:.6em 0 0;font-size:.92em}
+.nav{margin:0 0 .4em}.nav a{color:#0b6aa8}
 main{overflow-x:auto}pre{white-space:pre-wrap;font-size:.8em}
 </style>
 {{define "v"}}<span class="{{.Class}}"{{if .Uncertain}} title="fewer than 3 samples, or noisy"{{end}}>{{if .Uncertain}}~{{end}}{{.Text}}</span>{{end}}
 {{define "inl"}}{{join .Values " → "}}{{range .Vs}}{{if ne .Class "none"}} ({{template "v" .}}){{end}}{{end}}{{end}}
 {{define "vals"}}{{join .Values " → "}}{{range .Vs}}<small>{{template "v" .}}</small>{{end}}{{end}}
+{{if .Nav.AllRuns}}<p class="nav"><a href="{{.Nav.AllRuns}}">← All runs</a>{{if .Nav.Notice}} · <a href="{{.Nav.NoticeURL}}">{{.Nav.Notice}}</a>{{end}}</p>{{end}}
 <h1>Corpus benchmarks</h1>
 <p class="meta">{{.Run.Timestamp}} · {{join .Names " vs "}} · {{.Run.Host}}{{if .Run.Dirty}} · modified checkout{{end}}</p>
 {{if .MostlyUncertain}}<p class="banner">⚠ Most results have fewer than 3 samples or more noise than difference. Treat small differences as unreliable (marked ~).</p>{{end}}

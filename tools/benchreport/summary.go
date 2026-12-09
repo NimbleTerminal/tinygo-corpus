@@ -17,6 +17,14 @@ type Summary struct {
 	MostlyUncertain   bool // more than half of the time comparisons are uncertain
 	DurationBenchtime bool // benchtime was a duration, not a fixed iteration count
 	Failures          []string
+	Nav               Nav // set only for published pages
+}
+
+// Nav links a published report to the run list, optionally with a notice.
+type Nav struct {
+	AllRuns   string // URL of the run list; no navigation when empty
+	Notice    string
+	NoticeURL string
 }
 
 // Score is the scorecard for one toolchain against the baseline.
