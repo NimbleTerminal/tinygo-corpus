@@ -50,3 +50,15 @@ func TestHTMLEscapes(t *testing.T) {
 		t.Error("benchmark name not escaped")
 	}
 }
+
+func TestHTMLMeasuresAndBenchtimeNote(t *testing.T) {
+	r := scorecardRun()
+	r.Toolchains[0].Packages[0].Command = "bench.test -test.benchtime=1s"
+	out := mustHTML(t, r)
+	if !strings.Contains(out, "4.0 MB → 1.0 MB") {
+		t.Error("package binary sizes missing")
+	}
+	if strings.Contains(out, `class="banner">⚠ Benchmarks ran for a fixed duration`) || !strings.Contains(out, `<p class="note">Benchmarks ran for a fixed duration`) {
+		t.Error("benchtime notice should be a note, not a banner")
+	}
+}

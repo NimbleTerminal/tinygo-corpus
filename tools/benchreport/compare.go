@@ -156,6 +156,9 @@ func formatBytes(b float64) string {
 }
 
 func formatCount(n float64) string {
+	if math.Abs(n) >= 100 {
+		n = math.Round(n) // medians of even sample counts end in .5
+	}
 	if n != math.Trunc(n) || math.Abs(n) >= 1e15 {
 		return strconv.FormatFloat(roundSig(n, 3), 'f', -1, 64)
 	}

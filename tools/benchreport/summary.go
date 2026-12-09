@@ -30,7 +30,9 @@ type Score struct {
 type PackageSummary struct {
 	Name  string        // without the mods/ prefix
 	Lines []PackageLine // one per non-baseline toolchain
-	Rows  []BenchRow
+	// Measures are whole-test-executable figures: test binary, gzipped, peak RSS, elapsed.
+	Measures []ExtraMetric
+	Rows     []BenchRow
 }
 
 type PackageLine struct {
@@ -167,11 +169,15 @@ func buildSummary(r Run) Summary {
 				if v.Uncertain {
 					uncertain++
 				}
+				text := row.Name + " " + v.Text
+				if v.Uncertain {
+					text = row.Name + " ~" + v.Text
+				}
 				if v.Class == "worse" && (worst.Text == "" || v.Ratio > worst.Ratio) {
-					worst, line.Worst = v, row.Name+" "+v.Text
+					worst, line.Worst = v, text
 				}
 				if v.Class == "better" && (best.Text == "" || v.Ratio < best.Ratio) {
-					best, line.Best = v, row.Name+" "+v.Text
+					best, line.Best = v, text
 				}
 			}
 			line.Speed = verdict(Time, geomean(ratios))
@@ -181,6 +187,7 @@ func buildSummary(r Run) Summary {
 			line.Memory = metricVerdict(Memory, d.metrics, j, "peak RSS (bytes)", memory)
 			ps.Lines = append(ps.Lines, line)
 		}
+		ps.Measures = packageMeasures(d.metrics)
 		s.Packages = append(s.Packages, ps)
 	}
 
@@ -245,6 +252,42 @@ func metricVerdict(k Kind, metrics []map[string]float64, j int, unit string, acc
 	return verdict(k, o/b)
 }
 
+// packageMeasures lists the whole-test-executable figures any toolchain recorded.
+func packageMeasures(metrics []map[string]float64) []ExtraMetric {
+	var out []ExtraMetric
+	for _, m := range []struct {
+		key, label string
+		kind       Kind
+	}{
+		{"executable (bytes)", "test binary", Size},
+		{"gzip -9 (bytes)", "gzipped", Size},
+		{"peak RSS (bytes)", "peak RSS", Memory},
+		{"elapsed (ms)", "elapsed", Time},
+	} {
+		e := ExtraMetric{Unit: m.label, Values: make([]string, len(metrics)), Vs: []Verdict{}}
+		found := false
+		for i, pm := range metrics {
+			e.Values[i] = "—"
+			if v, ok := pm[m.key]; ok {
+				e.Values[i], found = formatValue(m.key, v), true
+			}
+		}
+		if !found {
+			continue
+		}
+		for j := 1; j < len(metrics); j++ {
+			b, o := metrics[0][m.key], metrics[j][m.key]
+			if b > 0 && o > 0 {
+				e.Vs = append(e.Vs, verdict(m.kind, o/b))
+			} else {
+				e.Vs = append(e.Vs, noVerdict)
+			}
+		}
+		out = append(out, e)
+	}
+	return out
+}
+
 func benchRow(name string, units map[string][][]float64, n int) BenchRow {
 	row := BenchRow{Name: strings.TrimPrefix(name, "Benchmark")}
 	values := func(unit string) []string {
@@ -287,7 +330,15 @@ func benchRow(name string, units map[string][][]float64, n int) BenchRow {
 	}
 	slices.Sort(extras)
 	for _, unit := range extras {
-		row.Extra = append(row.Extra, ExtraMetric{Unit: unit, Values: values(unit), Vs: verdicts(Count, unit)})
+		// A custom counter that differs means the toolchains did different
+		// work, not that one did better: keep the words, drop the colour.
+		vs := verdicts(Count, unit)
+		for i := range vs {
+			if vs[i].Class == "better" || vs[i].Class == "worse" {
+				vs[i].Class = "neutral"
+			}
+		}
+		row.Extra = append(row.Extra, ExtraMetric{Unit: unit, Values: values(unit), Vs: vs})
 	}
 	return row
 }

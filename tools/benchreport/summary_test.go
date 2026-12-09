@@ -197,3 +197,52 @@ func TestBenchtime(t *testing.T) {
 		}
 	}
 }
+
+func TestPackageMeasures(t *testing.T) {
+	s := buildSummary(scorecardRun())
+	var a PackageSummary
+	for _, p := range s.Packages {
+		if p.Name == "a" {
+			a = p
+		}
+	}
+	got := map[string]ExtraMetric{}
+	for _, m := range a.Measures {
+		got[m.Unit] = m
+	}
+	if m := got["test binary"]; strings.Join(m.Values, " → ") != "4.0 MB → 1.0 MB" || m.Vs[0].Text != "4.0× smaller" {
+		t.Errorf("binary %+v", m)
+	}
+	if m := got["peak RSS"]; strings.Join(m.Values, " → ") != "2.0 MB → 1.0 MB" || m.Vs[0].Text != "2.0× less" {
+		t.Errorf("rss %+v", m)
+	}
+	if m := got["elapsed"]; strings.Join(m.Values, " → ") != "10.0 ms → 10.0 ms" {
+		t.Errorf("elapsed %+v", m)
+	}
+	single := buildSummary(Run{Toolchains: []Toolchain{goTC(pkg("mods/a", pkgMetrics(4e6, 2e6, 2e6), samples("BenchmarkX", 3, ns(1))))}})
+	if len(single.Packages[0].Measures) == 0 {
+		t.Error("single toolchain lost its package measures")
+	}
+}
+
+func TestExtraMetricsNeutral(t *testing.T) {
+	m := func(rects float64) map[string]float64 { return map[string]float64{"ns/op": 10, "rects/op": rects} }
+	r := Run{Toolchains: []Toolchain{
+		goTC(pkg("mods/a", nil, samples("BenchmarkX", 3, m(170)))),
+		tinyTC(pkg("mods/a", nil, samples("BenchmarkX", 3, m(161)))),
+	}}
+	if v := buildSummary(r).Packages[0].Rows[0].Extra[0].Vs[0]; v.Class != "neutral" || v.Text != "1.1× fewer" {
+		t.Errorf("extra verdict %+v", v)
+	}
+}
+
+func TestWorstBestUncertain(t *testing.T) {
+	r := Run{Toolchains: []Toolchain{
+		goTC(pkg("mods/a", nil, samples("BenchmarkSlow", 1, ns(100)), samples("BenchmarkFast", 1, ns(100)))),
+		tinyTC(pkg("mods/a", nil, samples("BenchmarkSlow", 1, ns(300)), samples("BenchmarkFast", 1, ns(20)))),
+	}}
+	l := buildSummary(r).Packages[0].Lines[0]
+	if l.Worst != "Slow ~3.0× slower" || l.Best != "Fast ~5.0× faster" {
+		t.Errorf("worst %q best %q", l.Worst, l.Best)
+	}
+}

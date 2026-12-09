@@ -44,9 +44,6 @@ func renderMarkdown(s Summary) ([]byte, error) {
 	if s.MostlyUncertain {
 		p("> ⚠ Most results have fewer than 3 samples or more noise than difference. Treat small differences as unreliable (marked ~).\n\n")
 	}
-	if s.DurationBenchtime {
-		p("> ⚠ Benchmarks ran for a fixed duration, so package elapsed time and peak memory compare different amounts of work. Use a fixed count such as BENCHTIME=100x for those.\n\n")
-	}
 
 	if len(s.Scores) == 0 {
 		p("Only one toolchain (%s): nothing to compare.\n\n", s.Names[0])
@@ -64,6 +61,9 @@ func renderMarkdown(s Summary) ([]byte, error) {
 	}
 
 	p("## Packages\n\nLargest speed difference first; median values per operation.\n\n")
+	if s.DurationBenchtime {
+		p("Benchmarks ran for a fixed duration, so elapsed time and peak RSS compare different amounts of work. Use a fixed count such as BENCHTIME=100x for those.\n\n")
+	}
 	line := func(l PackageLine) string {
 		speed := mdVerdict(l.Speed)
 		if l.Speed.Class == "none" {
@@ -100,6 +100,13 @@ func renderMarkdown(s Summary) ([]byte, error) {
 	others := s.Names[1:]
 	for _, pkg := range s.Packages {
 		p("<details><summary>%s: %s</summary>\n\n", pkg.Name, benchmarkCount(len(pkg.Rows)))
+		if len(pkg.Measures) > 0 {
+			var parts []string
+			for _, m := range pkg.Measures {
+				parts = append(parts, m.Unit+" "+mdValues(m.Values, m.Vs))
+			}
+			p("%s\n\n", strings.Join(parts, " · "))
+		}
 		p("| Benchmark |")
 		for _, n := range s.Names {
 			p(" %s |", mdCell(n))
@@ -138,5 +145,25 @@ func renderMarkdown(s Summary) ([]byte, error) {
 		}
 		p("\n")
 	}
+	p("<details><summary>Run details</summary>\n\n")
+	p("- %s · %s · CPU %s · target %s\n- commit `%s`", s.Run.Timestamp, s.Run.Host, s.Run.CPU, s.Run.Target, s.Run.Commit)
+	if s.Run.Dirty {
+		p(" (modified checkout)")
+	}
+	p("\n\n| Toolchain | Version | Executable | GOMAXPROCS |\n|---|---|---|---|\n")
+	for i, t := range s.Run.Toolchains {
+		procs := "—"
+		if t.Procs > 0 {
+			procs = fmt.Sprint(t.Procs)
+		}
+		p("| %s | %s | %s | %s |\n", mdCell(s.Names[i]), mdCell(t.Version), mdCell(t.Executable), procs)
+	}
+	p("\n```\n")
+	for i, t := range s.Run.Toolchains {
+		for _, pk := range t.Packages {
+			p("%s · %s: %s\n", s.Names[i], pk.Name, pk.Command)
+		}
+	}
+	p("```\n\n</details>\n")
 	return []byte(strings.TrimRight(b.String(), "\n") + "\n"), nil
 }

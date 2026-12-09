@@ -73,3 +73,19 @@ func TestOldJSON(t *testing.T) {
 		t.Errorf("binary and memory not shown as —:\n%s", md)
 	}
 }
+
+func TestMarkdownRunDetails(t *testing.T) {
+	r, err := parse("testdata/fixture.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	md, err := renderMarkdown(buildSummary(r))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"<details><summary>Run details</summary>", "LLVM version 22.1.4", "-gc=precise", "0123456789abcdef", "4.0 MB → 1.0 MB"} {
+		if !strings.Contains(string(md), want) {
+			t.Errorf("markdown missing %q", want)
+		}
+	}
+}

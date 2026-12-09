@@ -94,3 +94,15 @@ func TestFormat(t *testing.T) {
 		t.Errorf("geomean(nil) = %v", g)
 	}
 }
+
+func TestFormatCountMedians(t *testing.T) {
+	for _, c := range []struct{ got, want string }{
+		{formatCount(8783.5), "8,784"},
+		{formatCount(413246.5), "413,247"},
+		{formatCount(2.5), "2.5"},
+	} {
+		if c.got != c.want {
+			t.Errorf("got %q, want %q", c.got, c.want)
+		}
+	}
+}
