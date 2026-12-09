@@ -89,6 +89,11 @@ package, including the x/image vector rasterizer on linux/amd64.
 
 ## Verified coverage
 
+On Linux amd64, both the corpus script and the upstream harness passed 64
+native packages, 63 on wasip1 and 63 on wasip2 with TinyGo 0.45.0 and
+Go 1.26.11. XDG was the one package skipped on each WASI target.
+[GitHub Actions run 48327154939](https://github.com/NimbleTerminal/tinygo-corpus/actions/runs/48327154939)
+
 The upstream harness passed 64 native package runs and 63 on each WASI target
 with TinyGo 0.44.0 and Go 1.27.4 on macOS. XDG runs on native only. The WASI
 filter suites skip the LZW cancellation test. The native benchmark inventory
