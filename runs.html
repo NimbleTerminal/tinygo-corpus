@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Corpus benchmarks: all runs</title>
+<style>
+body{font:16px system-ui,sans-serif;color:#1b2932;margin:3vw;max-width:72rem}
+h1{margin-bottom:.2em}h2{font-size:1.15em;margin:1.4em 0 .5em}
+.meta,small,.note{color:#5b6b76}small{display:block;font-size:.85em}
+.banner{background:#fff6d6;color:#6b4e00;border-radius:6px;padding:.5em .8em;margin:.5em 0}
+.tiles{display:flex;flex-wrap:wrap;gap:.8em}
+.tile{border:1px solid #ccd4da;border-radius:8px;padding:.6em 1em;min-width:11em}
+.tile b{display:block;font-size:1.35em;margin:.1em 0}
+details.pkg{border-bottom:1px solid #e3e8ec;padding:.5em 0}
+details.pkg>summary{cursor:pointer;list-style-position:outside}
+details.pkg>summary .line{display:block}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:.6em 0;font-size:.92em}
+td,th{padding:.35em .7em;text-align:right;border-bottom:1px solid #e3e8ec;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}th{color:#425461;font-weight:600}
+tr.extra td{border-bottom:none;padding-top:0;font-size:.85em;color:#5b6b76;text-align:left}
+.better{color:#0b6aa8;font-weight:600}.worse{color:#b4530a;font-weight:600}.same,.none,.neutral{color:#5b6b76}
+.measures{margin:.6em 0 0;font-size:.92em}
+.nav{margin:0 0 .4em}.nav a{color:#0b6aa8}
+main{overflow-x:auto}pre{white-space:pre-wrap;font-size:.8em}
+
+.incomplete{background:#fff6d6;color:#6b4e00;border-radius:4px;padding:0 .4em;font-size:.85em}
+td .line{display:block}
+</style>
+<h1>Corpus benchmarks: all runs</h1>
+<p class="meta">This corpus benchmarked weekly with Go, the latest TinyGo release and the TinyGo dev build, on GitHub's shared Linux machines. Newest first; each TinyGo is compared with Go.</p>
+<main><table><thead><tr><th>Run</th><th>Toolchains</th><th>Compared with the first toolchain</th><th>Files</th></tr></thead><tbody>
+<tr><td><a href="runs/20261209T195601Z/bench.html">2026-12-09 19:56 UTC</a><small>20261209T195601Z</small></td>
+<td>Go 1.27.5 · TinyGo 0.45.0 · TinyGo 0.46.0-dev-1b42440f</td>
+<td><span class="line">TinyGo 0.45.0: <span class="same">about the same</span> · binary <span class="better">1.4× smaller</span> · peak memory <span class="worse">3.3× more</span></span><span class="line">TinyGo 0.46.0-dev-1b42440f: <span class="better">1.2× faster</span> · binary <span class="better">1.1× smaller</span> · peak memory <span class="worse">4.1× more</span></span></td>
+<td><a href="runs/20261209T195601Z/bench.html">HTML</a> · <a href="runs/20261209T195601Z/bench.md">Markdown</a> · <a href="runs/20261209T195601Z/bench.json">JSON</a></td></tr>
+</tbody></table></main></html>

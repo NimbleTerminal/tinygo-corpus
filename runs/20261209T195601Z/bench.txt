@@ -1,0 +1,778 @@
+timestamp: 20261209T195601Z
+host: Linux x86_64
+cpu: AMD EPYC 7763 64-Core Processor
+target: native
+commit: 615873df64c406ae7ba2f32bc057e6573a3f4fda
+dirty: false
+requested toolchain: go
+
+toolchain: go version go1.27.5 linux/amd64
+executable: /opt/hostedtoolcache/go/1.27.5/x64/bin/go
+benchmark procs: 1
+
+package: mods/TinyBubbles
+command: /opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1 
+go: downloading tinygo.org/x/drivers v0.36.0
+go: downloading tinygo.org/x/tinyfont v0.7.0
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/tinybubbles
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkRendererFirstFrame_OLED_PixelFallback  	     100	     54832 ns/op	         1.000 flushes/op	     12510 pixels/op	    1584 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_OLED_PixelFallback  	     100	     53586 ns/op	         1.000 flushes/op	     12510 pixels/op	    1584 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_OLED_PixelFallback  	     100	     53036 ns/op	         1.000 flushes/op	     12510 pixels/op	    1584 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_OLED_PixelFallback  	     100	     52075 ns/op	         1.000 flushes/op	     12510 pixels/op	    1584 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_OLED_PixelFallback  	     100	     51770 ns/op	         1.000 flushes/op	     12510 pixels/op	    1584 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect 	     100	     94884 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5552 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect 	     100	     92110 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5552 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect 	     100	     92334 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5552 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect 	     100	     94209 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5552 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect 	     100	     93340 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5552 B/op	       2 allocs/op
+BenchmarkRendererSteadyState_Unchanged          	     100	      1302 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_Unchanged          	     100	      1302 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_Unchanged          	     100	      1309 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_Unchanged          	     100	      1564 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_Unchanged          	     100	      1300 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate      	     100	      2642 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate      	     100	      2695 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate      	     100	      2633 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate      	     100	      2591 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate      	     100	      2678 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs             	     100	     70530 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs             	     100	     67819 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs             	     100	     67970 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs             	     100	     67282 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs             	     100	     67639 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 127.428195, "executable (bytes)": 4889230, "peak RSS (bytes)": 129187840, "gzip -9 (bytes)": 2806795}
+
+package: mods/TinyBubbles/tinycharts
+command: /opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/tinybubbles/tinycharts
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkBrailleGridDrawLine 	     100	       981.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBrailleGridDrawLine 	     100	      1046 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBrailleGridDrawLine 	     100	       986.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBrailleGridDrawLine 	     100	       995.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBrailleGridDrawLine 	     100	       827.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille   	     100	      2400 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille   	     100	      2671 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille   	     100	      2373 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille   	     100	      2376 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille   	     100	      2657 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc       	     100	       813.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc       	     100	      1044 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc       	     100	       818.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc       	     100	       809.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc       	     100	       806.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline           	     100	       601.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline           	     100	       582.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline           	     100	       576.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline           	     100	       571.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline           	     100	       565.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal  	     100	       514.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal  	     100	       250.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal  	     100	       250.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal  	     100	       250.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal  	     100	       252.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart          	     100	      1710 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart          	     100	      1133 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart          	     100	      1136 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart          	     100	      1123 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart          	     100	      1114 ns/op	       0 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 18.476494, "executable (bytes)": 4786794, "peak RSS (bytes)": 102719488, "gzip -9 (bytes)": 2751825}
+
+package: mods/ntpdf/native/internal/rasterx
+command: /opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1 
+go: downloading golang.org/x/image v0.48.0
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/ntpdf/native/internal/rasterx
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkScannerSmallPath/band         	     100	     18327 ns/op	     493 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/band         	     100	     17993 ns/op	     493 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/band         	     100	     17841 ns/op	     493 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/band         	     100	     18136 ns/op	     493 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/band         	     100	     17656 ns/op	     493 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas  	     100	   9592970 ns/op	   42188 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas  	     100	   9568949 ns/op	   42188 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas  	     100	   9584722 ns/op	   42188 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas  	     100	   9552666 ns/op	   42188 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas  	     100	   9692220 ns/op	   42188 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 4886.558936, "executable (bytes)": 5070421, "peak RSS (bytes)": 106098688, "gzip -9 (bytes)": 2915864}
+
+package: mods/nt3d/aabbtree
+command: /opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/nt3d/aabbtree
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkInsert        	     100	       833.5 ns/op	     255 B/op	       0 allocs/op
+BenchmarkInsert        	     100	       833.3 ns/op	     255 B/op	       0 allocs/op
+BenchmarkInsert        	     100	       504.2 ns/op	     255 B/op	       0 allocs/op
+BenchmarkInsert        	     100	       649.5 ns/op	     255 B/op	       0 allocs/op
+BenchmarkInsert        	     100	       805.8 ns/op	     255 B/op	       0 allocs/op
+BenchmarkUpdate        	     100	      1549 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdate        	     100	      1585 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdate        	     100	      2112 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdate        	     100	      1569 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdate        	     100	      1563 ns/op	       0 B/op	       0 allocs/op
+BenchmarkQueryOverlap  	     100	      2665 ns/op	       0 B/op	       0 allocs/op
+BenchmarkQueryOverlap  	     100	      2773 ns/op	       0 B/op	       0 allocs/op
+BenchmarkQueryOverlap  	     100	      2787 ns/op	       0 B/op	       0 allocs/op
+BenchmarkQueryOverlap  	     100	      2832 ns/op	       0 B/op	       0 allocs/op
+BenchmarkQueryOverlap  	     100	      2669 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap 	     100	     81959 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap 	     100	     82028 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap 	     100	     82615 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap 	     100	     81887 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap 	     100	     82320 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRayCast       	     100	     12331 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRayCast       	     100	     14980 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRayCast       	     100	     12351 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRayCast       	     100	     12470 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRayCast       	     100	     12298 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast 	     100	    301263 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast 	     100	    304291 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast 	     100	    301455 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast 	     100	    303002 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast 	     100	    302507 ns/op	       0 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 715.216085, "executable (bytes)": 6867280, "peak RSS (bytes)": 112992256, "gzip -9 (bytes)": 3894498}
+
+package: mods/nt3d/cam
+command: /opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/nt3d/cam
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkEval/Points_10         	     100	       606.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_10         	     100	       602.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_10         	     100	       577.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_10         	     100	       580.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_10         	     100	       569.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_100        	     100	       600.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_100        	     100	       430.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_100        	     100	       593.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_100        	     100	       428.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_100        	     100	       429.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_1000       	     100	       476.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_1000       	     100	       453.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_1000       	     100	       490.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_1000       	     100	       439.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_1000       	     100	       439.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNewPath/Points_10      	     100	     38288 ns/op	   21528 B/op	      24 allocs/op
+BenchmarkNewPath/Points_10      	     100	     30578 ns/op	   21528 B/op	      24 allocs/op
+BenchmarkNewPath/Points_10      	     100	     30423 ns/op	   21528 B/op	      24 allocs/op
+BenchmarkNewPath/Points_10      	     100	     30150 ns/op	   21528 B/op	      24 allocs/op
+BenchmarkNewPath/Points_10      	     100	     29844 ns/op	   21528 B/op	      24 allocs/op
+BenchmarkNewPath/Points_100     	     100	    326485 ns/op	  195000 B/op	      24 allocs/op
+BenchmarkNewPath/Points_100     	     100	    331843 ns/op	  195000 B/op	      24 allocs/op
+BenchmarkNewPath/Points_100     	     100	    327033 ns/op	  195000 B/op	      24 allocs/op
+BenchmarkNewPath/Points_100     	     100	    320747 ns/op	  195000 B/op	      24 allocs/op
+BenchmarkNewPath/Points_100     	     100	    321154 ns/op	  195000 B/op	      24 allocs/op
+BenchmarkNewPath/Points_1000    	     100	   3272472 ns/op	 1894968 B/op	      24 allocs/op
+BenchmarkNewPath/Points_1000    	     100	   3253680 ns/op	 1894968 B/op	      24 allocs/op
+BenchmarkNewPath/Points_1000    	     100	   3252712 ns/op	 1894968 B/op	      24 allocs/op
+BenchmarkNewPath/Points_1000    	     100	   3264466 ns/op	 1894968 B/op	      24 allocs/op
+BenchmarkNewPath/Points_1000    	     100	   3278971 ns/op	 1894968 B/op	      24 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 1854.1291, "executable (bytes)": 6052577, "peak RSS (bytes)": 110366720, "gzip -9 (bytes)": 3459612}
+
+package: mods/ntlayout
+command: /opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/ntlayout
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkDashboard200Full            	     100	   4090757 ns/op	 3943620 B/op	    8780 allocs/op
+BenchmarkDashboard200Full            	     100	   4065994 ns/op	 3943620 B/op	    8780 allocs/op
+BenchmarkDashboard200Full            	     100	   4077282 ns/op	 3943620 B/op	    8780 allocs/op
+BenchmarkDashboard200Full            	     100	   4109897 ns/op	 3943620 B/op	    8780 allocs/op
+BenchmarkDashboard200Full            	     100	   4222363 ns/op	 3943620 B/op	    8780 allocs/op
+BenchmarkDashboard200Resize          	     100	   1405143 ns/op	 1439654 B/op	    3222 allocs/op
+BenchmarkDashboard200Resize          	     100	   1410240 ns/op	 1439653 B/op	    3222 allocs/op
+BenchmarkDashboard200Resize          	     100	   1454627 ns/op	 1439653 B/op	    3222 allocs/op
+BenchmarkDashboard200Resize          	     100	   1444147 ns/op	 1439654 B/op	    3222 allocs/op
+BenchmarkDashboard200Resize          	     100	   1410164 ns/op	 1439654 B/op	    3222 allocs/op
+BenchmarkDashboard200IncrementalLeaf 	     100	    415370 ns/op	  433610 B/op	     947 allocs/op
+BenchmarkDashboard200IncrementalLeaf 	     100	    417933 ns/op	  433610 B/op	     947 allocs/op
+BenchmarkDashboard200IncrementalLeaf 	     100	    432786 ns/op	  433610 B/op	     947 allocs/op
+BenchmarkDashboard200IncrementalLeaf 	     100	    461668 ns/op	  433610 B/op	     947 allocs/op
+BenchmarkDashboard200IncrementalLeaf 	     100	    486682 ns/op	  433610 B/op	     947 allocs/op
+BenchmarkLargeMixedTree10k           	     100	 296854084 ns/op	352783432 B/op	  413246 allocs/op
+BenchmarkLargeMixedTree10k           	     100	 295124105 ns/op	352783433 B/op	  413246 allocs/op
+BenchmarkLargeMixedTree10k           	     100	 290838361 ns/op	352783436 B/op	  413246 allocs/op
+BenchmarkLargeMixedTree10k           	     100	 296470743 ns/op	352783431 B/op	  413246 allocs/op
+BenchmarkLargeMixedTree10k           	     100	 294064304 ns/op	352783431 B/op	  413246 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 152412.540071, "executable (bytes)": 7513837, "peak RSS (bytes)": 130207744, "gzip -9 (bytes)": 4273002}
+
+package: mods/ntpicture/animation
+command: /opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/ntpicture/animation
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkReadOnlyPageDraw/Concrete  	     100	    673599 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/Concrete  	     100	    596030 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/Concrete  	     100	    627799 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/Concrete  	     100	    608619 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/Concrete  	     100	    607211 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly  	     100	  28620967 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly  	     100	  28626278 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly  	     100	  28599961 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly  	     100	  28533674 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly  	     100	  28649274 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCompositePage/Advance      	     100	   2653948 ns/op	13623984 B/op	      10 allocs/op
+BenchmarkCompositePage/Advance      	     100	   2382841 ns/op	13623984 B/op	      10 allocs/op
+BenchmarkCompositePage/Advance      	     100	   2314228 ns/op	13623984 B/op	      10 allocs/op
+BenchmarkCompositePage/Advance      	     100	   2443577 ns/op	13623984 B/op	      10 allocs/op
+BenchmarkCompositePage/Advance      	     100	   2381541 ns/op	13623984 B/op	      10 allocs/op
+BenchmarkCompositePage/Relayout     	     100	   3835702 ns/op	26886848 B/op	      11 allocs/op
+BenchmarkCompositePage/Relayout     	     100	   3838258 ns/op	26886848 B/op	      11 allocs/op
+BenchmarkCompositePage/Relayout     	     100	   3812023 ns/op	26886848 B/op	      11 allocs/op
+BenchmarkCompositePage/Relayout     	     100	   3815402 ns/op	26886848 B/op	      11 allocs/op
+BenchmarkCompositePage/Relayout     	     100	   3911533 ns/op	26886848 B/op	      11 allocs/op
+BenchmarkCompositeImmutableRelayout 	     100	   1927919 ns/op	13443712 B/op	       9 allocs/op
+BenchmarkCompositeImmutableRelayout 	     100	   1854310 ns/op	13443712 B/op	       9 allocs/op
+BenchmarkCompositeImmutableRelayout 	     100	   1801657 ns/op	13443712 B/op	       9 allocs/op
+BenchmarkCompositeImmutableRelayout 	     100	   1871118 ns/op	13443712 B/op	       9 allocs/op
+BenchmarkCompositeImmutableRelayout 	     100	   1843148 ns/op	13443712 B/op	       9 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 18737.857136, "executable (bytes)": 7598147, "peak RSS (bytes)": 128897024, "gzip -9 (bytes)": 4318239}
+
+package: mods/ntactor
+command: /opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/ntactor
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkWorldTick      	     100	       937.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWorldTick      	     100	       512.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWorldTick      	     100	       634.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWorldTick      	     100	       562.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWorldTick      	     100	       859.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFlockGridIndex 	     100	    473351 ns/op	    1686 B/op	      21 allocs/op
+BenchmarkFlockGridIndex 	     100	    470692 ns/op	    1686 B/op	      21 allocs/op
+BenchmarkFlockGridIndex 	     100	    474579 ns/op	    1686 B/op	      21 allocs/op
+BenchmarkFlockGridIndex 	     100	    469350 ns/op	    1686 B/op	      21 allocs/op
+BenchmarkFlockGridIndex 	     100	    476363 ns/op	    1686 B/op	      21 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 250.332935, "executable (bytes)": 7474947, "peak RSS (bytes)": 155152384, "gzip -9 (bytes)": 4172798}
+requested toolchain: /opt/tinygo-release/bin/tinygo
+
+toolchain: tinygo version 0.45.0 linux/amd64 (using go version go1.27.5 and LLVM version 22.1.4)
+executable: /opt/tinygo-release/bin/tinygo
+
+package: mods/TinyBubbles
+command: /opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/tinybubbles
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkRendererFirstFrame_OLED_PixelFallback 	     100	     80489 ns/op	         1.000 flushes/op	     12510 pixels/op	    1520 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_OLED_PixelFallback 	     100	     65934 ns/op	         1.000 flushes/op	     12510 pixels/op	    1520 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_OLED_PixelFallback 	     100	     64231 ns/op	         1.000 flushes/op	     12510 pixels/op	    1520 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_OLED_PixelFallback 	     100	     64110 ns/op	         1.000 flushes/op	     12510 pixels/op	    1520 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_OLED_PixelFallback 	     100	     64490 ns/op	         1.000 flushes/op	     12510 pixels/op	    1520 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect	     100	     87602 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5296 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect	     100	     84521 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5296 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect	     100	     83789 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5296 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect	     100	     83126 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5296 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect	     100	     82943 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5296 B/op	       2 allocs/op
+BenchmarkRendererSteadyState_Unchanged         	     100	      2284 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_Unchanged         	     100	      2149 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_Unchanged         	     100	      1827 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_Unchanged         	     100	      2125 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_Unchanged         	     100	      1826 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate     	     100	      3634 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate     	     100	      3938 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate     	     100	      3639 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate     	     100	      3946 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate     	     100	      3821 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs            	     100	     74950 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs            	     100	     74270 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs            	     100	     77471 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs            	     100	     75973 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs            	     100	     76057 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 125.920617, "executable (bytes)": 3223296, "peak RSS (bytes)": 434540544, "gzip -9 (bytes)": 849247}
+
+package: mods/TinyBubbles/tinycharts
+command: /opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/tinybubbles/tinycharts
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkBrailleGridDrawLine	     100	      2398 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBrailleGridDrawLine	     100	      2008 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBrailleGridDrawLine	     100	      1604 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBrailleGridDrawLine	     100	      1442 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBrailleGridDrawLine	     100	      1716 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille  	     100	      4255 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille  	     100	      4439 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille  	     100	      4045 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille  	     100	      2770 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille  	     100	      2917 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc      	     100	       573.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc      	     100	       652.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc      	     100	       917.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc      	     100	       767.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc      	     100	       653.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline          	     100	       886.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline          	     100	      1393 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline          	     100	      1203 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline          	     100	      1227 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline          	     100	      1113 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal 	     100	       368.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal 	     100	       685.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal 	     100	       429.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal 	     100	       704.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal 	     100	       371.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart         	     100	      1069 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart         	     100	      1056 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart         	     100	      1353 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart         	     100	      1053 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart         	     100	      1044 ns/op	       0 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 16.239136, "executable (bytes)": 3101176, "peak RSS (bytes)": 294215680, "gzip -9 (bytes)": 817469}
+
+package: mods/ntpdf/native/internal/rasterx
+command: /opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/ntpdf/native/internal/rasterx
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkScannerSmallPath/band        	     100	     21873 ns/op	     455 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/band        	     100	     22851 ns/op	     455 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/band        	     100	     21683 ns/op	     455 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/band        	     100	     21090 ns/op	     455 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/band        	     100	     21114 ns/op	     455 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas 	     100	  11694695 ns/op	   42134 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas 	     100	  11687283 ns/op	   42134 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas 	     100	  11766517 ns/op	   42134 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas 	     100	  11842995 ns/op	   42134 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas 	     100	  11870355 ns/op	   42134 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 5936.060934, "executable (bytes)": 3804088, "peak RSS (bytes)": 342016000, "gzip -9 (bytes)": 955745}
+
+package: mods/nt3d/aabbtree
+command: /opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/nt3d/aabbtree
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkInsert       	     100	       641.3 ns/op	     245 B/op	       0 allocs/op
+BenchmarkInsert       	     100	       338.0 ns/op	     245 B/op	       0 allocs/op
+BenchmarkInsert       	     100	       307.7 ns/op	     245 B/op	       0 allocs/op
+BenchmarkInsert       	     100	       314.9 ns/op	     245 B/op	       0 allocs/op
+BenchmarkInsert       	     100	       563.1 ns/op	     245 B/op	       0 allocs/op
+BenchmarkUpdate       	     100	      1047 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdate       	     100	      1050 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdate       	     100	      1040 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdate       	     100	      1040 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdate       	     100	      1034 ns/op	       0 B/op	       0 allocs/op
+BenchmarkQueryOverlap 	     100	      2138 ns/op	     256 B/op	       1 allocs/op
+BenchmarkQueryOverlap 	     100	      2290 ns/op	     256 B/op	       1 allocs/op
+BenchmarkQueryOverlap 	     100	      2124 ns/op	     256 B/op	       1 allocs/op
+BenchmarkQueryOverlap 	     100	      2139 ns/op	     256 B/op	       1 allocs/op
+BenchmarkQueryOverlap 	     100	      2098 ns/op	     256 B/op	       1 allocs/op
+BenchmarkLinearOverlap	     100	         4.510 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap	     100	         4.310 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap	     100	         7.410 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap	     100	         4.210 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap	     100	         4.110 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRayCast      	     100	     10718 ns/op	     512 B/op	       1 allocs/op
+BenchmarkRayCast      	     100	     10841 ns/op	     512 B/op	       1 allocs/op
+BenchmarkRayCast      	     100	     10674 ns/op	     512 B/op	       1 allocs/op
+BenchmarkRayCast      	     100	     10694 ns/op	     512 B/op	       1 allocs/op
+BenchmarkRayCast      	     100	     10665 ns/op	     512 B/op	       1 allocs/op
+BenchmarkLinearRayCast	     100	    322924 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast	     100	    320690 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast	     100	    323080 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast	     100	    321009 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast	     100	    325320 ns/op	       0 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 681.408445, "executable (bytes)": 3275992, "peak RSS (bytes)": 320897024, "gzip -9 (bytes)": 852347}
+
+package: mods/nt3d/cam
+command: /opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/nt3d/cam
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkEval/Points_10        	     100	      1619 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_10        	     100	      1238 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_10        	     100	       763.9 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_10        	     100	      1096 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_10        	     100	      1052 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_100       	     100	       765.9 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_100       	     100	      1078 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_100       	     100	      1251 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_100       	     100	      1097 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_100       	     100	      1084 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_1000      	     100	      1330 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_1000      	     100	      1115 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_1000      	     100	      1166 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_1000      	     100	       806.3 ns/op	     271 B/op	      19 allocs/op
+BenchmarkEval/Points_1000      	     100	       798.1 ns/op	     271 B/op	      19 allocs/op
+BenchmarkNewPath/Points_10     	     100	     50344 ns/op	   19576 B/op	      26 allocs/op
+BenchmarkNewPath/Points_10     	     100	     47820 ns/op	   19576 B/op	      26 allocs/op
+BenchmarkNewPath/Points_10     	     100	     44691 ns/op	   19576 B/op	      26 allocs/op
+BenchmarkNewPath/Points_10     	     100	     44546 ns/op	   19576 B/op	      26 allocs/op
+BenchmarkNewPath/Points_10     	     100	     44684 ns/op	   19576 B/op	      26 allocs/op
+BenchmarkNewPath/Points_100    	     100	    485531 ns/op	  186976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_100    	     100	    485745 ns/op	  186976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_100    	     100	    486063 ns/op	  186976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_100    	     100	    484525 ns/op	  186976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_100    	     100	    486194 ns/op	  186976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_1000   	     100	   4932058 ns/op	 1860976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_1000   	     100	   4927118 ns/op	 1860976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_1000   	     100	   4899636 ns/op	 1860976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_1000   	     100	   4893593 ns/op	 1860976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_1000   	     100	   4894768 ns/op	 1860976 B/op	      26 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 2755.288146, "executable (bytes)": 5323288, "peak RSS (bytes)": 464273408, "gzip -9 (bytes)": 1440462}
+
+package: mods/ntlayout
+command: /opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/ntlayout
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkDashboard200Full           	     100	   6712711 ns/op	 3870322 B/op	   11915 allocs/op
+BenchmarkDashboard200Full           	     100	   6776063 ns/op	 3870322 B/op	   11915 allocs/op
+BenchmarkDashboard200Full           	     100	   6757226 ns/op	 3870322 B/op	   11915 allocs/op
+BenchmarkDashboard200Full           	     100	   6734189 ns/op	 3870322 B/op	   11915 allocs/op
+BenchmarkDashboard200Full           	     100	   6688533 ns/op	 3870322 B/op	   11915 allocs/op
+BenchmarkDashboard200Resize         	     100	   2211105 ns/op	 1422743 B/op	    4616 allocs/op
+BenchmarkDashboard200Resize         	     100	   2211834 ns/op	 1422743 B/op	    4616 allocs/op
+BenchmarkDashboard200Resize         	     100	   2222038 ns/op	 1422743 B/op	    4616 allocs/op
+BenchmarkDashboard200Resize         	     100	   2233278 ns/op	 1422743 B/op	    4616 allocs/op
+BenchmarkDashboard200Resize         	     100	   2236215 ns/op	 1422743 B/op	    4616 allocs/op
+BenchmarkDashboard200IncrementalLeaf	     100	    643517 ns/op	  422762 B/op	    1188 allocs/op
+BenchmarkDashboard200IncrementalLeaf	     100	    639387 ns/op	  422762 B/op	    1188 allocs/op
+BenchmarkDashboard200IncrementalLeaf	     100	    641936 ns/op	  422762 B/op	    1188 allocs/op
+BenchmarkDashboard200IncrementalLeaf	     100	    648795 ns/op	  422762 B/op	    1188 allocs/op
+BenchmarkDashboard200IncrementalLeaf	     100	    650477 ns/op	  422762 B/op	    1188 allocs/op
+BenchmarkLargeMixedTree10k          	     100	 411026681 ns/op	345296994 B/op	  719679 allocs/op
+BenchmarkLargeMixedTree10k          	     100	 409234339 ns/op	345296994 B/op	  719679 allocs/op
+BenchmarkLargeMixedTree10k          	     100	 408990673 ns/op	345296994 B/op	  719679 allocs/op
+BenchmarkLargeMixedTree10k          	     100	 410117723 ns/op	345296994 B/op	  719679 allocs/op
+BenchmarkLargeMixedTree10k          	     100	 409669792 ns/op	345296994 B/op	  719679 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 210447.880963, "executable (bytes)": 7381712, "peak RSS (bytes)": 475324416, "gzip -9 (bytes)": 1900593}
+
+package: mods/ntpicture/animation
+command: /opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/ntpicture/animation
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkReadOnlyPageDraw/Concrete 	     100	    647051 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/Concrete 	     100	    612825 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/Concrete 	     100	    548874 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/Concrete 	     100	    582128 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/Concrete 	     100	    601726 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly 	     100	  46210000 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly 	     100	  46357588 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly 	     100	  46174993 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly 	     100	  46195537 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly 	     100	  46262510 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCompositePage/Advance     	     100	   2894972 ns/op	13613776 B/op	      12 allocs/op
+BenchmarkCompositePage/Advance     	     100	   2543125 ns/op	13613776 B/op	      12 allocs/op
+BenchmarkCompositePage/Advance     	     100	   2571546 ns/op	13613776 B/op	      12 allocs/op
+BenchmarkCompositePage/Advance     	     100	   2557850 ns/op	13613776 B/op	      12 allocs/op
+BenchmarkCompositePage/Advance     	     100	   2529731 ns/op	13613776 B/op	      12 allocs/op
+BenchmarkCompositePage/Relayout    	     100	   4093234 ns/op	26880736 B/op	      11 allocs/op
+BenchmarkCompositePage/Relayout    	     100	   4077643 ns/op	26880736 B/op	      11 allocs/op
+BenchmarkCompositePage/Relayout    	     100	   4059637 ns/op	26880736 B/op	      11 allocs/op
+BenchmarkCompositePage/Relayout    	     100	   4079293 ns/op	26880736 B/op	      11 allocs/op
+BenchmarkCompositePage/Relayout    	     100	   4042318 ns/op	26880736 B/op	      11 allocs/op
+BenchmarkCompositeImmutableRelayout	     100	   2113832 ns/op	13440672 B/op	       9 allocs/op
+BenchmarkCompositeImmutableRelayout	     100	   2095215 ns/op	13440672 B/op	       9 allocs/op
+BenchmarkCompositeImmutableRelayout	     100	   2127358 ns/op	13440672 B/op	       9 allocs/op
+BenchmarkCompositeImmutableRelayout	     100	   2120892 ns/op	13440672 B/op	       9 allocs/op
+BenchmarkCompositeImmutableRelayout	     100	   2093440 ns/op	13440672 B/op	       9 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 28079.565113, "executable (bytes)": 4391600, "peak RSS (bytes)": 439623680, "gzip -9 (bytes)": 1160888}
+
+package: mods/ntactor
+command: /opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/ntactor
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkWorldTick     	     100	      1457 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWorldTick     	     100	      1481 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWorldTick     	     100	      1140 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWorldTick     	     100	      1058 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWorldTick     	     100	      1029 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFlockGridIndex	     100	    875044 ns/op	    1705 B/op	      21 allocs/op
+BenchmarkFlockGridIndex	     100	    818170 ns/op	    1705 B/op	      21 allocs/op
+BenchmarkFlockGridIndex	     100	    828568 ns/op	    1721 B/op	      21 allocs/op
+BenchmarkFlockGridIndex	     100	    824587 ns/op	    1725 B/op	      21 allocs/op
+BenchmarkFlockGridIndex	     100	    815547 ns/op	    1709 B/op	      21 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 423.677801, "executable (bytes)": 7598872, "peak RSS (bytes)": 459829248, "gzip -9 (bytes)": 1996246}
+requested toolchain: /opt/tinygo-dev/bin/tinygo
+
+toolchain: tinygo version 0.46.0-dev-1b42440f linux/amd64 (using go version go1.27.5 and LLVM version 22.1.4)
+executable: /opt/tinygo-dev/bin/tinygo
+
+package: mods/TinyBubbles
+command: /opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/tinybubbles
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkRendererFirstFrame_OLED_PixelFallback 	     100	     69707 ns/op	         1.000 flushes/op	     12510 pixels/op	    1520 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_OLED_PixelFallback 	     100	     49019 ns/op	         1.000 flushes/op	     12510 pixels/op	    1520 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_OLED_PixelFallback 	     100	     48236 ns/op	         1.000 flushes/op	     12510 pixels/op	    1520 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_OLED_PixelFallback 	     100	     48153 ns/op	         1.000 flushes/op	     12510 pixels/op	    1520 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_OLED_PixelFallback 	     100	     49014 ns/op	         1.000 flushes/op	     12510 pixels/op	    1520 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect	     100	     69516 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5296 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect	     100	     68439 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5296 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect	     100	     67532 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5296 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect	     100	     67278 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5296 B/op	       2 allocs/op
+BenchmarkRendererFirstFrame_FeatherTFT_FillRect	     100	     71844 ns/op	         1.000 flushes/op	      8820 pixels/op	       161.0 rects/op	    5296 B/op	       2 allocs/op
+BenchmarkRendererSteadyState_Unchanged         	     100	      2195 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_Unchanged         	     100	      2191 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_Unchanged         	     100	      2201 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_Unchanged         	     100	      2245 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_Unchanged         	     100	      2321 ns/op	         0 flushes/op	         0 pixels/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate     	     100	      3994 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate     	     100	      3759 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate     	     100	      3896 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate     	     100	      4272 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererSteadyState_CounterUpdate     	     100	      4325 ns/op	         1.000 flushes/op	        16.49 pixels/op	         1.120 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs            	     100	     60945 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs            	     100	     60217 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs            	     100	     60364 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs            	     100	     59318 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+BenchmarkRendererUnicodeChartGlyphs            	     100	     59163 ns/op	         1.000 flushes/op	      9200 pixels/op	       633.6 rects/op	       0 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 104.400159, "executable (bytes)": 4040240, "peak RSS (bytes)": 525598720, "gzip -9 (bytes)": 1044625}
+
+package: mods/TinyBubbles/tinycharts
+command: /opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/tinybubbles/tinycharts
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkBrailleGridDrawLine	     100	      2587 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBrailleGridDrawLine	     100	      1944 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBrailleGridDrawLine	     100	      1606 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBrailleGridDrawLine	     100	      1553 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBrailleGridDrawLine	     100	      1587 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille  	     100	      2570 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille  	     100	      4425 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille  	     100	      4209 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille  	     100	      4350 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineBraille  	     100	      4300 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc      	     100	       730.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc      	     100	       727.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc      	     100	       596.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc      	     100	       681.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStreamlineArc      	     100	       650.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline          	     100	       865.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline          	     100	      1170 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline          	     100	      1121 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline          	     100	      1095 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSparkline          	     100	      1091 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal 	     100	       776.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal 	     100	       766.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal 	     100	       688.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal 	     100	       690.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkBarChartHorizontal 	     100	       682.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart         	     100	      1896 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart         	     100	      1951 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart         	     100	      1810 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart         	     100	      1311 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLogicChart         	     100	      1028 ns/op	       0 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 15.727868, "executable (bytes)": 3918656, "peak RSS (bytes)": 381833216, "gzip -9 (bytes)": 1012045}
+
+package: mods/ntpdf/native/internal/rasterx
+command: /opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/ntpdf/native/internal/rasterx
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkScannerSmallPath/band        	     100	     27979 ns/op	     455 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/band        	     100	     19749 ns/op	     455 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/band        	     100	     20069 ns/op	     455 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/band        	     100	     18989 ns/op	     455 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/band        	     100	     18674 ns/op	     455 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas 	     100	   9705438 ns/op	   42134 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas 	     100	   9732387 ns/op	   42134 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas 	     100	   9759719 ns/op	   42134 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas 	     100	   9731607 ns/op	   42134 B/op	       0 allocs/op
+BenchmarkScannerSmallPath/full-canvas 	     100	   9731616 ns/op	   42134 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 4913.977408, "executable (bytes)": 4630248, "peak RSS (bytes)": 380084224, "gzip -9 (bytes)": 1157897}
+
+package: mods/nt3d/aabbtree
+command: /opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/nt3d/aabbtree
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkInsert       	     100	       597.1 ns/op	     245 B/op	       0 allocs/op
+BenchmarkInsert       	     100	       350.5 ns/op	     245 B/op	       0 allocs/op
+BenchmarkInsert       	     100	       545.1 ns/op	     245 B/op	       0 allocs/op
+BenchmarkInsert       	     100	       406.2 ns/op	     245 B/op	       0 allocs/op
+BenchmarkInsert       	     100	       318.6 ns/op	     245 B/op	       0 allocs/op
+BenchmarkUpdate       	     100	      1033 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdate       	     100	      1024 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdate       	     100	      1058 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdate       	     100	      1021 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdate       	     100	      1029 ns/op	       0 B/op	       0 allocs/op
+BenchmarkQueryOverlap 	     100	      2071 ns/op	     256 B/op	       1 allocs/op
+BenchmarkQueryOverlap 	     100	      2165 ns/op	     256 B/op	       1 allocs/op
+BenchmarkQueryOverlap 	     100	      2074 ns/op	     256 B/op	       1 allocs/op
+BenchmarkQueryOverlap 	     100	      2050 ns/op	     256 B/op	       1 allocs/op
+BenchmarkQueryOverlap 	     100	      2036 ns/op	     256 B/op	       1 allocs/op
+BenchmarkLinearOverlap	     100	         4.410 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap	     100	         4.910 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap	     100	         4.210 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap	     100	         5.510 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearOverlap	     100	         4.110 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRayCast      	     100	     10587 ns/op	     512 B/op	       1 allocs/op
+BenchmarkRayCast      	     100	     10713 ns/op	     512 B/op	       1 allocs/op
+BenchmarkRayCast      	     100	     10499 ns/op	     512 B/op	       1 allocs/op
+BenchmarkRayCast      	     100	     10414 ns/op	     512 B/op	       1 allocs/op
+BenchmarkRayCast      	     100	     10553 ns/op	     512 B/op	       1 allocs/op
+BenchmarkLinearRayCast	     100	    321580 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast	     100	    320162 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast	     100	    319931 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast	     100	    320513 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLinearRayCast	     100	    320582 ns/op	       0 B/op	       0 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 682.996998, "executable (bytes)": 4091016, "peak RSS (bytes)": 399486976, "gzip -9 (bytes)": 1049671}
+
+package: mods/nt3d/cam
+command: /opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/nt3d/cam
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkEval/Points_10        	     100	       508.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_10        	     100	       386.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_10        	     100	       493.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_10        	     100	       378.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_10        	     100	       490.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_100       	     100	       619.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_100       	     100	       384.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_100       	     100	       383.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_100       	     100	       387.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_100       	     100	       503.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_1000      	     100	       409.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_1000      	     100	       398.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_1000      	     100	       533.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_1000      	     100	       394.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEval/Points_1000      	     100	       526.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNewPath/Points_10     	     100	     34305 ns/op	   19576 B/op	      26 allocs/op
+BenchmarkNewPath/Points_10     	     100	     30965 ns/op	   19576 B/op	      26 allocs/op
+BenchmarkNewPath/Points_10     	     100	     27849 ns/op	   19576 B/op	      26 allocs/op
+BenchmarkNewPath/Points_10     	     100	     27938 ns/op	   19576 B/op	      26 allocs/op
+BenchmarkNewPath/Points_10     	     100	     27964 ns/op	   19576 B/op	      26 allocs/op
+BenchmarkNewPath/Points_100    	     100	    302986 ns/op	  186976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_100    	     100	    303574 ns/op	  186976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_100    	     100	    302617 ns/op	  186976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_100    	     100	    302538 ns/op	  186976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_100    	     100	    303748 ns/op	  186976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_1000   	     100	   3112768 ns/op	 1860976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_1000   	     100	   3102657 ns/op	 1860976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_1000   	     100	   3100839 ns/op	 1860976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_1000   	     100	   3104797 ns/op	 1860976 B/op	      26 allocs/op
+BenchmarkNewPath/Points_1000   	     100	   3084156 ns/op	 1860976 B/op	      26 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 1743.381585, "executable (bytes)": 6418368, "peak RSS (bytes)": 577085440, "gzip -9 (bytes)": 1689881}
+
+package: mods/ntlayout
+command: /opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/ntlayout
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkDashboard200Full           	     100	   6748540 ns/op	 3870322 B/op	   11915 allocs/op
+BenchmarkDashboard200Full           	     100	   6796797 ns/op	 3870322 B/op	   11915 allocs/op
+BenchmarkDashboard200Full           	     100	   6743593 ns/op	 3870322 B/op	   11915 allocs/op
+BenchmarkDashboard200Full           	     100	   6836500 ns/op	 3870322 B/op	   11915 allocs/op
+BenchmarkDashboard200Full           	     100	   6761842 ns/op	 3870322 B/op	   11915 allocs/op
+BenchmarkDashboard200Resize         	     100	   2220217 ns/op	 1422743 B/op	    4616 allocs/op
+BenchmarkDashboard200Resize         	     100	   2217639 ns/op	 1422743 B/op	    4616 allocs/op
+BenchmarkDashboard200Resize         	     100	   2248363 ns/op	 1422743 B/op	    4616 allocs/op
+BenchmarkDashboard200Resize         	     100	   2242848 ns/op	 1422743 B/op	    4616 allocs/op
+BenchmarkDashboard200Resize         	     100	   2213255 ns/op	 1422743 B/op	    4616 allocs/op
+BenchmarkDashboard200IncrementalLeaf	     100	    654633 ns/op	  422762 B/op	    1188 allocs/op
+BenchmarkDashboard200IncrementalLeaf	     100	    654909 ns/op	  422762 B/op	    1188 allocs/op
+BenchmarkDashboard200IncrementalLeaf	     100	    647179 ns/op	  422762 B/op	    1188 allocs/op
+BenchmarkDashboard200IncrementalLeaf	     100	    649097 ns/op	  422762 B/op	    1188 allocs/op
+BenchmarkDashboard200IncrementalLeaf	     100	    649027 ns/op	  422762 B/op	    1188 allocs/op
+BenchmarkLargeMixedTree10k          	     100	 454280416 ns/op	345296994 B/op	  719679 allocs/op
+BenchmarkLargeMixedTree10k          	     100	 454502580 ns/op	345296994 B/op	  719679 allocs/op
+BenchmarkLargeMixedTree10k          	     100	 455021253 ns/op	345296994 B/op	  719679 allocs/op
+BenchmarkLargeMixedTree10k          	     100	 454985987 ns/op	345296994 B/op	  719679 allocs/op
+BenchmarkLargeMixedTree10k          	     100	 454502785 ns/op	345296994 B/op	  719679 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 232955.230906, "executable (bytes)": 8645080, "peak RSS (bytes)": 648306688, "gzip -9 (bytes)": 2225154}
+
+package: mods/ntpicture/animation
+command: /opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/ntpicture/animation
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkReadOnlyPageDraw/Concrete 	     100	    632537 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/Concrete 	     100	    650630 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/Concrete 	     100	    678588 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/Concrete 	     100	    658245 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/Concrete 	     100	    639164 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly 	     100	  44095573 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly 	     100	  44157249 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly 	     100	  44137302 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly 	     100	  44175087 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadOnlyPageDraw/ReadOnly 	     100	  44362639 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCompositePage/Advance     	     100	   2713793 ns/op	13613776 B/op	      12 allocs/op
+BenchmarkCompositePage/Advance     	     100	   2260887 ns/op	13613776 B/op	      12 allocs/op
+BenchmarkCompositePage/Advance     	     100	   2284505 ns/op	13613776 B/op	      12 allocs/op
+BenchmarkCompositePage/Advance     	     100	   2254846 ns/op	13613776 B/op	      12 allocs/op
+BenchmarkCompositePage/Advance     	     100	   2280983 ns/op	13613776 B/op	      12 allocs/op
+BenchmarkCompositePage/Relayout    	     100	   3999353 ns/op	26880736 B/op	      11 allocs/op
+BenchmarkCompositePage/Relayout    	     100	   3980581 ns/op	26880736 B/op	      11 allocs/op
+BenchmarkCompositePage/Relayout    	     100	   3999212 ns/op	26880736 B/op	      11 allocs/op
+BenchmarkCompositePage/Relayout    	     100	   3950487 ns/op	26880736 B/op	      11 allocs/op
+BenchmarkCompositePage/Relayout    	     100	   4079857 ns/op	26880736 B/op	      11 allocs/op
+BenchmarkCompositeImmutableRelayout	     100	   1863727 ns/op	13440672 B/op	       9 allocs/op
+BenchmarkCompositeImmutableRelayout	     100	   1887008 ns/op	13440672 B/op	       9 allocs/op
+BenchmarkCompositeImmutableRelayout	     100	   1886553 ns/op	13440672 B/op	       9 allocs/op
+BenchmarkCompositeImmutableRelayout	     100	   1930667 ns/op	13440672 B/op	       9 allocs/op
+BenchmarkCompositeImmutableRelayout	     100	   1921308 ns/op	13440672 B/op	       9 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 26821.751091, "executable (bytes)": 5274104, "peak RSS (bytes)": 499990528, "gzip -9 (bytes)": 1373957}
+
+package: mods/ntactor
+command: /opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.LfnUB7iS0R/bench.test -tags=noasm -gc=precise && /tmp/tmp.LfnUB7iS0R/bench.test -test.run=\^\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem 
+goos: linux
+goarch: amd64
+pkg: nimbleterminal.dev/ntactor
+cpu: AMD EPYC 7763 64-Core Processor
+BenchmarkWorldTick     	     100	      1295 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWorldTick     	     100	      1453 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWorldTick     	     100	      1033 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWorldTick     	     100	       901.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWorldTick     	     100	      1071 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFlockGridIndex	     100	    723056 ns/op	    1705 B/op	      21 allocs/op
+BenchmarkFlockGridIndex	     100	    711046 ns/op	    1705 B/op	      21 allocs/op
+BenchmarkFlockGridIndex	     100	    707839 ns/op	    1705 B/op	      21 allocs/op
+BenchmarkFlockGridIndex	     100	    707493 ns/op	    1705 B/op	      21 allocs/op
+BenchmarkFlockGridIndex	     100	    708051 ns/op	    1705 B/op	      21 allocs/op
+PASS
+package metrics: {"elapsed (ms)": 362.183472, "executable (bytes)": 8942184, "peak RSS (bytes)": 684122112, "gzip -9 (bytes)": 2315014}
