@@ -20,8 +20,8 @@ func TestPartialPackage(t *testing.T) {
 	if r.CPU != "host" || sample.Name != "BenchmarkCase/input-8" || sample.CPUs != 1 {
 		t.Fatalf("cpu %q sample %+v", r.CPU, sample)
 	}
-	p := summarize(r)
-	if len(p.Rows) != 1 || len(p.Failures) != 1 {
-		t.Fatalf("rows %d failures %d", len(p.Rows), len(p.Failures))
+	s := buildSummary(r)
+	if len(s.Packages) != 1 || len(s.Packages[0].Rows) != 1 || len(s.Failures) != 1 {
+		t.Fatalf("packages %d failures %d", len(s.Packages), len(s.Failures))
 	}
 }

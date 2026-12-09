@@ -5,12 +5,10 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"html/template"
 	"math"
 	"os"
 	"path/filepath"
 	"regexp"
-	"slices"
 	"strconv"
 	"strings"
 )
@@ -153,91 +151,6 @@ func parse(path string) (Run, error) {
 	return r, scan.Err()
 }
 
-type cell struct {
-	Median, Ratio, Percent string
-	Count                  int
-}
-type row struct {
-	Package, Name string
-	Cells         []cell
-}
-type page struct {
-	Run
-	Rows     []row
-	Failures []string
-}
-
-func summarize(r Run) page {
-	out := page{Run: r}
-	type key struct{ pkg, name string }
-	values := map[key][][]float64{}
-	add := func(i int, k key, v float64) {
-		if values[k] == nil {
-			values[k] = make([][]float64, len(r.Toolchains))
-		}
-		values[k][i] = append(values[k][i], v)
-	}
-	for i, t := range r.Toolchains {
-		if t.Failure != "" {
-			out.Failures = append(out.Failures, t.Failure)
-		}
-		for _, p := range t.Packages {
-			if p.Failure != "" {
-				out.Failures = append(out.Failures, p.Failure)
-			}
-			for unit, v := range p.Metrics {
-				if p.Failure != "" {
-					continue
-				}
-				add(i, key{p.Name, "Package · " + unit}, v)
-			}
-			for _, s := range p.Samples {
-				for unit, v := range s.Metrics {
-					add(i, key{p.Name, s.Name + " · " + unit}, v)
-				}
-			}
-		}
-	}
-	for k, groups := range values {
-		item := row{Package: k.pkg, Name: k.name}
-		var base float64
-		for i, vs := range groups {
-			c := cell{Count: len(vs)}
-			if len(vs) > 0 {
-				slices.Sort(vs)
-				m := (vs[(len(vs)-1)/2] + vs[len(vs)/2]) / 2
-				c.Median = strconv.FormatFloat(m, 'f', -1, 64)
-				if i == 0 {
-					base = m
-				}
-				if base > 0 {
-					c.Percent = fmt.Sprintf("%+.1f%%", 100*(m/base-1))
-					c.Ratio = fmt.Sprintf("%.2f×", m/base)
-				}
-			}
-			item.Cells = append(item.Cells, c)
-		}
-		out.Rows = append(out.Rows, item)
-	}
-	slices.SortFunc(out.Rows, func(a, b row) int {
-		if a.Package != b.Package {
-			return strings.Compare(a.Package, b.Package)
-		}
-		return strings.Compare(a.Name, b.Name)
-	})
-	return out
-}
-
-var report = template.Must(template.New("report").Parse(`<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Corpus benchmarks</title>
-<style>body{font:16px system-ui,sans-serif;color:#1b2932;margin:3vw}table{border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.65em;text-align:left;border-bottom:1px solid #ccd4da}small{display:block;font-weight:normal;color:#425461}main{overflow-x:auto}</style>
-<h1>Corpus benchmarks</h1><p>{{.Timestamp}} · {{.Host}} · {{.CPU}} · {{.Target}} · <code>{{.Commit}}</code>{{if .Dirty}} (modified checkout){{end}}</p>
-<p>Benchmark rows show median values per operation. Package rows measure the complete test executable. Percent differences use the first toolchain as baseline.</p>
-<p>Compare package elapsed time and peak RSS using equal fixed iteration counts. Executable and gzip sizes include default debug information.</p>
-<main><table><thead><tr><th>Package and benchmark</th>{{range $i,$t := .Toolchains}}<th>{{.Name}}<small>{{.Version}}</small></th>{{if $i}}<th>Δ %</th>{{end}}{{end}}</tr></thead><tbody>
-{{range .Rows}}<tr><th><small>{{.Package}}</small>{{.Name}}</th>{{range $i,$c := .Cells}}<td>{{if .Count}}{{.Median}}<small>{{.Ratio}} · {{.Count}} {{if eq .Count 1}}sample{{else}}samples{{end}}</small>{{else}}—{{end}}</td>{{if $i}}<td>{{if .Percent}}{{.Percent}}{{else}}—{{end}}</td>{{end}}{{end}}</tr>{{else}}<tr><td>No timing samples.</td></tr>{{end}}</tbody></table></main>
-{{if .Failures}}<h2>Failures</h2><ul>{{range .Failures}}<li>{{.}}</li>{{end}}</ul>{{end}}</html>`))
-
 func generate(path string) error {
 	ext := filepath.Ext(path)
 	base := strings.TrimSuffix(path, ext)
@@ -273,11 +186,11 @@ func generate(path string) error {
 	if len(r.Toolchains) == 0 {
 		return errors.New("report has no toolchains")
 	}
-	var html strings.Builder
-	if err := report.Execute(&html, summarize(r)); err != nil {
+	html, err := renderHTML(buildSummary(r))
+	if err != nil {
 		return err
 	}
-	return os.WriteFile(base+".html", []byte(html.String()), 0644)
+	return os.WriteFile(base+".html", html, 0644)
 }
 func main() {
 	if len(os.Args) != 2 {
