@@ -233,6 +233,7 @@ var report = template.Must(template.New("report").Parse(`<!doctype html>
 <style>body{font:16px system-ui,sans-serif;color:#1b2932;margin:3vw}table{border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.65em;text-align:left;border-bottom:1px solid #ccd4da}small{display:block;font-weight:normal;color:#425461}main{overflow-x:auto}</style>
 <h1>Corpus benchmarks</h1><p>{{.Timestamp}} · {{.Host}} · {{.CPU}} · {{.Target}} · <code>{{.Commit}}</code>{{if .Dirty}} (modified checkout){{end}}</p>
 <p>Benchmark rows show median values per operation. Package rows measure the complete test executable. Percent differences use the first toolchain as baseline.</p>
+<p>Compare package elapsed time and peak RSS using equal fixed iteration counts. Executable and gzip sizes include default debug information.</p>
 <main><table><thead><tr><th>Package and benchmark</th>{{range $i,$t := .Toolchains}}<th>{{.Name}}<small>{{.Version}}</small></th>{{if $i}}<th>Δ %</th>{{end}}{{end}}</tr></thead><tbody>
 {{range .Rows}}<tr><th><small>{{.Package}}</small>{{.Name}}</th>{{range $i,$c := .Cells}}<td>{{if .Count}}{{.Median}}<small>{{.Ratio}} · {{.Count}} {{if eq .Count 1}}sample{{else}}samples{{end}}</small>{{else}}—{{end}}</td>{{if $i}}<td>{{if .Percent}}{{.Percent}}{{else}}—{{end}}</td>{{end}}{{end}}</tr>{{else}}<tr><td>No timing samples.</td></tr>{{end}}</tbody></table></main>
 {{if .Failures}}<h2>Failures</h2><ul>{{range .Failures}}<li>{{.}}</li>{{end}}</ul>{{end}}</html>`))

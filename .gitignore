@@ -1,2 +1,4 @@
 .harness/
 reports/
+.DS_Store
+/mods/.ntsync.lock

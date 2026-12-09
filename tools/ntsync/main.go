@@ -36,8 +36,10 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/gofrs/flock"
 	"go.yaml.in/yaml/v3"
 	"golang.org/x/mod/modfile"
+	"strconv"
 )
 
 // CorpusRepo is this repository as the TinyGo corpus runner names it.
@@ -135,7 +137,7 @@ func load(file string) (*Manifest, error) {
 			return nil, fmt.Errorf("%s: every module needs repo and ref", file)
 		}
 		name := mod.name()
-		if !validPath(name) || name == "." || strings.Contains(name, "/") {
+		if strings.HasPrefix(name, ".sync-") || !validPath(name) || name == "." || strings.Contains(name, "/") {
 			return nil, fmt.Errorf("invalid snapshot name %q", name)
 		}
 		for _, p := range mod.Packages {
@@ -182,6 +184,26 @@ func runSync(man *Manifest, only, local, outRoot string) error {
 	}
 	if st, err := os.Lstat(outRoot); err != nil || !st.IsDir() {
 		return fmt.Errorf("invalid snapshot directory %q", outRoot)
+	}
+	lock := flock.New(filepath.Join(outRoot, ".ntsync.lock"))
+	if err := lock.Lock(); err != nil {
+		return err
+	}
+	defer lock.Unlock()
+	stale, err := filepath.Glob(filepath.Join(outRoot, ".sync-*"))
+	if err != nil {
+		return err
+	}
+	for _, dir := range stale {
+		st, err := os.Lstat(dir)
+		if err != nil {
+			return err
+		}
+		if st.IsDir() {
+			if err := os.RemoveAll(dir); err != nil {
+				return err
+			}
+		}
 	}
 	stage, err := os.MkdirTemp(outRoot, ".sync-")
 	if err != nil {
@@ -301,6 +323,19 @@ func gitOut(dir string, args ...string) string {
 // anything else is an ordinary dependency that Go downloads.
 func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 	var warns []string
+	required := map[string]bool{}
+	onLink := func(rel string) error {
+		if path.Base(rel) == "go.mod" || strings.HasSuffix(rel, ".go") {
+			return fmt.Errorf("required source is a symlink: %s", rel)
+		}
+		for parent := rel; parent != "."; parent = path.Dir(parent) {
+			if required[parent] {
+				return fmt.Errorf("embedded path is a symlink: %s", rel)
+			}
+		}
+		warns = append(warns, "skipping symlink "+rel)
+		return nil
+	}
 	roots, err := findModules(src) // module root dir (relative, "." for top) -> module path
 	if err != nil {
 		return 0, nil, err
@@ -398,7 +433,21 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 			}
 		}
 		for _, e := range info.embeds {
-			trees[path.Join(dir, e)] = true
+			if !validPath(e) {
+				return 0, nil, fmt.Errorf("invalid embed pattern %q", e)
+			}
+			matches, err := fs.Glob(os.DirFS(filepath.Join(src, dir)), e)
+			if err != nil {
+				return 0, nil, err
+			}
+			if len(matches) == 0 {
+				return 0, nil, fmt.Errorf("embed pattern %q in %s has no matches", e, dir)
+			}
+			for _, match := range matches {
+				rel := path.Join(dir, match)
+				required[rel] = true
+				trees[rel] = true
+			}
 		}
 		if fileExists(filepath.Join(src, dir, "testdata")) {
 			trees[path.Join(dir, "testdata")] = true
@@ -417,13 +466,13 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 		return 0, nil, err
 	}
 	// Repository-level legal files, and each module's go.mod/go.sum.
-	if err := copyMatching(src, dst, ".", func(n string) bool {
+	if err := copyMatching(src, dst, onLink, ".", func(n string) bool {
 		return strings.HasPrefix(n, "LICENSE") || strings.HasPrefix(n, "NOTICE") || strings.HasPrefix(n, "THIRD_PARTY")
 	}); err != nil {
 		return 0, nil, err
 	}
 	for r := range modules {
-		if err := copyMatching(src, dst, r, func(n string) bool {
+		if err := copyMatching(src, dst, onLink, r, func(n string) bool {
 			return n == "go.mod" || n == "go.sum" || strings.HasPrefix(n, "LICENSE")
 		}); err != nil {
 			return 0, nil, err
@@ -431,15 +480,15 @@ func snapshot(mod Module, src, dst, commit string) (int, []string, error) {
 	}
 	// Package directories: their own files, not subdirectories.
 	for dir := range keep {
-		if err := copyMatching(src, dst, dir, func(string) bool { return true }); err != nil {
+		if err := copyMatching(src, dst, onLink, dir, func(string) bool { return true }); err != nil {
 			return 0, nil, err
 		}
 	}
 	for t := range trees {
-		if err := checkSource(src, t); err != nil {
+		if err := checkSource(src, path.Dir(t)); err != nil {
 			return 0, nil, err
 		}
-		if err := copyTree(filepath.Join(src, t), filepath.Join(dst, t)); err != nil {
+		if err := copyTree(filepath.Join(src, t), filepath.Join(dst, t), func(rel string) error { return onLink(path.Join(t, rel)) }); err != nil {
 			return 0, nil, err
 		}
 	}
@@ -508,14 +557,20 @@ func localReplaces(src, root string) (map[string]string, error) {
 	return out, nil
 }
 
-func copyMatching(src, dst, dir string, want func(name string) bool) error {
+func copyMatching(src, dst string, onLink func(string) error, dir string, want func(name string) bool) error {
 	ents, err := os.ReadDir(filepath.Join(src, dir))
 	if err != nil {
 		return err
 	}
 	for _, e := range ents {
+		if e.Name() == ".DS_Store" {
+			continue
+		}
 		if e.Type()&fs.ModeSymlink != 0 && want(e.Name()) {
-			return fmt.Errorf("unsupported snapshot symlink %s", filepath.Join(dir, e.Name()))
+			if err := onLink(path.Join(dir, e.Name())); err != nil {
+				return err
+			}
+			continue
 		}
 		if e.Type().IsRegular() && want(e.Name()) {
 			if err := copyFile(filepath.Join(src, dir, e.Name()), filepath.Join(dst, dir, e.Name())); err != nil {
@@ -560,13 +615,23 @@ func scanDir(dir string) (dirInfo, error) {
 		for _, cg := range f.Comments {
 			for _, c := range cg.List {
 				if pats, ok := strings.CutPrefix(c.Text, "//go:embed "); ok {
-					for _, pat := range strings.Fields(pats) {
-						pat = strings.Trim(strings.TrimPrefix(pat, "all:"), "`\"")
-						first := strings.SplitN(pat, "/", 2)[0]
-						if first != "" && !strings.ContainsAny(first, "*?[") {
-							info.embeds = append(info.embeds, first)
+					for pats = strings.TrimSpace(pats); pats != ""; pats = strings.TrimSpace(pats) {
+						var pat string
+						if pats[0] == '"' || pats[0] == '`' {
+							q, err := strconv.QuotedPrefix(pats)
+							if err != nil {
+								return info, err
+							}
+							pat, err = strconv.Unquote(q)
+							if err != nil {
+								return info, err
+							}
+							pats = pats[len(q):]
+						} else {
+							pat = strings.Fields(pats)[0]
+							pats = pats[len(pat):]
 						}
-						// A glob in the first element matches the package's own files, which are kept anyway.
+						info.embeds = append(info.embeds, strings.TrimPrefix(pat, "all:"))
 					}
 				}
 			}
@@ -653,13 +718,13 @@ func checkSource(root, rel string) error {
 	return nil
 }
 
-func copyTree(src, dst string) error {
+func copyTree(src, dst string, onLink func(string) error) error {
 	st, err := os.Lstat(src)
 	if err != nil {
 		return fmt.Errorf("missing %s", src)
 	}
 	if st.Mode()&fs.ModeSymlink != 0 {
-		return fmt.Errorf("unsupported snapshot symlink %s", src)
+		return onLink(".")
 	}
 	if !st.IsDir() {
 		return copyFile(src, dst)
@@ -673,6 +738,12 @@ func copyTree(src, dst string) error {
 			if d.Name() == ".git" {
 				return filepath.SkipDir
 			}
+			return nil
+		}
+		if d.Type()&fs.ModeSymlink != 0 {
+			return onLink(filepath.ToSlash(rel))
+		}
+		if d.Name() == ".DS_Store" {
 			return nil
 		}
 		if !d.Type().IsRegular() {
@@ -737,7 +808,7 @@ func runVerify(man *Manifest) error {
 func treeSums(root string) (map[string]string, error) {
 	sums := map[string]string{}
 	err := filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() {
+		if err != nil || d.IsDir() || d.Name() == ".DS_Store" || p == filepath.Join(root, ".ntsync.lock") {
 			return err
 		}
 		b, err := os.ReadFile(p)
@@ -778,7 +849,9 @@ func snippet(man *Manifest) ([]byte, error) {
 		Skip    bool      `yaml:"skip"`
 		Subdirs []Package `yaml:"subdirs"`
 	}{Repo: CorpusRepo, Skip: true}
+	comments := map[int]string{}
 	for _, mod := range man.Modules {
+		comments[len(entry.Subdirs)] = mod.Repo + "@" + mod.Ref
 		for _, p := range mod.Packages {
 			p.Pkg = pkgDir(mod, p)
 			entry.Subdirs = append(entry.Subdirs, p)
@@ -787,7 +860,20 @@ func snippet(man *Manifest) ([]byte, error) {
 	var b bytes.Buffer
 	enc := yaml.NewEncoder(&b)
 	enc.SetIndent(2)
-	if err := enc.Encode([]any{entry}); err != nil {
+	enc.CompactSeqIndent()
+	var doc yaml.Node
+	if err := doc.Encode([]any{entry}); err != nil {
+		return nil, err
+	}
+	mapping := doc.Content[0].Content
+	for i := 0; i < len(mapping); i += 2 {
+		if mapping[i].Value == "subdirs" {
+			for n, node := range mapping[i+1].Content {
+				node.HeadComment = comments[n]
+			}
+		}
+	}
+	if err := enc.Encode(&doc); err != nil {
 		return nil, err
 	}
 	return b.Bytes(), enc.Close()

@@ -52,18 +52,34 @@ func TestSnapshotRefresh(t *testing.T) {
 	put(t, src, "m/data/file.txt", "fixture")
 	put(t, dst, "removed/CORPUS_SOURCE.txt", "repo: org/removed\n")
 	m := Manifest{Modules: []Module{{Repo: "org/m", Ref: "main", Packages: []Package{{Pkg: "."}}}}}
+	put(t, dst, ".sync-orphan/new/file", "partial")
+	if err := os.Symlink("m.go", filepath.Join(src, "m", "CLAUDE.md")); err != nil {
+		t.Fatal(err)
+	}
 	if err := runSync(&m, "", src, dst); err != nil {
 		t.Fatal(err)
 	}
 	if !fileExists(filepath.Join(dst, "m/data/file.txt")) || fileExists(filepath.Join(dst, "removed")) {
 		t.Fatal("snapshot tree mismatch")
 	}
+	if fileExists(filepath.Join(dst, ".sync-orphan")) || fileExists(filepath.Join(dst, "m/CLAUDE.md")) {
+		t.Fatal("unexpected staged or symlinked file")
+	}
+	if err := os.Symlink("file.txt", filepath.Join(src, "m/data/link.txt")); err != nil {
+		t.Fatal(err)
+	}
+	if err := runSync(&m, "", src, dst); err == nil {
+		t.Fatal("accepted embedded symlink")
+	}
+	if err := os.Remove(filepath.Join(src, "m/data/link.txt")); err != nil {
+		t.Fatal(err)
+	}
 	m.Modules[0].Extra = []string{"absent"}
 	if err := runSync(&m, "", src, dst); err == nil || !fileExists(filepath.Join(dst, "m/data/file.txt")) {
 		t.Fatal("failed refresh did not retain previous snapshot")
 	}
 	info, err := scanDir(filepath.Join(src, "m"))
-	if err != nil || !slices.Contains(info.embeds, "data") {
+	if err != nil || !slices.Contains(info.embeds, "data/*.txt") {
 		t.Fatalf("embeds %v: %v", info.embeds, err)
 	}
 }

@@ -63,6 +63,11 @@ task snippet                   # print the entry for their repos.yaml
 
 Native benchmarks require Python 3 and run sequentially. Package measurements include elapsed execution time, peak resident memory on macOS and Linux, and test executable bytes before and after gzip level 9. A run writes raw text, JSON samples, and a standalone HTML comparison under the same timestamp in `reports/`. The first toolchain is the baseline. Standard Go benchmarks default to one logical processor. Set `GOMAXPROCS` to compare a different setting. Regenerate the HTML with `task bench-report -- reports/<run>.json`. Each report includes the UTC timestamp, corpus commit, toolchain versions, commands and raw benchmark output. Set `BENCHTIME` to change the default one second per benchmark and `COUNT` to change the default three samples.
 
+For package-level elapsed time and peak RSS comparisons, set a fixed iteration
+count such as `BENCHTIME=100x` and use the same selection and sample count.
+A duration such as `1s` lets each toolchain perform a different amount of work.
+Executable and gzip sizes include the toolchains' default debug information.
+
 ### Adding or fixing a package
 
 1. Add it under its module in `corpus.yaml` (paths are relative to the repository
@@ -98,7 +103,6 @@ Left out on purpose:
 
 - nthtml/latex is deferred pending the toolchain failures above.
 - TinyBubbles/tinyhal requires bare-metal legacy driver helpers when built with TinyGo.
-
 - `ntfonts/packs/emoji` and `packs/emoji/sbix`: about 21 MB of embedded Noto
   Color Emoji in every test binary.
 - Packages that use cgo, `os/exec`, `os/signal`, `net/http/httptest`, GPU code

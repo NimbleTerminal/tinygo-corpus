@@ -6,6 +6,7 @@
 #   skip:      -skip regexp, every target
 #   skipwasi:  true to skip the package on wasip1/wasip2, or a -skip regexp
 #   stacksize: e.g. 64kb
+#   stacksizewasi: optional WASI override
 # The corpus runner sets build tags per repository, not per package, so
 # there is no tags: field here.
 #
