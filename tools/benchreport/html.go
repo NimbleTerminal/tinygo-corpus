@@ -17,7 +17,8 @@ var htmlFuncs = template.FuncMap{
 var htmlReport = template.Must(template.New("report").Funcs(htmlFuncs).Parse(`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Corpus benchmarks</title>
 <style>
-body{font:16px system-ui,sans-serif;color:#1b2932;margin:3vw;max-width:72rem}
+{{template "css"}}</style>
+{{define "css"}}body{font:16px system-ui,sans-serif;color:#1b2932;margin:3vw;max-width:72rem}
 h1{margin-bottom:.2em}h2{font-size:1.15em;margin:1.4em 0 .5em}
 .meta,small,.note{color:#5b6b76}small{display:block;font-size:.85em}
 .banner{background:#fff6d6;color:#6b4e00;border-radius:6px;padding:.5em .8em;margin:.5em 0}
@@ -35,7 +36,7 @@ tr.extra td{border-bottom:none;padding-top:0;font-size:.85em;color:#5b6b76;text-
 .measures{margin:.6em 0 0;font-size:.92em}
 .nav{margin:0 0 .4em}.nav a{color:#0b6aa8}
 main{overflow-x:auto}pre{white-space:pre-wrap;font-size:.8em}
-</style>
+{{end}}
 {{define "v"}}<span class="{{.Class}}"{{if .Uncertain}} title="fewer than 3 samples, or noisy"{{end}}>{{if .Uncertain}}~{{end}}{{.Text}}</span>{{end}}
 {{define "inl"}}{{join .Values " → "}}{{range .Vs}}{{if ne .Class "none"}} ({{template "v" .}}){{end}}{{end}}{{end}}
 {{define "vals"}}{{join .Values " → "}}{{range .Vs}}<small>{{template "v" .}}</small>{{end}}{{end}}

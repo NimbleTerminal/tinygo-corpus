@@ -201,8 +201,19 @@ func generate(path string) error {
 	return os.WriteFile(base+".md", md, 0644)
 }
 func main() {
+	if len(os.Args) == 3 && os.Args[1] == "site" {
+		warnings, err := buildSite(os.Args[2])
+		for _, w := range warnings {
+			fmt.Fprintln(os.Stderr, "benchreport:", w)
+		}
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "benchreport:", err)
+			os.Exit(1)
+		}
+		return
+	}
 	if len(os.Args) != 2 {
-		fmt.Fprintln(os.Stderr, "usage: benchreport <report.txt|report.json>")
+		fmt.Fprintln(os.Stderr, "usage: benchreport <report.txt|report.json> | benchreport site <dir>")
 		os.Exit(2)
 	}
 	if err := generate(os.Args[1]); err != nil {
