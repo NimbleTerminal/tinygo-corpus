@@ -15,28 +15,44 @@ import (
 
 // SiteRun is one archived run under runs/<stamp>/.
 type SiteRun struct {
-	Stamp   string
-	Summary Summary
-	Good    bool
+	Stamp    string
+	Summary  Summary
+	Good     bool // may be the front page: Go and at least one TinyGo have timings
+	Complete bool // every toolchain installed and produced timings
+}
+
+// isComplete reports whether every toolchain was available and produced
+// timing results; runs.html marks the others "incomplete".
+func isComplete(r Run) bool {
+	if len(r.Toolchains) < 2 {
+		return false
+	}
+	for _, t := range r.Toolchains {
+		if t.Failure != "" || !hasTimings(t) {
+			return false
+		}
+	}
+	return true
+}
+
+func hasTimings(t Toolchain) bool {
+	for _, p := range t.Packages {
+		for _, s := range p.Samples {
+			if _, ok := s.Metrics[unitTime]; ok {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // isGood reports whether the baseline and at least one other toolchain
 // produced timing results.
 func isGood(r Run) bool {
-	timed := func(t Toolchain) bool {
-		for _, p := range t.Packages {
-			for _, s := range p.Samples {
-				if _, ok := s.Metrics[unitTime]; ok {
-					return true
-				}
-			}
-		}
+	if len(r.Toolchains) < 2 || !hasTimings(r.Toolchains[0]) {
 		return false
 	}
-	if len(r.Toolchains) < 2 || !timed(r.Toolchains[0]) {
-		return false
-	}
-	return slices.ContainsFunc(r.Toolchains[1:], timed)
+	return slices.ContainsFunc(r.Toolchains[1:], hasTimings)
 }
 
 // stampTime turns bench.sh's stamp into "2026-12-09 17:47 UTC".
@@ -70,7 +86,7 @@ func loadRuns(dir string) (runs []SiteRun, warnings []string) {
 			warnings = append(warnings, fmt.Sprintf("skipping runs/%s: %v", e.Name(), err))
 			continue
 		}
-		runs = append(runs, SiteRun{Stamp: e.Name(), Summary: buildSummary(r), Good: isGood(r)})
+		runs = append(runs, SiteRun{Stamp: e.Name(), Summary: buildSummary(r), Good: isGood(r), Complete: isComplete(r)})
 	}
 	slices.SortFunc(runs, func(a, b SiteRun) int { return cmp.Compare(b.Stamp, a.Stamp) })
 	return runs, warnings
@@ -86,7 +102,7 @@ td .line{display:block}
 <h1>Corpus benchmarks: all runs</h1>
 <p class="meta">This corpus benchmarked weekly with Go, the latest TinyGo release and the TinyGo dev build, on GitHub's shared Linux machines. Newest first; each TinyGo is compared with Go.</p>
 <main><table><thead><tr><th>Run</th><th>Toolchains</th><th>Compared with the first toolchain</th><th>Files</th></tr></thead><tbody>
-{{range .}}<tr><td><a href="runs/{{.Stamp}}/bench.html">{{stampTime .Stamp}}</a>{{if not .Good}} <span class="incomplete">incomplete</span>{{end}}<small>{{.Stamp}}</small></td>
+{{range .}}<tr><td><a href="runs/{{.Stamp}}/bench.html">{{stampTime .Stamp}}</a>{{if not .Complete}} <span class="incomplete">incomplete</span>{{end}}<small>{{.Stamp}}</small></td>
 <td>{{join .Summary.Names " · "}}</td>
 <td>{{range .Summary.Scores}}<span class="line">{{.Name}}: {{template "v" .Speed}} · binary {{template "v" .Binary}} · peak memory {{template "v" .Memory}}</span>{{else}}—{{end}}</td>
 <td><a href="runs/{{.Stamp}}/bench.html">HTML</a> · <a href="runs/{{.Stamp}}/bench.md">Markdown</a> · <a href="runs/{{.Stamp}}/bench.json">JSON</a></td></tr>
@@ -109,7 +125,7 @@ func buildSite(dir string) (warnings []string, err error) {
 	}
 	for _, r := range runs {
 		s := r.Summary
-		s.Nav = Nav{AllRuns: "../../runs.html"}
+		s.Nav = Nav{AllRuns: "../../runs.html", RunDate: stampTime(r.Stamp)}
 		if err := write(filepath.Join("runs", r.Stamp, "bench.html"), s); err != nil {
 			return warnings, err
 		}
@@ -117,12 +133,12 @@ func buildSite(dir string) (warnings []string, err error) {
 
 	newest := runs[0]
 	front := newest.Summary
-	front.Nav = Nav{AllRuns: "runs.html", NoticeURL: "runs/" + newest.Stamp + "/bench.html"}
+	front.Nav = Nav{AllRuns: "runs.html", RunDate: stampTime(newest.Stamp), NoticeURL: "runs/" + newest.Stamp + "/bench.html"}
 	if i := slices.IndexFunc(runs, func(r SiteRun) bool { return r.Good }); i < 0 {
 		front.Nav.Notice = "No complete run yet."
 	} else if i > 0 {
 		front = runs[i].Summary
-		front.Nav = Nav{AllRuns: "runs.html", NoticeURL: "runs/" + newest.Stamp + "/bench.html",
+		front.Nav = Nav{AllRuns: "runs.html", RunDate: stampTime(runs[i].Stamp), NoticeURL: "runs/" + newest.Stamp + "/bench.html",
 			Notice: fmt.Sprintf("The latest run, %s, was incomplete.", stampTime(newest.Stamp))}
 	} else {
 		front.Nav.NoticeURL = ""

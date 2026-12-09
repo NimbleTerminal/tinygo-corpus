@@ -23,6 +23,7 @@ type Summary struct {
 // Nav links a published report to the run list, optionally with a notice.
 type Nav struct {
 	AllRuns   string // URL of the run list; no navigation when empty
+	RunDate   string // e.g. "2026-12-09 08:17 UTC"
 	Notice    string
 	NoticeURL string
 }

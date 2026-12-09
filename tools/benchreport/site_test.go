@@ -163,3 +163,36 @@ func TestSiteVerdicts(t *testing.T) {
 		}
 	}
 }
+
+func TestSiteOneToolchainMissing(t *testing.T) {
+	r := scorecardRun()
+	r.Toolchains = append(r.Toolchains, Toolchain{Name: "/opt/tinygo-dev/bin/tinygo", Failure: "Unavailable toolchain: /opt/tinygo-dev/bin/tinygo"})
+	dir := t.TempDir()
+	writeRun(t, dir, "20261202T081700Z", scorecardRun())
+	writeRun(t, dir, "20261209T081700Z", r)
+	if _, err := buildSite(dir); err != nil {
+		t.Fatal(err)
+	}
+	if n := strings.Count(readSite(t, dir, "runs.html"), ">incomplete<"); n != 1 {
+		t.Errorf("incomplete labels: %d", n)
+	}
+	index := readSite(t, dir, "index.html")
+	if !strings.Contains(index, "20261209T081700Z") || strings.Contains(index, "was incomplete") {
+		t.Error("a run with Go and one TinyGo should still be the front page, without a notice")
+	}
+}
+
+func TestSiteRunDate(t *testing.T) {
+	dir := t.TempDir()
+	writeRun(t, dir, "20261202T081700Z", scorecardRun())
+	writeRun(t, dir, "20261209T081700Z", incompleteRun())
+	if _, err := buildSite(dir); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(readSite(t, dir, "index.html"), "Run of 2026-12-02 08:17 UTC") {
+		t.Error("front page does not name the date of the run it shows")
+	}
+	if !strings.Contains(readSite(t, dir, "runs/20261209T081700Z/bench.html"), "Run of 2026-12-09 08:17 UTC") {
+		t.Error("archived page does not name its run date")
+	}
+}

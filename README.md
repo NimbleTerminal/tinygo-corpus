@@ -77,8 +77,11 @@ runs every Monday at 08:17 UTC and can be started by hand; it uses
 `BENCHTIME=100x COUNT=5`. Timings come from GitHub's shared Linux machines,
 so treat small speed differences as noise; binary sizes and allocations are
 the reliable figures. Every run is archived on the `gh-pages` branch and
-listed on the site's "All runs" page; a run where a toolchain could not be
-installed is published, marked incomplete, and never replaces the front page.
+listed on the site's "All runs" page. A run where a toolchain could not be
+installed is still published and marked incomplete there; the front page
+shows the newest run that has Go and at least one TinyGo build. Only the
+publishing job can write to the repository: the benchmark job, which runs a
+nightly compiler, gets a read-only token.
 
 ### Adding or fixing a package
 

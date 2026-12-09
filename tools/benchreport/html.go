@@ -40,7 +40,7 @@ main{overflow-x:auto}pre{white-space:pre-wrap;font-size:.8em}
 {{define "v"}}<span class="{{.Class}}"{{if .Uncertain}} title="fewer than 3 samples, or noisy"{{end}}>{{if .Uncertain}}~{{end}}{{.Text}}</span>{{end}}
 {{define "inl"}}{{join .Values " → "}}{{range .Vs}}{{if ne .Class "none"}} ({{template "v" .}}){{end}}{{end}}{{end}}
 {{define "vals"}}{{join .Values " → "}}{{range .Vs}}<small>{{template "v" .}}</small>{{end}}{{end}}
-{{if .Nav.AllRuns}}<p class="nav"><a href="{{.Nav.AllRuns}}">← All runs</a>{{if .Nav.Notice}} · <a href="{{.Nav.NoticeURL}}">{{.Nav.Notice}}</a>{{end}}</p>{{end}}
+{{if .Nav.AllRuns}}<p class="nav"><a href="{{.Nav.AllRuns}}">← All runs</a>{{if .Nav.RunDate}} · <b>Run of {{.Nav.RunDate}}</b>{{end}}{{if .Nav.Notice}} · <a href="{{.Nav.NoticeURL}}">{{.Nav.Notice}}</a>{{end}}</p>{{end}}
 <h1>Corpus benchmarks</h1>
 <p class="meta">{{.Run.Timestamp}} · {{join .Names " vs "}} · {{.Run.Host}}{{if .Run.Dirty}} · modified checkout{{end}}</p>
 {{if .MostlyUncertain}}<p class="banner">⚠ Most results have fewer than 3 samples or more noise than difference. Treat small differences as unreliable (marked ~).</p>{{end}}
