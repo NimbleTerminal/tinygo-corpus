@@ -100,9 +100,9 @@ var runList = template.Must(template.Must(htmlReport.Clone()).Funcs(template.Fun
 td .line{display:block}
 </style>
 <h1>Corpus benchmarks: all runs</h1>
-<p class="meta">This corpus benchmarked weekly with Go, the latest TinyGo release and the TinyGo dev build, on GitHub's shared Linux machines. Newest first; each TinyGo is compared with Go.</p>
+<p class="meta">This corpus is benchmarked weekly with Go, the latest TinyGo release and the TinyGo dev build, on GitHub's shared Linux machines. Newest first; each TinyGo is compared with Go.{{if .Home}} <a href="{{.Home}}">Project home</a>.{{end}}</p>
 <main><table><thead><tr><th>Run</th><th>Toolchains</th><th>Compared with the first toolchain</th><th>Files</th></tr></thead><tbody>
-{{range .}}<tr><td><a href="runs/{{.Stamp}}/bench.html">{{stampTime .Stamp}}</a>{{if not .Complete}} <span class="incomplete">incomplete</span>{{end}}<small>{{.Stamp}}</small></td>
+{{range .Runs}}<tr><td><a href="runs/{{.Stamp}}/bench.html">{{stampTime .Stamp}}</a>{{if not .Complete}} <span class="incomplete">incomplete</span>{{end}}<small>{{.Stamp}}</small></td>
 <td>{{join .Summary.Names " · "}}</td>
 <td>{{range .Summary.Scores}}<span class="line">{{.Name}}: {{template "v" .Speed}} · binary {{template "v" .Binary}} · peak memory {{template "v" .Memory}}</span>{{else}}—{{end}}</td>
 <td><a href="runs/{{.Stamp}}/bench.html">HTML</a> · <a href="runs/{{.Stamp}}/bench.md">Markdown</a> · <a href="runs/{{.Stamp}}/bench.json">JSON</a></td></tr>
@@ -111,7 +111,7 @@ td .line{display:block}
 
 // buildSite rewrites index.html, runs.html, .nojekyll and every archived
 // runs/<stamp>/bench.html from the archived bench.json files.
-func buildSite(dir string) (warnings []string, err error) {
+func buildSite(dir, home string) (warnings []string, err error) {
 	runs, warnings := loadRuns(dir)
 	if len(runs) == 0 {
 		return warnings, fmt.Errorf("no runs under %s", filepath.Join(dir, "runs"))
@@ -125,7 +125,7 @@ func buildSite(dir string) (warnings []string, err error) {
 	}
 	for _, r := range runs {
 		s := r.Summary
-		s.Nav = Nav{AllRuns: "../../runs.html", RunDate: stampTime(r.Stamp)}
+		s.Nav = Nav{AllRuns: "../../runs.html", Home: home, RunDate: stampTime(r.Stamp)}
 		if err := write(filepath.Join("runs", r.Stamp, "bench.html"), s); err != nil {
 			return warnings, err
 		}
@@ -143,12 +143,16 @@ func buildSite(dir string) (warnings []string, err error) {
 	} else {
 		front.Nav.NoticeURL = ""
 	}
+	front.Nav.Home = home
 	if err := write("index.html", front); err != nil {
 		return warnings, err
 	}
 
 	var b bytes.Buffer
-	if err := runList.ExecuteTemplate(&b, "runs", runs); err != nil {
+	if err := runList.ExecuteTemplate(&b, "runs", struct {
+		Home string
+		Runs []SiteRun
+	}{home, runs}); err != nil {
 		return warnings, err
 	}
 	if err := os.WriteFile(filepath.Join(dir, "runs.html"), b.Bytes(), 0644); err != nil {

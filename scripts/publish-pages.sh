@@ -5,6 +5,7 @@
 # usage: scripts/publish-pages.sh reports/bench-STAMP-PID.json
 # env:   PAGES_REMOTE=origin  remote to publish to
 #        PAGES_BRANCH=gh-pages branch holding the site
+#        PAGES_HOME=<url>     project link on every page (default: the GitHub repo in Actions)
 set -euo pipefail
 
 [[ $# -eq 1 ]] || { echo "usage: $0 reports/bench-STAMP-PID.json" >&2; exit 2; }
@@ -48,7 +49,12 @@ mkdir -p "$site/runs/$stamp"
 for ext in txt json html md; do
   cp "$base.$ext" "$site/runs/$stamp/bench.$ext"
 done
-go run ./tools/benchreport site "$site"
+# Link every page to the repository; in Actions this is the repo running it.
+home=${PAGES_HOME:-}
+if [[ -z "$home" && -n "${GITHUB_REPOSITORY:-}" ]]; then
+  home="${GITHUB_SERVER_URL:-https://github.com}/$GITHUB_REPOSITORY"
+fi
+go run ./tools/benchreport site "$site" ${home:+"$home"}
 
 git -C "$site" add -A
 git -C "$site" -c user.name="github-actions[bot]" \

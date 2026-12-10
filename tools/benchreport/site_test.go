@@ -71,7 +71,7 @@ func TestSiteOrderAndIndex(t *testing.T) {
 	for _, s := range []string{"20261202T081700Z", "20261209T081700Z", "20261209T150000Z"} {
 		writeRun(t, dir, s, scorecardRun())
 	}
-	if _, err := buildSite(dir); err != nil {
+	if _, err := buildSite(dir, ""); err != nil {
 		t.Fatal(err)
 	}
 	list := readSite(t, dir, "runs.html")
@@ -95,7 +95,7 @@ func TestSiteIncompleteLatest(t *testing.T) {
 	dir := t.TempDir()
 	writeRun(t, dir, "20261202T081700Z", scorecardRun())
 	writeRun(t, dir, "20261209T081700Z", incompleteRun())
-	if _, err := buildSite(dir); err != nil {
+	if _, err := buildSite(dir, ""); err != nil {
 		t.Fatal(err)
 	}
 	index := readSite(t, dir, "index.html")
@@ -112,7 +112,7 @@ func TestSiteIncompleteLatest(t *testing.T) {
 func TestSiteNoGoodRun(t *testing.T) {
 	dir := t.TempDir()
 	writeRun(t, dir, "20261209T081700Z", incompleteRun())
-	if _, err := buildSite(dir); err != nil {
+	if _, err := buildSite(dir, ""); err != nil {
 		t.Fatal(err)
 	}
 	index := readSite(t, dir, "index.html")
@@ -128,7 +128,7 @@ func TestSiteSkipsCorrupt(t *testing.T) {
 	if err := os.MkdirAll(filepath.Join(dir, "runs", "20261210T000000Z"), 0755); err != nil {
 		t.Fatal(err)
 	}
-	warnings, err := buildSite(dir)
+	warnings, err := buildSite(dir, "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -141,7 +141,7 @@ func TestSiteSkipsCorrupt(t *testing.T) {
 }
 
 func TestSiteEmpty(t *testing.T) {
-	if _, err := buildSite(t.TempDir()); err == nil || !strings.Contains(err.Error(), "no runs under") {
+	if _, err := buildSite(t.TempDir(), ""); err == nil || !strings.Contains(err.Error(), "no runs under") {
 		t.Errorf("err = %v", err)
 	}
 }
@@ -153,7 +153,7 @@ func TestSiteVerdicts(t *testing.T) {
 	}
 	dir := t.TempDir()
 	writeRun(t, dir, "20261209T120000Z", r)
-	if _, err := buildSite(dir); err != nil {
+	if _, err := buildSite(dir, ""); err != nil {
 		t.Fatal(err)
 	}
 	list := readSite(t, dir, "runs.html")
@@ -170,7 +170,7 @@ func TestSiteOneToolchainMissing(t *testing.T) {
 	dir := t.TempDir()
 	writeRun(t, dir, "20261202T081700Z", scorecardRun())
 	writeRun(t, dir, "20261209T081700Z", r)
-	if _, err := buildSite(dir); err != nil {
+	if _, err := buildSite(dir, ""); err != nil {
 		t.Fatal(err)
 	}
 	if n := strings.Count(readSite(t, dir, "runs.html"), ">incomplete<"); n != 1 {
@@ -186,7 +186,7 @@ func TestSiteRunDate(t *testing.T) {
 	dir := t.TempDir()
 	writeRun(t, dir, "20261202T081700Z", scorecardRun())
 	writeRun(t, dir, "20261209T081700Z", incompleteRun())
-	if _, err := buildSite(dir); err != nil {
+	if _, err := buildSite(dir, ""); err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(readSite(t, dir, "index.html"), "Run of 2026-12-02 08:17 UTC") {
@@ -194,5 +194,32 @@ func TestSiteRunDate(t *testing.T) {
 	}
 	if !strings.Contains(readSite(t, dir, "runs/20261209T081700Z/bench.html"), "Run of 2026-12-09 08:17 UTC") {
 		t.Error("archived page does not name its run date")
+	}
+}
+
+func TestSiteHomeLink(t *testing.T) {
+	dir := t.TempDir()
+	writeRun(t, dir, "20261209T081700Z", scorecardRun())
+	const home = "https://github.com/example/corpus"
+	if _, err := buildSite(dir, home); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"index.html", "runs.html", "runs/20261209T081700Z/bench.html"} {
+		if !strings.Contains(readSite(t, dir, name), `href="`+home+`"`) {
+			t.Errorf("%s lacks the project home link", name)
+		}
+	}
+}
+
+func TestSiteNoHomeLink(t *testing.T) {
+	dir := t.TempDir()
+	writeRun(t, dir, "20261209T081700Z", scorecardRun())
+	if _, err := buildSite(dir, ""); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"index.html", "runs.html"} {
+		if strings.Contains(readSite(t, dir, name), "Project home") {
+			t.Errorf("%s has a home link with no URL", name)
+		}
 	}
 }
