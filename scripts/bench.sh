@@ -60,7 +60,7 @@ failed=0
       [[ "${repo_tags[i]}" == - ]] || args+=("-tags=${repo_tags[i]}")
       flags=('-test.run=^$' "-test.bench=${BENCH:-.}" "-test.benchtime=${BENCHTIME:-1s}" "-test.count=${COUNT:-3}" -test.benchmem)
       if [[ "$version" == "tinygo version "* ]]; then
-        args+=("-gc=${GC:-boehm}")
+        args+=("-gc=${GC:-boehm}" "-opt=${OPT:-2}")
         [[ "${stacks[i]}" == - ]] || args+=("-stack-size=${stacks[i]}")
       else
         flags+=("-test.cpu=${GOMAXPROCS:-1}")

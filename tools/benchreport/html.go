@@ -34,6 +34,7 @@ td:first-child,th:first-child{text-align:left}th{color:#425461;font-weight:600}
 tr.extra td{border-bottom:none;padding-top:0;font-size:.85em;color:#5b6b76;text-align:left}
 .better{color:#0b6aa8;font-weight:600}.worse{color:#b4530a;font-weight:600}.same,.none,.neutral{color:#5b6b76}
 .measures{margin:.6em 0 0;font-size:.92em}
+.settings{margin:.3em 0;padding-left:1.2em;font-size:.92em}.settings code{font-size:.95em}
 .nav{margin:0 0 .4em}.nav a{color:#0b6aa8}
 main{overflow-x:auto}pre{white-space:pre-wrap;font-size:.8em}
 {{end}}
@@ -43,6 +44,8 @@ main{overflow-x:auto}pre{white-space:pre-wrap;font-size:.8em}
 {{if .Nav.AllRuns}}<p class="nav">{{if .Nav.Home}}<a href="{{.Nav.Home}}">Project home</a> · {{end}}<a href="{{.Nav.AllRuns}}">← All runs</a>{{if .Nav.RunDate}} · <b>Run of {{.Nav.RunDate}}</b>{{end}}{{if .Nav.Notice}} · <a href="{{.Nav.NoticeURL}}">{{.Nav.Notice}}</a>{{end}}</p>{{end}}
 <h1>Corpus benchmarks</h1>
 <p class="meta">{{.Run.Timestamp}} · {{join .Names " vs "}} · {{.Run.Host}}{{if .Run.Dirty}} · modified checkout{{end}}</p>
+{{if .Settings}}<p class="note"><b>Settings</b> (flags shared by every package):</p><ul class="settings">{{range .Settings}}<li><b>{{.Name}}</b>: build {{if .Build}}<code>{{join .Build " "}}</code>{{else}}defaults{{end}} · run <code>{{join .Run " "}}</code></li>{{end}}</ul>
+<p class="note">{{if .SpeedOpt}}TinyGo is built with the -opt level shown above for speed; TinyGo's default is -opt=z, which optimizes for size, so these test binaries are larger and usually faster than a default build. {{end}}Per-package flags such as -stack-size come from corpus.yaml; the full commands are under Run details.</p>{{end}}
 {{if .MostlyUncertain}}<p class="banner">⚠ Most results have fewer than 3 samples or more noise than difference. Treat small differences as unreliable (marked ~).</p>{{end}}
 {{$names := .Names}}
 {{if not .Scores}}<p>Only one toolchain ({{index .Names 0}}): nothing to compare.</p>{{end}}

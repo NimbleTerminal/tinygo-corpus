@@ -2,6 +2,13 @@
 
 20261209T120000Z · Go 1.27.4 vs TinyGo 0.44.0 · Darwin arm64
 
+**Settings** (flags shared by every package):
+
+- Go 1.27.4: build defaults · run `-test.benchtime=100x -test.count=3 -test.cpu=1`
+- TinyGo 0.44.0: build `-gc=precise` · run `-test.benchtime=100x -test.count=3`
+
+Per-package flags such as -stack-size come from corpus.yaml; the full commands are under Run details.
+
 | | Speed | Test binary | Peak memory |
 |---|---|---|---|
 | TinyGo 0.44.0 vs Go 1.27.4 | 1.4× slower (1 faster · 2 slower · 0 about the same) | 4.0× smaller (6.7× smaller gzipped) | 2.0× less |

@@ -41,6 +41,21 @@ func renderMarkdown(s Summary) ([]byte, error) {
 		p(" · modified checkout")
 	}
 	p("\n\n")
+	if len(s.Settings) > 0 {
+		p("**Settings** (flags shared by every package):\n\n")
+		for _, st := range s.Settings {
+			build := "defaults"
+			if len(st.Build) > 0 {
+				build = "`" + strings.Join(st.Build, " ") + "`"
+			}
+			p("- %s: build %s · run `%s`\n", mdCell(st.Name), build, strings.Join(st.Run, " "))
+		}
+		p("\n")
+		if s.SpeedOpt {
+			p("TinyGo is built with the -opt level shown above for speed; TinyGo's default is -opt=z, which optimizes for size, so these test binaries are larger and usually faster than a default build. ")
+		}
+		p("Per-package flags such as -stack-size come from corpus.yaml; the full commands are under Run details.\n\n")
+	}
 	if s.MostlyUncertain {
 		p("> ⚠ Most results have fewer than 3 samples or more noise than difference. Treat small differences as unreliable (marked ~).\n\n")
 	}

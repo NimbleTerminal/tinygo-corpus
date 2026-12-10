@@ -14,8 +14,10 @@ type Summary struct {
 	Names             []string // display name per toolchain; Names[0] is the baseline
 	Scores            []Score  // one per non-baseline toolchain
 	Packages          []PackageSummary
-	MostlyUncertain   bool // more than half of the time comparisons are uncertain
-	DurationBenchtime bool // benchtime was a duration, not a fixed iteration count
+	MostlyUncertain   bool                // more than half of the time comparisons are uncertain
+	DurationBenchtime bool                // benchtime was a duration, not a fixed iteration count
+	Settings          []ToolchainSettings // one per toolchain
+	SpeedOpt          bool                // a TinyGo build used -opt other than its default z
 	Failures          []string
 	Nav               Nav // set only for published pages
 }
@@ -115,6 +117,7 @@ const (
 func buildSummary(r Run) Summary {
 	n := len(r.Toolchains)
 	s := Summary{Run: r, Names: displayNames(r.Toolchains)}
+	s.Settings, s.SpeedOpt = toolchainSettings(r, s.Names)
 	var pkgOrder []string
 	data := map[string]*benchData{}
 	for i, t := range r.Toolchains {

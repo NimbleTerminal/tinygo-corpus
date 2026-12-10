@@ -103,7 +103,7 @@ td .line{display:block}
 <p class="meta">This corpus is benchmarked weekly with Go, the latest TinyGo release and the TinyGo dev build, on GitHub's shared Linux machines. Newest first; each TinyGo is compared with Go.{{if .Home}} <a href="{{.Home}}">Project home</a>.{{end}}</p>
 <main><table><thead><tr><th>Run</th><th>Toolchains</th><th>Compared with the first toolchain</th><th>Files</th></tr></thead><tbody>
 {{range .Runs}}<tr><td><a href="runs/{{.Stamp}}/bench.html">{{stampTime .Stamp}}</a>{{if not .Complete}} <span class="incomplete">incomplete</span>{{end}}<small>{{.Stamp}}</small></td>
-<td>{{join .Summary.Names " · "}}</td>
+<td>{{range .Summary.Settings}}<span class="line">{{.Name}}{{if .Build}} <small><code>{{join .Build " "}}</code></small>{{end}}</span>{{end}}</td>
 <td>{{range .Summary.Scores}}<span class="line">{{.Name}}: {{template "v" .Speed}} · binary {{template "v" .Binary}} · peak memory {{template "v" .Memory}}</span>{{else}}—{{end}}</td>
 <td><a href="runs/{{.Stamp}}/bench.html">HTML</a> · <a href="runs/{{.Stamp}}/bench.md">Markdown</a> · <a href="runs/{{.Stamp}}/bench.json">JSON</a></td></tr>
 {{end}}</tbody></table></main></html>
