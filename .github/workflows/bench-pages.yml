@@ -1,4 +1,4 @@
-name: bench-pages
+name: weekly benchmarks
 
 # Weekly reference benchmarks of the corpus: stable Go, the latest TinyGo
 # release and the TinyGo dev build. Each run is archived on the gh-pages

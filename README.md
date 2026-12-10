@@ -75,7 +75,7 @@ Executable and gzip sizes include the toolchains' default debug information.
 
 <https://nimbleterminal.github.io/tinygo-corpus/> shows the corpus
 benchmarked with the latest stable Go, the latest TinyGo release and the
-TinyGo dev build, each TinyGo compared with Go. The `bench-pages` workflow
+TinyGo dev build, each TinyGo compared with Go. The weekly benchmarks workflow (`bench-pages.yml`)
 runs every Monday at 08:17 UTC and can be started by hand; it uses
 `BENCHTIME=100x COUNT=5`. Timings come from GitHub's shared Linux machines,
 so treat small speed differences as noise; binary sizes and allocations are
@@ -108,7 +108,7 @@ package, including the x/image vector rasterizer on linux/amd64.
 ## Verified coverage
 
 The **Corpus tests** badge at the top, also shown on every benchmark page,
-is the latest `ci` run on `main`: every push plus a weekly run on Mondays at
+is the latest corpus tests run (`ci.yml`) on `main`: every push plus a weekly run on Mondays at
 06:17 UTC. It turns red when the harness checks or TinyGo 0.45.0 fail on any
 target. TinyGo dev jobs are allowed to fail without turning it red, so check
 the run itself for dev results. The **Weekly benchmarks** badge turns red when

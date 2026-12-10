@@ -1,4 +1,4 @@
-name: ci
+name: corpus tests
 
 on:
   push:
