@@ -18,15 +18,19 @@ tr.extra td{border-bottom:none;padding-top:0;font-size:.85em;color:#5b6b76;text-
 .better{color:#0b6aa8;font-weight:600}.worse{color:#b4530a;font-weight:600}.same,.none,.neutral{color:#5b6b76}
 .measures{margin:.6em 0 0;font-size:.92em}
 .settings{margin:.3em 0;padding-left:1.2em;font-size:.92em}.settings code{font-size:.95em}
-.nav{margin:0 0 .4em}.nav a{color:#0b6aa8}
+.nav{margin:0 0 .4em}.badge{vertical-align:middle;height:20px}.nav a{color:#0b6aa8}
 main{overflow-x:auto}pre{white-space:pre-wrap;font-size:.8em}
 
 .incomplete{background:#fff6d6;color:#6b4e00;border-radius:4px;padding:0 .4em;font-size:.85em}
 td .line{display:block}
 </style>
 <h1>Corpus benchmarks: all runs</h1>
-<p class="meta">This corpus is benchmarked weekly with Go, the latest TinyGo release and the TinyGo dev build, on GitHub's shared Linux machines. Newest first; each TinyGo is compared with Go. <a href="https://github.com/NimbleTerminal/tinygo-corpus">Project home</a>.</p>
+<p class="meta">This corpus is benchmarked weekly with Go, the latest TinyGo release and the TinyGo dev build, on GitHub's shared Linux machines. Newest first; each TinyGo is compared with Go. <a href="https://github.com/NimbleTerminal/tinygo-corpus">Project home</a>. <a href="https://github.com/NimbleTerminal/tinygo-corpus/actions/workflows/ci.yml?query=branch%3Amain"><img class="badge" src="https://github.com/NimbleTerminal/tinygo-corpus/actions/workflows/ci.yml/badge.svg?branch=main" alt="Corpus tests on main"></a></p>
 <main><table><thead><tr><th>Run</th><th>Toolchains</th><th>Compared with the first toolchain</th><th>Files</th></tr></thead><tbody>
+<tr><td><a href="runs/20261210T183143Z/bench.html">2026-12-10 18:31 UTC</a><small>20261210T183143Z</small></td>
+<td><span class="line">Go 1.27.5 <small><code>-tags=noasm</code></small></span><span class="line">TinyGo 0.45.0 <small><code>-tags=noasm -gc=boehm -opt=2</code></small></span><span class="line">TinyGo 0.46.0-dev-428d1a12 <small><code>-tags=noasm -gc=boehm -opt=2</code></small></span></td>
+<td><span class="line">TinyGo 0.45.0: <span class="better">2.0× faster</span> · binary <span class="worse">1.1× larger</span> · peak memory <span class="worse">3.6× more</span></span><span class="line">TinyGo 0.46.0-dev-428d1a12: <span class="better">2.0× faster</span> · binary <span class="worse">1.2× larger</span> · peak memory <span class="worse">4.5× more</span></span></td>
+<td><a href="runs/20261210T183143Z/bench.html">HTML</a> · <a href="runs/20261210T183143Z/bench.md">Markdown</a> · <a href="runs/20261210T183143Z/bench.json">JSON</a></td></tr>
 <tr><td><a href="runs/20261210T180325Z/bench.html">2026-12-10 18:03 UTC</a><small>20261210T180325Z</small></td>
 <td><span class="line">Go 1.27.5 <small><code>-tags=noasm</code></small></span><span class="line">TinyGo 0.45.0 <small><code>-tags=noasm -gc=boehm -opt=2</code></small></span><span class="line">TinyGo 0.46.0-dev-fe75c930 <small><code>-tags=noasm -gc=boehm -opt=2</code></small></span></td>
 <td><span class="line">TinyGo 0.45.0: <span class="better" title="fewer than 3 samples, or noisy">~2.0× faster</span> · binary <span class="worse">1.1× larger</span> · peak memory <span class="worse">3.6× more</span></span><span class="line">TinyGo 0.46.0-dev-fe75c930: <span class="better" title="fewer than 3 samples, or noisy">~2.0× faster</span> · binary <span class="worse">1.2× larger</span> · peak memory <span class="worse">4.5× more</span></span></td>
