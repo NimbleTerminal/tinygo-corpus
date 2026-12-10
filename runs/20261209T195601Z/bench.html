@@ -17,6 +17,7 @@ td:first-child,th:first-child{text-align:left}th{color:#425461;font-weight:600}
 tr.extra td{border-bottom:none;padding-top:0;font-size:.85em;color:#5b6b76;text-align:left}
 .better{color:#0b6aa8;font-weight:600}.worse{color:#b4530a;font-weight:600}.same,.none,.neutral{color:#5b6b76}
 .measures{margin:.6em 0 0;font-size:.92em}
+.settings{margin:.3em 0;padding-left:1.2em;font-size:.92em}.settings code{font-size:.95em}
 .nav{margin:0 0 .4em}.nav a{color:#0b6aa8}
 main{overflow-x:auto}pre{white-space:pre-wrap;font-size:.8em}
 </style>
@@ -24,9 +25,11 @@ main{overflow-x:auto}pre{white-space:pre-wrap;font-size:.8em}
 
 
 
-<p class="nav"><a href="../../runs.html">← All runs</a> · <b>Run of 2026-12-09 19:56 UTC</b></p>
+<p class="nav"><a href="https://github.com/NimbleTerminal/tinygo-corpus">Project home</a> · <a href="../../runs.html">← All runs</a> · <b>Run of 2026-12-09 19:56 UTC</b></p>
 <h1>Corpus benchmarks</h1>
 <p class="meta">20261209T195601Z · Go 1.27.5 vs TinyGo 0.45.0 vs TinyGo 0.46.0-dev-1b42440f · Linux x86_64</p>
+<p class="note"><b>Settings</b> (flags shared by every package):</p><ul class="settings"><li><b>Go 1.27.5</b>: build <code>-tags=noasm</code> · run <code>-test.benchtime=100x -test.count=5 -test.cpu=1</code></li><li><b>TinyGo 0.45.0</b>: build <code>-tags=noasm -gc=precise</code> · run <code>-test.benchtime=100x -test.count=5</code></li><li><b>TinyGo 0.46.0-dev-1b42440f</b>: build <code>-tags=noasm -gc=precise</code> · run <code>-test.benchtime=100x -test.count=5</code></li></ul>
+<p class="note">Per-package flags such as -stack-size come from corpus.yaml; the full commands are under Run details.</p>
 
 
 
