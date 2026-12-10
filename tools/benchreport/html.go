@@ -35,13 +35,13 @@ tr.extra td{border-bottom:none;padding-top:0;font-size:.85em;color:#5b6b76;text-
 .better{color:#0b6aa8;font-weight:600}.worse{color:#b4530a;font-weight:600}.same,.none,.neutral{color:#5b6b76}
 .measures{margin:.6em 0 0;font-size:.92em}
 .settings{margin:.3em 0;padding-left:1.2em;font-size:.92em}.settings code{font-size:.95em}
-.nav{margin:0 0 .4em}.nav a{color:#0b6aa8}
+.nav{margin:0 0 .4em}.badge{vertical-align:middle;height:20px}.nav a{color:#0b6aa8}
 main{overflow-x:auto}pre{white-space:pre-wrap;font-size:.8em}
 {{end}}
 {{define "v"}}<span class="{{.Class}}"{{if .Uncertain}} title="fewer than 3 samples, or noisy"{{end}}>{{if .Uncertain}}~{{end}}{{.Text}}</span>{{end}}
 {{define "inl"}}{{join .Values " → "}}{{range .Vs}}{{if ne .Class "none"}} ({{template "v" .}}){{end}}{{end}}{{end}}
 {{define "vals"}}{{join .Values " → "}}{{range .Vs}}<small>{{template "v" .}}</small>{{end}}{{end}}
-{{if .Nav.AllRuns}}<p class="nav">{{if .Nav.Home}}<a href="{{.Nav.Home}}">Project home</a> · {{end}}<a href="{{.Nav.AllRuns}}">← All runs</a>{{if .Nav.RunDate}} · <b>Run of {{.Nav.RunDate}}</b>{{end}}{{if .Nav.Notice}} · <a href="{{.Nav.NoticeURL}}">{{.Nav.Notice}}</a>{{end}}</p>{{end}}
+{{if .Nav.AllRuns}}<p class="nav">{{if .Nav.Home}}<a href="{{.Nav.Home}}">Project home</a> · {{end}}{{if .Nav.CIBadge}}<a href="{{.Nav.CILink}}"><img class="badge" src="{{.Nav.CIBadge}}" alt="Corpus tests on main"></a> · {{end}}<a href="{{.Nav.AllRuns}}">← All runs</a>{{if .Nav.RunDate}} · <b>Run of {{.Nav.RunDate}}</b>{{end}}{{if .Nav.Notice}} · <a href="{{.Nav.NoticeURL}}">{{.Nav.Notice}}</a>{{end}}</p>{{end}}
 <h1>Corpus benchmarks</h1>
 <p class="meta">{{.Run.Timestamp}} · {{join .Names " vs "}} · {{.Run.Host}}{{if .Run.Dirty}} · modified checkout{{end}}</p>
 {{if .Settings}}<p class="note"><b>Settings</b> (flags shared by every package):</p><ul class="settings">{{range .Settings}}<li><b>{{.Name}}</b>: build {{if .Build}}<code>{{join .Build " "}}</code>{{else}}defaults{{end}} · run <code>{{join .Run " "}}</code></li>{{end}}</ul>

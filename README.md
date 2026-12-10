@@ -1,5 +1,8 @@
 # tinygo-corpus
 
+[![Corpus tests](https://github.com/NimbleTerminal/tinygo-corpus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NimbleTerminal/tinygo-corpus/actions/workflows/ci.yml?query=branch%3Amain)
+[![Weekly benchmarks](https://github.com/NimbleTerminal/tinygo-corpus/actions/workflows/bench-pages.yml/badge.svg?branch=main)](https://github.com/NimbleTerminal/tinygo-corpus/actions/workflows/bench-pages.yml?query=branch%3Amain)
+
 NimbleTerminal's contribution to the TinyGo test corpus
 ([dgryski/tinygo-test-corpus](https://github.com/dgryski/tinygo-test-corpus)).
 That corpus runs `tinygo test` across real-world Go packages on every TinyGo
@@ -103,6 +106,13 @@ The top-level `tags: noasm` setting selects portable implementations for every
 package, including the x/image vector rasterizer on linux/amd64.
 
 ## Verified coverage
+
+The **Corpus tests** badge at the top, also shown on every benchmark page,
+is the latest `ci` run on `main`: every push plus a weekly run on Mondays at
+06:17 UTC. It turns red when the harness checks or TinyGo 0.45.0 fail on any
+target. TinyGo dev jobs are allowed to fail without turning it red, so check
+the run itself for dev results. The **Weekly benchmarks** badge turns red when
+a run could not install a toolchain or a package failed to build or run.
 
 On Linux amd64 with Go 1.27.1, the corpus passed 64 native packages and 63
 each on wasip1 and wasip2 under both TinyGo 0.45.0 and the TinyGo dev build

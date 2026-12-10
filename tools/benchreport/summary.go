@@ -26,6 +26,8 @@ type Summary struct {
 type Nav struct {
 	AllRuns   string // URL of the run list; no navigation when empty
 	Home      string // URL of the corpus repository; omitted when empty
+	CIBadge   string // status badge of the corpus tests on main; omitted when empty
+	CILink    string // where the badge leads
 	RunDate   string // e.g. "2026-12-09 08:17 UTC"
 	Notice    string
 	NoticeURL string

@@ -223,3 +223,35 @@ func TestSiteNoHomeLink(t *testing.T) {
 		}
 	}
 }
+
+func TestSiteCIBadge(t *testing.T) {
+	dir := t.TempDir()
+	writeRun(t, dir, "20261209T081700Z", scorecardRun())
+	const home = "https://github.com/example/corpus"
+	if _, err := buildSite(dir, home); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"index.html", "runs.html", "runs/20261209T081700Z/bench.html"} {
+		page := readSite(t, dir, name)
+		for _, want := range []string{
+			`src="https://github.com/example/corpus/actions/workflows/ci.yml/badge.svg?branch=main"`,
+			`href="https://github.com/example/corpus/actions/workflows/ci.yml?query=branch%3Amain"`,
+			`alt="Corpus tests on main"`,
+		} {
+			if !strings.Contains(page, want) {
+				t.Errorf("%s lacks %s", name, want)
+			}
+		}
+	}
+}
+
+func TestSiteNoBadgeOffGitHub(t *testing.T) {
+	dir := t.TempDir()
+	writeRun(t, dir, "20261209T081700Z", scorecardRun())
+	if _, err := buildSite(dir, "https://example.com/corpus"); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(readSite(t, dir, "index.html"), "badge.svg") {
+		t.Error("badge shown for a home that is not on GitHub")
+	}
+}
