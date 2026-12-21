@@ -1,0 +1,5555 @@
+{
+  "timestamp": "20261221T175844Z",
+  "host": "Linux x86_64",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "target": "native",
+  "commit": "c98097b8c9c6a141a900bc70af95344ca5d40d26",
+  "dirty": false,
+  "toolchains": [
+    {
+      "gomaxprocs": 1,
+      "name": "go",
+      "version": "go version go1.27.5 linux/amd64",
+      "executable": "/opt/hostedtoolcache/go/1.27.5/x64/bin/go",
+      "packages": [
+        {
+          "metrics": {
+            "elapsed (ms)": 126.537456,
+            "executable (bytes)": 4889230,
+            "gzip -9 (bytes)": 2806795,
+            "peak RSS (bytes)": 129716224
+          },
+          "name": "mods/TinyBubbles",
+          "command": "/opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1",
+          "samples": [
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1584,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 56570,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1584,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 52921,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1584,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 53032,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1584,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 52063,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1584,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 53429,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5552,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 94742,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5552,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 92622,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5552,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 91867,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5552,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 92295,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5552,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 92553,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1305,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1312,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1301,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1309,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1302,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 3066,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 3051,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 2619,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 2601,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 2664,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 67177,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 67918,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 73255,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 68078,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 67628,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 17.880847,
+            "executable (bytes)": 4786794,
+            "gzip -9 (bytes)": 2751825,
+            "peak RSS (bytes)": 103153664
+          },
+          "name": "mods/TinyBubbles/tinycharts",
+          "command": "/opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1",
+          "samples": [
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1586
+              }
+            },
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 838.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1046
+              }
+            },
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1052
+              }
+            },
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 977.2
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 3460
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2847
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2700
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 3120
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2719
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 883.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 823
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 879.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 825.3
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 828.2
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 752.2
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 703.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 576.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 605.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 578.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 472.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 252.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 251.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 562
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 250
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1186
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1113
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1126
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1140
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1119
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 4826.578399,
+            "executable (bytes)": 5070421,
+            "gzip -9 (bytes)": 2915864,
+            "peak RSS (bytes)": 108683264
+          },
+          "name": "mods/ntpdf/native/internal/rasterx",
+          "command": "/opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1",
+          "samples": [
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 493,
+                "allocs/op": 0,
+                "ns/op": 18821
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 493,
+                "allocs/op": 0,
+                "ns/op": 18051
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 493,
+                "allocs/op": 0,
+                "ns/op": 18448
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 493,
+                "allocs/op": 0,
+                "ns/op": 17780
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 493,
+                "allocs/op": 0,
+                "ns/op": 18829
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42188,
+                "allocs/op": 0,
+                "ns/op": 9483012
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42188,
+                "allocs/op": 0,
+                "ns/op": 9513994
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42188,
+                "allocs/op": 0,
+                "ns/op": 9512054
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42188,
+                "allocs/op": 0,
+                "ns/op": 9500734
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42188,
+                "allocs/op": 0,
+                "ns/op": 9476653
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 704.830386,
+            "executable (bytes)": 6867280,
+            "gzip -9 (bytes)": 3894498,
+            "peak RSS (bytes)": 113213440
+          },
+          "name": "mods/nt3d/aabbtree",
+          "command": "/opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1",
+          "samples": [
+            {
+              "benchmark": "BenchmarkInsert",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 255,
+                "allocs/op": 0,
+                "ns/op": 830.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkInsert",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 255,
+                "allocs/op": 0,
+                "ns/op": 664.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkInsert",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 255,
+                "allocs/op": 0,
+                "ns/op": 701.3
+              }
+            },
+            {
+              "benchmark": "BenchmarkInsert",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 255,
+                "allocs/op": 0,
+                "ns/op": 554.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkInsert",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 255,
+                "allocs/op": 0,
+                "ns/op": 758.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1674
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1530
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1619
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1840
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1569
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2695
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2751
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2531
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2608
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2652
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 81997
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 82743
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 82154
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 81816
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 83329
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 12388
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 12268
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 12065
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 11854
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 11623
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 300397
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 300367
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 300633
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 302235
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 300375
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 1833.075892,
+            "executable (bytes)": 6052577,
+            "gzip -9 (bytes)": 3459612,
+            "peak RSS (bytes)": 109428736
+          },
+          "name": "mods/nt3d/cam",
+          "command": "/opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1",
+          "samples": [
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 449.3
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 537.8
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 425.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 420.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 489.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 429.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 451
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 423.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 426.8
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 531.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 469.3
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 454.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 444
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 445.3
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 446.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 21528,
+                "allocs/op": 24,
+                "ns/op": 37412
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 21528,
+                "allocs/op": 24,
+                "ns/op": 29463
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 21528,
+                "allocs/op": 24,
+                "ns/op": 29215
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 21528,
+                "allocs/op": 24,
+                "ns/op": 29884
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 21528,
+                "allocs/op": 24,
+                "ns/op": 29691
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 195000,
+                "allocs/op": 24,
+                "ns/op": 318418
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 195000,
+                "allocs/op": 24,
+                "ns/op": 321317
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 195000,
+                "allocs/op": 24,
+                "ns/op": 320762
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 195000,
+                "allocs/op": 24,
+                "ns/op": 317874
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 195000,
+                "allocs/op": 24,
+                "ns/op": 317646
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1894968,
+                "allocs/op": 24,
+                "ns/op": 3231919
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1894968,
+                "allocs/op": 24,
+                "ns/op": 3226368
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1894968,
+                "allocs/op": 24,
+                "ns/op": 3223136
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1894968,
+                "allocs/op": 24,
+                "ns/op": 3232367
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1894968,
+                "allocs/op": 24,
+                "ns/op": 3253324
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 147072.991819,
+            "executable (bytes)": 7513837,
+            "gzip -9 (bytes)": 4273002,
+            "peak RSS (bytes)": 129773568
+          },
+          "name": "mods/ntlayout",
+          "command": "/opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1",
+          "samples": [
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 3943620,
+                "allocs/op": 8780,
+                "ns/op": 4074311
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 3943620,
+                "allocs/op": 8780,
+                "ns/op": 4057279
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 3943620,
+                "allocs/op": 8780,
+                "ns/op": 4054721
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 3943620,
+                "allocs/op": 8780,
+                "ns/op": 4065268
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 3943619,
+                "allocs/op": 8780,
+                "ns/op": 4075798
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1439653,
+                "allocs/op": 3222,
+                "ns/op": 1401269
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1439652,
+                "allocs/op": 3222,
+                "ns/op": 1419622
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1439654,
+                "allocs/op": 3222,
+                "ns/op": 1406285
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1439653,
+                "allocs/op": 3222,
+                "ns/op": 1407861
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1439653,
+                "allocs/op": 3222,
+                "ns/op": 1431736
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 433610,
+                "allocs/op": 947,
+                "ns/op": 416275
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 433610,
+                "allocs/op": 947,
+                "ns/op": 410997
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 433610,
+                "allocs/op": 947,
+                "ns/op": 412260
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 433610,
+                "allocs/op": 947,
+                "ns/op": 416830
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 433610,
+                "allocs/op": 947,
+                "ns/op": 408143
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 352783429,
+                "allocs/op": 413246,
+                "ns/op": 285228403
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 352783428,
+                "allocs/op": 413246,
+                "ns/op": 284927999
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 352783432,
+                "allocs/op": 413246,
+                "ns/op": 285987266
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 352783428,
+                "allocs/op": 413246,
+                "ns/op": 287174157
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 352783428,
+                "allocs/op": 413246,
+                "ns/op": 277058306
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 18879.434018,
+            "executable (bytes)": 7598147,
+            "gzip -9 (bytes)": 4318239,
+            "peak RSS (bytes)": 128851968
+          },
+          "name": "mods/ntpicture/animation",
+          "command": "/opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1",
+          "samples": [
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 600906
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 528554
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 518938
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 498314
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 494943
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 28572907
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 28544527
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 28695000
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 29225267
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 28682855
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13623984,
+                "allocs/op": 10,
+                "ns/op": 2500104
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13623984,
+                "allocs/op": 10,
+                "ns/op": 2368890
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13623984,
+                "allocs/op": 10,
+                "ns/op": 2412440
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13623984,
+                "allocs/op": 10,
+                "ns/op": 2336809
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13623984,
+                "allocs/op": 10,
+                "ns/op": 2329670
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26886848,
+                "allocs/op": 11,
+                "ns/op": 3963761
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26886848,
+                "allocs/op": 11,
+                "ns/op": 4324699
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26886848,
+                "allocs/op": 11,
+                "ns/op": 4544862
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26886848,
+                "allocs/op": 11,
+                "ns/op": 3761058
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26886848,
+                "allocs/op": 11,
+                "ns/op": 3629399
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13443712,
+                "allocs/op": 9,
+                "ns/op": 1848397
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13443712,
+                "allocs/op": 9,
+                "ns/op": 1801951
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13443712,
+                "allocs/op": 9,
+                "ns/op": 1824466
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13443712,
+                "allocs/op": 9,
+                "ns/op": 2023738
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13443712,
+                "allocs/op": 9,
+                "ns/op": 2260708
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 251.090388,
+            "executable (bytes)": 7474947,
+            "gzip -9 (bytes)": 4172798,
+            "peak RSS (bytes)": 153767936
+          },
+          "name": "mods/ntactor",
+          "command": "/opt/hostedtoolcache/go/1.27.5/x64/bin/go test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem -test.cpu=1",
+          "samples": [
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1007
+              }
+            },
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 637.3
+              }
+            },
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 486.7
+              }
+            },
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 482.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 498.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1686,
+                "allocs/op": 21,
+                "ns/op": 472498
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1686,
+                "allocs/op": 21,
+                "ns/op": 471432
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1686,
+                "allocs/op": 21,
+                "ns/op": 481234
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1686,
+                "allocs/op": 21,
+                "ns/op": 476090
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "gomaxprocs": 1,
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1686,
+                "allocs/op": 21,
+                "ns/op": 481310
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "/opt/tinygo-release/bin/tinygo",
+      "version": "tinygo version 0.45.0 linux/amd64 (using go version go1.27.5 and LLVM version 22.1.4)",
+      "executable": "/opt/tinygo-release/bin/tinygo",
+      "packages": [
+        {
+          "metrics": {
+            "elapsed (ms)": 97.082721,
+            "executable (bytes)": 4695848,
+            "gzip -9 (bytes)": 1241969,
+            "peak RSS (bytes)": 432553984
+          },
+          "name": "mods/TinyBubbles",
+          "command": "/opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2240,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 49470,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2240,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 45082,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2240,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 49346,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2240,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 45656,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2240,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 44857,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5328,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 80738,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5328,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 71411,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5328,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 80069,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5328,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 72145,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5328,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 77564,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1359,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1618,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1358,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1447,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1357,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 2617,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 2617,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 2819,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 2615,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 2790,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 50643,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 55665,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 50462,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 50132,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 50650,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 10.130863,
+            "executable (bytes)": 4576064,
+            "gzip -9 (bytes)": 1212514,
+            "peak RSS (bytes)": 297848832
+          },
+          "name": "mods/TinyBubbles/tinycharts",
+          "command": "/opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1242
+              }
+            },
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 978.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 768.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1263
+              }
+            },
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 774.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2202
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2170
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2141
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2161
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2306
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 415
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 544.2
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 428.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 629
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 615
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 676.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1295
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 687.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 948.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 909.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 264.3
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 415.3
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 427
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 519.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 497
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 993.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1363
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 984.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1709
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 972.9
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 4887.405358,
+            "executable (bytes)": 5327880,
+            "gzip -9 (bytes)": 1363910,
+            "peak RSS (bytes)": 341864448
+          },
+          "name": "mods/ntpdf/native/internal/rasterx",
+          "command": "/opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 456,
+                "allocs/op": 0,
+                "ns/op": 19525
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 456,
+                "allocs/op": 0,
+                "ns/op": 19099
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 456,
+                "allocs/op": 0,
+                "ns/op": 19359
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 456,
+                "allocs/op": 0,
+                "ns/op": 19885
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 456,
+                "allocs/op": 0,
+                "ns/op": 20047
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42134,
+                "allocs/op": 0,
+                "ns/op": 9714010
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42134,
+                "allocs/op": 0,
+                "ns/op": 9717729
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42134,
+                "allocs/op": 0,
+                "ns/op": 9705284
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42134,
+                "allocs/op": 0,
+                "ns/op": 9703064
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42134,
+                "allocs/op": 0,
+                "ns/op": 9696676
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 478.696557,
+            "executable (bytes)": 4807064,
+            "gzip -9 (bytes)": 1264299,
+            "peak RSS (bytes)": 323989504
+          },
+          "name": "mods/nt3d/aabbtree",
+          "command": "/opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkInsert",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 253,
+                "allocs/op": 0,
+                "ns/op": 877
+              }
+            },
+            {
+              "benchmark": "BenchmarkInsert",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 253,
+                "allocs/op": 0,
+                "ns/op": 351.8
+              }
+            },
+            {
+              "benchmark": "BenchmarkInsert",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 253,
+                "allocs/op": 0,
+                "ns/op": 322.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkInsert",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 253,
+                "allocs/op": 0,
+                "ns/op": 425.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkInsert",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 253,
+                "allocs/op": 0,
+                "ns/op": 312.2
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1020
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1132
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1025
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1120
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1032
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 272,
+                "allocs/op": 1,
+                "ns/op": 1574
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 272,
+                "allocs/op": 1,
+                "ns/op": 1540
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 272,
+                "allocs/op": 1,
+                "ns/op": 1515
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 272,
+                "allocs/op": 1,
+                "ns/op": 1489
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 272,
+                "allocs/op": 1,
+                "ns/op": 1503
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 4.71
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 5.32
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 4.61
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 5.11
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 4.7
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 672,
+                "allocs/op": 1,
+                "ns/op": 6768
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 672,
+                "allocs/op": 1,
+                "ns/op": 6850
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 672,
+                "allocs/op": 1,
+                "ns/op": 6645
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 672,
+                "allocs/op": 1,
+                "ns/op": 6773
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 672,
+                "allocs/op": 1,
+                "ns/op": 6947
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 5.11
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 4.81
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 5.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 5.21
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 5.01
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 1409.270665,
+            "executable (bytes)": 7755616,
+            "gzip -9 (bytes)": 2072536,
+            "peak RSS (bytes)": 454139904
+          },
+          "name": "mods/nt3d/cam",
+          "command": "/opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 464.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 536.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 458.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 411.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 412.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 420.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 477.2
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 464.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 419.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 411.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 413.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 451.7
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 431.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 424.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 477.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 20720,
+                "allocs/op": 26,
+                "ns/op": 26180
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 20720,
+                "allocs/op": 26,
+                "ns/op": 25206
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 20720,
+                "allocs/op": 26,
+                "ns/op": 25038
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 20720,
+                "allocs/op": 26,
+                "ns/op": 26420
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 20720,
+                "allocs/op": 26,
+                "ns/op": 25675
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 187520,
+                "allocs/op": 26,
+                "ns/op": 249488
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 187520,
+                "allocs/op": 26,
+                "ns/op": 251912
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 187520,
+                "allocs/op": 26,
+                "ns/op": 248888
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 187520,
+                "allocs/op": 26,
+                "ns/op": 248925
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 187520,
+                "allocs/op": 26,
+                "ns/op": 250711
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1861520,
+                "allocs/op": 26,
+                "ns/op": 2420477
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1861520,
+                "allocs/op": 26,
+                "ns/op": 2518200
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1861520,
+                "allocs/op": 26,
+                "ns/op": 2515713
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1861520,
+                "allocs/op": 26,
+                "ns/op": 2538201
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1861520,
+                "allocs/op": 26,
+                "ns/op": 2546556
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 134577.932416,
+            "executable (bytes)": 11038416,
+            "gzip -9 (bytes)": 2742234,
+            "peak RSS (bytes)": 527273984
+          },
+          "name": "mods/ntlayout",
+          "command": "/opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 4250768,
+                "allocs/op": 9707,
+                "ns/op": 4531333
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 4250768,
+                "allocs/op": 9707,
+                "ns/op": 4262784
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 4250768,
+                "allocs/op": 9707,
+                "ns/op": 4244902
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 4250768,
+                "allocs/op": 9707,
+                "ns/op": 4252317
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 4250768,
+                "allocs/op": 9707,
+                "ns/op": 4292108
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1564906,
+                "allocs/op": 3867,
+                "ns/op": 1479810
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1564906,
+                "allocs/op": 3867,
+                "ns/op": 1485248
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1564906,
+                "allocs/op": 3867,
+                "ns/op": 1486679
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1564906,
+                "allocs/op": 3867,
+                "ns/op": 1471182
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1564906,
+                "allocs/op": 3867,
+                "ns/op": 1464844
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 462976,
+                "allocs/op": 1004,
+                "ns/op": 464764
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 462976,
+                "allocs/op": 1004,
+                "ns/op": 463359
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 462976,
+                "allocs/op": 1004,
+                "ns/op": 429215
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 462976,
+                "allocs/op": 1004,
+                "ns/op": 459221
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 462976,
+                "allocs/op": 1004,
+                "ns/op": 463182
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 362637184,
+                "allocs/op": 695873,
+                "ns/op": 269844095
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 362637184,
+                "allocs/op": 695873,
+                "ns/op": 269621848
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 362637184,
+                "allocs/op": 695873,
+                "ns/op": 257585797
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 362637184,
+                "allocs/op": 695873,
+                "ns/op": 257744335
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 362637184,
+                "allocs/op": 695873,
+                "ns/op": 253338975
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 24054.693942,
+            "executable (bytes)": 6360152,
+            "gzip -9 (bytes)": 1672615,
+            "peak RSS (bytes)": 433090560
+          },
+          "name": "mods/ntpicture/animation",
+          "command": "/opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 699015
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 711302
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 724151
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 782235
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 679915
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 38775117
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 38809173
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 45171117
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 38836938
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 38758919
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13613936,
+                "allocs/op": 12,
+                "ns/op": 2116417
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13613936,
+                "allocs/op": 12,
+                "ns/op": 1938205
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13613936,
+                "allocs/op": 12,
+                "ns/op": 1897169
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13613936,
+                "allocs/op": 12,
+                "ns/op": 1988227
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13613936,
+                "allocs/op": 12,
+                "ns/op": 1906268
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26880896,
+                "allocs/op": 11,
+                "ns/op": 3243416
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26880896,
+                "allocs/op": 11,
+                "ns/op": 3123419
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26880896,
+                "allocs/op": 11,
+                "ns/op": 3169624
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26880896,
+                "allocs/op": 11,
+                "ns/op": 3302750
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26880896,
+                "allocs/op": 11,
+                "ns/op": 3100168
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13440800,
+                "allocs/op": 9,
+                "ns/op": 1705239
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13440800,
+                "allocs/op": 9,
+                "ns/op": 1737677
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13440800,
+                "allocs/op": 9,
+                "ns/op": 1806146
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13440800,
+                "allocs/op": 9,
+                "ns/op": 1950381
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13440800,
+                "allocs/op": 9,
+                "ns/op": 2436624
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 300.152071,
+            "executable (bytes)": 11105976,
+            "gzip -9 (bytes)": 2890305,
+            "peak RSS (bytes)": 463200256
+          },
+          "name": "mods/ntactor",
+          "command": "/opt/tinygo-release/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 614.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1331
+              }
+            },
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 739.2
+              }
+            },
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 691.7
+              }
+            },
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 696
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2113,
+                "allocs/op": 21,
+                "ns/op": 590261
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2113,
+                "allocs/op": 21,
+                "ns/op": 584431
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2133,
+                "allocs/op": 21,
+                "ns/op": 592813
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2133,
+                "allocs/op": 21,
+                "ns/op": 586416
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2113,
+                "allocs/op": 21,
+                "ns/op": 580963
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "/opt/tinygo-dev/bin/tinygo",
+      "version": "tinygo version 0.46.0-dev-2e6dd952 linux/amd64 (using go version go1.27.5 and LLVM version 22.1.4)",
+      "executable": "/opt/tinygo-dev/bin/tinygo",
+      "packages": [
+        {
+          "metrics": {
+            "elapsed (ms)": 89.557379,
+            "executable (bytes)": 5615728,
+            "gzip -9 (bytes)": 1444085,
+            "peak RSS (bytes)": 496873472
+          },
+          "name": "mods/TinyBubbles",
+          "command": "/opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2240,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 49682,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2240,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 44733,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2240,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 40333,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2240,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 39529,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_OLED_PixelFallback",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2240,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 39808,
+                "pixels/op": 12510
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5328,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 64618,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5328,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 64667,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5328,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 63497,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5328,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 61585,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererFirstFrame_FeatherTFT_FillRect",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 5328,
+                "allocs/op": 2,
+                "flushes/op": 1,
+                "ns/op": 62675,
+                "pixels/op": 8820,
+                "rects/op": 161
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1409,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1811,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1359,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1354,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_Unchanged",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 0,
+                "ns/op": 1407,
+                "pixels/op": 0
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 2623,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 2621,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 2615,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 4884,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererSteadyState_CounterUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 4129,
+                "pixels/op": 16.49,
+                "rects/op": 1.12
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 49834,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 54339,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 49595,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 49750,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkRendererUnicodeChartGlyphs",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "flushes/op": 1,
+                "ns/op": 58817,
+                "pixels/op": 9200,
+                "rects/op": 633.6
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 10.461344,
+            "executable (bytes)": 5466320,
+            "gzip -9 (bytes)": 1407859,
+            "peak RSS (bytes)": 403476480
+          },
+          "name": "mods/TinyBubbles/tinycharts",
+          "command": "/opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1194
+              }
+            },
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 622.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 611.7
+              }
+            },
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 600
+              }
+            },
+            {
+              "benchmark": "BenchmarkBrailleGridDrawLine",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 598.8
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2387
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 3475
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 3137
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 2481
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineBraille",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 3543
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 449.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 463
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 445.2
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 445.3
+              }
+            },
+            {
+              "benchmark": "BenchmarkStreamlineArc",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 433.7
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 670.8
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 655.8
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 651.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 644.2
+              }
+            },
+            {
+              "benchmark": "BenchmarkSparkline",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 637.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 323.7
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 319.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 324.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 314.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkBarChartHorizontal",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 302.7
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 980.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 956.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 950
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 941.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkLogicChart",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1610
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 4924.124948,
+            "executable (bytes)": 6199752,
+            "gzip -9 (bytes)": 1558039,
+            "peak RSS (bytes)": 473731072
+          },
+          "name": "mods/ntpdf/native/internal/rasterx",
+          "command": "/opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 456,
+                "allocs/op": 0,
+                "ns/op": 19116
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 456,
+                "allocs/op": 0,
+                "ns/op": 18978
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 456,
+                "allocs/op": 0,
+                "ns/op": 19090
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 456,
+                "allocs/op": 0,
+                "ns/op": 19329
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/band",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 456,
+                "allocs/op": 0,
+                "ns/op": 18980
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42134,
+                "allocs/op": 0,
+                "ns/op": 9767690
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42134,
+                "allocs/op": 0,
+                "ns/op": 9750647
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42134,
+                "allocs/op": 0,
+                "ns/op": 9785842
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42134,
+                "allocs/op": 0,
+                "ns/op": 9849251
+              }
+            },
+            {
+              "benchmark": "BenchmarkScannerSmallPath/full-canvas",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 42134,
+                "allocs/op": 0,
+                "ns/op": 9744531
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 479.85112,
+            "executable (bytes)": 5700688,
+            "gzip -9 (bytes)": 1463700,
+            "peak RSS (bytes)": 368283648
+          },
+          "name": "mods/nt3d/aabbtree",
+          "command": "/opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkInsert",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 253,
+                "allocs/op": 0,
+                "ns/op": 1453
+              }
+            },
+            {
+              "benchmark": "BenchmarkInsert",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 253,
+                "allocs/op": 0,
+                "ns/op": 405.8
+              }
+            },
+            {
+              "benchmark": "BenchmarkInsert",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 253,
+                "allocs/op": 0,
+                "ns/op": 357
+              }
+            },
+            {
+              "benchmark": "BenchmarkInsert",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 253,
+                "allocs/op": 0,
+                "ns/op": 335
+              }
+            },
+            {
+              "benchmark": "BenchmarkInsert",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 253,
+                "allocs/op": 0,
+                "ns/op": 308.2
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1020
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1013
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1120
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1010
+              }
+            },
+            {
+              "benchmark": "BenchmarkUpdate",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1011
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1533
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1513
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1637
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1517
+              }
+            },
+            {
+              "benchmark": "BenchmarkQueryOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1500
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 4.7
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 4.31
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 4.31
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 4.61
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearOverlap",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 4.41
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 6629
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 6703
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 6705
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 6675
+              }
+            },
+            {
+              "benchmark": "BenchmarkRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 6899
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 6.31
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 5.81
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 4.61
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 4.71
+              }
+            },
+            {
+              "benchmark": "BenchmarkLinearRayCast",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 4.71
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 1397.368946,
+            "executable (bytes)": 8648496,
+            "gzip -9 (bytes)": 2248478,
+            "peak RSS (bytes)": 601513984
+          },
+          "name": "mods/nt3d/cam",
+          "command": "/opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 476.1
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 452.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 452.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 400.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 400.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 374.5
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 467.7
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 397.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 403.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 461.8
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 407
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 446.4
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 440.6
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 422.7
+              }
+            },
+            {
+              "benchmark": "BenchmarkEval/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 477.3
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 20720,
+                "allocs/op": 26,
+                "ns/op": 25702
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 20720,
+                "allocs/op": 26,
+                "ns/op": 25482
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 20720,
+                "allocs/op": 26,
+                "ns/op": 25753
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 20720,
+                "allocs/op": 26,
+                "ns/op": 25426
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_10",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 20720,
+                "allocs/op": 26,
+                "ns/op": 25418
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 187520,
+                "allocs/op": 26,
+                "ns/op": 244421
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 187520,
+                "allocs/op": 26,
+                "ns/op": 241287
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 187520,
+                "allocs/op": 26,
+                "ns/op": 237630
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 187520,
+                "allocs/op": 26,
+                "ns/op": 238790
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_100",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 187520,
+                "allocs/op": 26,
+                "ns/op": 237388
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1861520,
+                "allocs/op": 26,
+                "ns/op": 2375621
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1861520,
+                "allocs/op": 26,
+                "ns/op": 2615623
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1861520,
+                "allocs/op": 26,
+                "ns/op": 2510435
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1861520,
+                "allocs/op": 26,
+                "ns/op": 2475456
+              }
+            },
+            {
+              "benchmark": "BenchmarkNewPath/Points_1000",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1861520,
+                "allocs/op": 26,
+                "ns/op": 2510756
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 146948.403771,
+            "executable (bytes)": 11317760,
+            "gzip -9 (bytes)": 2878987,
+            "peak RSS (bytes)": 723279872
+          },
+          "name": "mods/ntlayout",
+          "command": "/opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 4250768,
+                "allocs/op": 9707,
+                "ns/op": 5041577
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 4250768,
+                "allocs/op": 9707,
+                "ns/op": 4763691
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 4250768,
+                "allocs/op": 9707,
+                "ns/op": 5007050
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 4250768,
+                "allocs/op": 9707,
+                "ns/op": 5023405
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Full",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 4250768,
+                "allocs/op": 9707,
+                "ns/op": 4863277
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1564906,
+                "allocs/op": 3867,
+                "ns/op": 1790899
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1564906,
+                "allocs/op": 3867,
+                "ns/op": 1719803
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1564906,
+                "allocs/op": 3867,
+                "ns/op": 1719277
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1564906,
+                "allocs/op": 3867,
+                "ns/op": 1707569
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200Resize",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 1564906,
+                "allocs/op": 3867,
+                "ns/op": 1778387
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 462976,
+                "allocs/op": 1004,
+                "ns/op": 525901
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 462976,
+                "allocs/op": 1004,
+                "ns/op": 517658
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 462976,
+                "allocs/op": 1004,
+                "ns/op": 538572
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 462976,
+                "allocs/op": 1004,
+                "ns/op": 507679
+              }
+            },
+            {
+              "benchmark": "BenchmarkDashboard200IncrementalLeaf",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 462976,
+                "allocs/op": 1004,
+                "ns/op": 524476
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 362637184,
+                "allocs/op": 695873,
+                "ns/op": 282759587
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 362637184,
+                "allocs/op": 695873,
+                "ns/op": 284700222
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 362637184,
+                "allocs/op": 695873,
+                "ns/op": 289032441
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 362637184,
+                "allocs/op": 695873,
+                "ns/op": 287418493
+              }
+            },
+            {
+              "benchmark": "BenchmarkLargeMixedTree10k",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 362637184,
+                "allocs/op": 695873,
+                "ns/op": 283213004
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 23598.800612,
+            "executable (bytes)": 7230656,
+            "gzip -9 (bytes)": 1862288,
+            "peak RSS (bytes)": 494112768
+          },
+          "name": "mods/ntpicture/animation",
+          "command": "/opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 673580
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 711092
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 752866
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 681323
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/Concrete",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 652611
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 38906290
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 38938521
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 38817326
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 38904600
+              }
+            },
+            {
+              "benchmark": "BenchmarkReadOnlyPageDraw/ReadOnly",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 38941895
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13613936,
+                "allocs/op": 12,
+                "ns/op": 2116477
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13613936,
+                "allocs/op": 12,
+                "ns/op": 2099113
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13613936,
+                "allocs/op": 12,
+                "ns/op": 2221978
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13613936,
+                "allocs/op": 12,
+                "ns/op": 2104838
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Advance",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13613936,
+                "allocs/op": 12,
+                "ns/op": 2279676
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26880896,
+                "allocs/op": 11,
+                "ns/op": 3350689
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26880896,
+                "allocs/op": 11,
+                "ns/op": 3511932
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26880896,
+                "allocs/op": 11,
+                "ns/op": 3174315
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26880896,
+                "allocs/op": 11,
+                "ns/op": 3302516
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositePage/Relayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 26880896,
+                "allocs/op": 11,
+                "ns/op": 3244518
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13440800,
+                "allocs/op": 9,
+                "ns/op": 1963543
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13440800,
+                "allocs/op": 9,
+                "ns/op": 1918837
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13440800,
+                "allocs/op": 9,
+                "ns/op": 1886721
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13440800,
+                "allocs/op": 9,
+                "ns/op": 1858759
+              }
+            },
+            {
+              "benchmark": "BenchmarkCompositeImmutableRelayout",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 13440800,
+                "allocs/op": 9,
+                "ns/op": 1853149
+              }
+            }
+          ]
+        },
+        {
+          "metrics": {
+            "elapsed (ms)": 346.277392,
+            "executable (bytes)": 12120432,
+            "gzip -9 (bytes)": 3088940,
+            "peak RSS (bytes)": 732753920
+          },
+          "name": "mods/ntactor",
+          "command": "/opt/tinygo-dev/bin/tinygo test -c -o /tmp/tmp.bkDWY9YubC/bench.test -tags=noasm -gc=boehm -opt=2 \u0026\u0026 /tmp/tmp.bkDWY9YubC/bench.test -test.run=\\^\\$ -test.bench=. -test.benchtime=100x -test.count=5 -test.benchmem",
+          "samples": [
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1120
+              }
+            },
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 980
+              }
+            },
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 656
+              }
+            },
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 1102
+              }
+            },
+            {
+              "benchmark": "BenchmarkWorldTick",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 0,
+                "allocs/op": 0,
+                "ns/op": 556.9
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2113,
+                "allocs/op": 21,
+                "ns/op": 681898
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2113,
+                "allocs/op": 21,
+                "ns/op": 677527
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2113,
+                "allocs/op": 21,
+                "ns/op": 678586
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2113,
+                "allocs/op": 21,
+                "ns/op": 679168
+              }
+            },
+            {
+              "benchmark": "BenchmarkFlockGridIndex",
+              "iterations": 100,
+              "metrics": {
+                "B/op": 2113,
+                "allocs/op": 21,
+                "ns/op": 679013
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
